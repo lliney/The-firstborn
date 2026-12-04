@@ -3,6 +3,27 @@
  * js/modules/items-data.js
  */
 
+function cleanType(type) {
+    if (!type) return 'Предмет';
+    const t = type.replace(/^\*+\s*/, '').trim();
+    const aliases = (window.FIRSTBORN_CONFIG && window.FIRSTBORN_CONFIG.TYPE_ALIASES) || {};
+    return aliases[t] || t || 'Предмет';
+}
+
+function getItemSourceId(item) {
+    const dropped = item.sources && item.sources.droppedInBiomes ? item.sources.droppedInBiomes : [];
+    const crafted = item.sources && item.sources.craftedInRecipes ? item.sources.craftedInRecipes : [];
+    const used = item.sources && item.sources.usedInRecipes ? item.sources.usedInRecipes : [];
+    const hasBiomes = dropped.length > 0;
+    const isCraftable = crafted.length > 0;
+
+    if (hasBiomes && isCraftable) return 'both';
+    if (hasBiomes) return 'loot';
+    if (isCraftable) return 'craft';
+    if (used.length > 0) return 'ingredient';
+    return 'none';
+}
+
 class ItemsDataManager {
     constructor() {
         this.items = [];
@@ -46,19 +67,32 @@ class ItemsDataManager {
      * Отримати унікальні типи предметів
      */
     getUniqueTypes() {
-        const types = new Set(this.allItems.map(item => {
-            const t = item.type;
-            return t ? t.replace(/^\*+\s*/, '').trim() : 'Предмет';
-        }));
-        return Array.from(types).sort();
+        const types = new Set(this.allItems.map(item => cleanType(item.type)));
+        return Array.from(types).sort((a, b) => a.localeCompare(b));
     }
 
     /**
-     * Отримати унікальні кольори рідкості
+     * Отримати унікальні кольори рідкості в порядку констант
      */
     getUniqueRarities() {
-        const rarities = new Set(this.allItems.map(item => item.rarityColor));
-        return Array.from(rarities);
+        const configRarities = (window.FIRSTBORN_CONFIG && window.FIRSTBORN_CONFIG.RARITIES) || [];
+        const presentRarities = new Set(this.allItems.map(item => item.rarityColor ? item.rarityColor.toUpperCase() : ''));
+        return configRarities
+            .filter(r => presentRarities.has(r.hex.toUpperCase()))
+            .sort((a, b) => a.order - b.order)
+            .map(r => r.hex);
+    }
+
+    /**
+     * Отримати унікальні джерела в порядку констант
+     */
+    getUniqueSources() {
+        const configSources = (window.FIRSTBORN_CONFIG && window.FIRSTBORN_CONFIG.SOURCES) || [];
+        const presentSources = new Set(this.allItems.map(item => getItemSourceId(item)));
+        return configSources
+            .filter(s => presentSources.has(s.id))
+            .sort((a, b) => a.order - b.order)
+            .map(s => s.id);
     }
 
     /**
@@ -75,7 +109,7 @@ class ItemsDataManager {
 
             // Фільтр типу
             if (type && item.type) {
-                const typeClean = item.type.replace(/^\*+\s*/, '').trim();
+                const typeClean = cleanType(item.type);
                 if (typeClean !== type) {
                     return false;
                 }
@@ -83,24 +117,9 @@ class ItemsDataManager {
 
             // Фільтр джерела
             if (source) {
-                const dropped = item.sources && item.sources.droppedInBiomes ? item.sources.droppedInBiomes : [];
-                const crafted = item.sources && item.sources.craftedInRecipes ? item.sources.craftedInRecipes : [];
-                const hasBiomes = dropped.length > 0;
-                const isCraftable = crafted.length > 0;
-
-                switch (source) {
-                    case 'loot':
-                        if (!hasBiomes) return false;
-                        break;
-                    case 'craft':
-                        if (!isCraftable) return false;
-                        break;
-                    case 'both':
-                        if (!hasBiomes || !isCraftable) return false;
-                        break;
-                    case 'ingredient':
-                        if (hasBiomes || isCraftable) return false;
-                        break;
+                const itemSource = getItemSourceId(item);
+                if (itemSource !== source) {
+                    return false;
                 }
             }
 
@@ -121,7 +140,6 @@ class ItemsDataManager {
      * Сортувати предмети
      */
     sort(field = 'rarity', direction = 'desc') {
-        // Нормалізація кольору до верхнього регістру
         const normalizeColor = (color) => {
             return color ? color.toUpperCase() : '#FFFFFF';
         };
@@ -164,3 +182,6 @@ class ItemsDataManager {
 
 // Експорт для використання в інших модулях
 window.ItemsDataManager = ItemsDataManager;
+window.cleanType = cleanType;
+window.getItemSourceId = getItemSourceId;
+

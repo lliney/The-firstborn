@@ -11,6 +11,9 @@ function normalizeColor(color) {
 
 function getRarityClass(color) {
     const normalized = normalizeColor(color);
+    const configRarities = (window.FIRSTBORN_CONFIG && window.FIRSTBORN_CONFIG.RARITIES) || [];
+    const found = configRarities.find(r => r.hex.toUpperCase() === normalized);
+    if (found) return found.cssClass;
     const map = {
         '#FFFFFF': 'rarity-common',
         '#03C20D': 'rarity-uncommon',
@@ -28,6 +31,9 @@ function getRarityClass(color) {
 
 function getRarityName(color) {
     const normalized = normalizeColor(color);
+    const configRarities = (window.FIRSTBORN_CONFIG && window.FIRSTBORN_CONFIG.RARITIES) || [];
+    const found = configRarities.find(r => r.hex.toUpperCase() === normalized);
+    if (found) return found.label;
     const map = {
         '#FFFFFF': 'Звичайна',
         '#03C20D': 'Незвичайна',
@@ -43,21 +49,24 @@ function getRarityName(color) {
     return map[normalized] || 'Невідома';
 }
 
-function getSourceIcon(hasBiomes, isCraftable) {
-    if (hasBiomes && isCraftable) {
-        return '🌍🔨 Лут та крафт';
-    } else if (hasBiomes) {
-        return '🌍 Лут з біомів';
-    } else if (isCraftable) {
-        return '🔨 Крафт';
-    } else {
-        return '⚙️ Інгредієнт';
-    }
+function getSourceLabel(sourceId) {
+    const configSources = (window.FIRSTBORN_CONFIG && window.FIRSTBORN_CONFIG.SOURCES) || [];
+    const found = configSources.find(s => s.id === sourceId);
+    if (found) return found.label;
+    const map = {
+        'loot': 'Лут з біомів',
+        'craft': 'Крафт',
+        'both': 'Лут та крафт',
+        'ingredient': 'Лише як інгредієнт'
+    };
+    return map[sourceId] || '';
 }
 
 function cleanType(type) {
     if (!type) return 'Предмет';
-    return type.replace(/^\*+\s*/, '').trim() || 'Предмет';
+    const t = type.replace(/^\*+\s*/, '').trim();
+    const aliases = (window.FIRSTBORN_CONFIG && window.FIRSTBORN_CONFIG.TYPE_ALIASES) || {};
+    return aliases[t] || t || 'Предмет';
 }
 
 class ItemsUIManager {
@@ -72,9 +81,6 @@ class ItemsUIManager {
         this.allCards = [];
     }
 
-    /**
-     * Ініціалізувати UI елементи та отрендерити картки
-     */
     init() {
         this.container = document.getElementById('items-container');
         this.countElement = document.getElementById('items-count');
@@ -83,27 +89,14 @@ class ItemsUIManager {
         this.sourceFilter = document.getElementById('items-source-filter');
         this.rarityFilter = document.getElementById('items-rarity-filter');
 
-        if (!this.container) {
-            console.error('❌ Контейнер items-container не знайдено');
-            return false;
-        }
+        if (!this.container) return false;
 
         const items = this.dataManager.getAll();
         if (!items || items.length === 0) {
-            this.container.innerHTML = `
-                <div class="col-span-full bg-slate-800 border border-slate-700 rounded-xl p-8 text-center text-slate-400 space-y-3">
-                    <p>Не вдалося завантажити предмети</p>
-                    <button id="items-retry-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm transition cursor-pointer">Спробувати ще раз</button>
-                </div>
-            `;
-            const retryBtn = document.getElementById('items-retry-btn');
-            if (retryBtn) {
-                retryBtn.addEventListener('click', () => {
-                    if (typeof window.initAllItems === 'function') {
-                        window.initAllItems();
-                    }
-                });
-            }
+            this.container.innerHTML = `<div class="col-span-full bg-slate-800 border border-slate-700 rounded-xl p-8 text-center text-slate-400 space-y-3"><p>Не вдалося завантажити предмети</p><button id="items-retry-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm transition cursor-pointer">Спробувати ще раз</button></div>`;
+            document.getElementById('items-retry-btn')?.addEventListener('click', () => {
+                if (typeof window.initAllItems === 'function') window.initAllItems();
+            });
             this.updateCount(0);
             return false;
         }
@@ -111,15 +104,13 @@ class ItemsUIManager {
         this.renderCards(items);
         this.attachEventListeners();
         this.populateTypeFilter();
+        this.populateSourceFilter();
+        this.populateRarityFilter();
         return true;
     }
 
-    /**
-     * Динамічно згенерувати та відрендерити картки предметів
-     */
     renderCards(items) {
         if (!this.container) return;
-
         const fragment = document.createDocumentFragment();
 
         if (!items || items.length === 0) {
@@ -139,24 +130,21 @@ class ItemsUIManager {
             const rarityName = getRarityName(normalizedColor);
             const typeClean = cleanType(item.type);
 
-            const droppedInBiomes = item.sources && item.sources.droppedInBiomes ? item.sources.droppedInBiomes : [];
-            const craftedInRecipes = item.sources && item.sources.craftedInRecipes ? item.sources.craftedInRecipes : [];
-            const hasBiomes = droppedInBiomes.length > 0;
-            const isCraftable = craftedInRecipes.length > 0;
+            const sourceId = typeof getItemSourceId === 'function' ? getItemSourceId(item) : 'none';
+            const sourceLabel = getSourceLabel(sourceId);
 
+            const droppedInBiomes = item.sources && item.sources.droppedInBiomes ? item.sources.droppedInBiomes : [];
             const biomesList = droppedInBiomes.map(d => d.biome || d).filter(Boolean);
             const biomesStr = biomesList.join(',');
-            const sourceIcon = getSourceIcon(hasBiomes, isCraftable);
-            const dataSource = `${hasBiomes ? 'loot' : ''}${isCraftable ? 'craft' : ''}`;
 
             const card = document.createElement('div');
             card.className = `item-card ${rarityClass}`;
             card.setAttribute('data-name', (item.name || '').toLowerCase());
             card.setAttribute('data-type', typeClean);
             card.setAttribute('data-rarity', normalizedColor);
-            card.setAttribute('data-source', dataSource);
+            card.setAttribute('data-source', sourceId);
             card.setAttribute('data-biomes', biomesStr);
-            card.setAttribute('data-craftable', String(isCraftable));
+            card.setAttribute('data-craftable', String(sourceId === 'craft' || sourceId === 'both'));
             card.style.setProperty('--rarity-color', normalizedColor);
 
             const iconDiv = document.createElement('div');
@@ -190,7 +178,7 @@ class ItemsUIManager {
 
             const sourceSpan = document.createElement('span');
             sourceSpan.className = 'item-card__source';
-            sourceSpan.textContent = sourceIcon;
+            sourceSpan.textContent = sourceLabel;
 
             metaDiv.appendChild(badgeSpan);
             metaDiv.appendChild(raritySpan);
@@ -219,9 +207,7 @@ class ItemsUIManager {
     }
 
 
-    /**
-     * Прикріпити обробники подій
-     */
+
     attachEventListeners() {
         if (this.searchInput) {
             this.searchInput.addEventListener('input', () => this.applyFilters());
@@ -236,7 +222,6 @@ class ItemsUIManager {
             this.rarityFilter.addEventListener('change', () => this.applyFilters());
         }
 
-        // Додаємо клік по картках
         this.allCards.forEach(card => {
             card.addEventListener('click', () => {
                 const name = card.querySelector('.item-card__name')?.textContent;
@@ -245,17 +230,11 @@ class ItemsUIManager {
         });
     }
 
-    /**
-     * Заповнити фільтр типів
-     */
     populateTypeFilter() {
         if (!this.typeFilter) return;
-        
-        // Очищаємо всі опції, окрім першої ("Усі типи")
         while (this.typeFilter.options.length > 1) {
             this.typeFilter.remove(1);
         }
-
         const types = this.dataManager.getUniqueTypes();
         types.forEach(type => {
             if (!type) return;
@@ -266,9 +245,34 @@ class ItemsUIManager {
         });
     }
 
-    /**
-     * Застосувати всі фільтри
-     */
+    populateSourceFilter() {
+        if (!this.sourceFilter) return;
+        while (this.sourceFilter.options.length > 1) {
+            this.sourceFilter.remove(1);
+        }
+        const configSources = (window.FIRSTBORN_CONFIG && window.FIRSTBORN_CONFIG.SOURCES) || [];
+        configSources.forEach(s => {
+            const option = document.createElement('option');
+            option.value = s.id;
+            option.textContent = s.label;
+            this.sourceFilter.appendChild(option);
+        });
+    }
+
+    populateRarityFilter() {
+        if (!this.rarityFilter) return;
+        while (this.rarityFilter.options.length > 1) {
+            this.rarityFilter.remove(1);
+        }
+        const configRarities = (window.FIRSTBORN_CONFIG && window.FIRSTBORN_CONFIG.RARITIES) || [];
+        configRarities.forEach(r => {
+            const option = document.createElement('option');
+            option.value = r.hex;
+            option.textContent = r.label;
+            this.rarityFilter.appendChild(option);
+        });
+    }
+
     applyFilters() {
         const searchText = this.searchInput?.value.toLowerCase() || '';
         const selectedType = this.typeFilter?.value || '';
@@ -280,7 +284,6 @@ class ItemsUIManager {
         this.allCards.forEach(card => {
             let visible = true;
 
-            // Фільтр пошуку
             if (searchText) {
                 const name = card.dataset.name || '';
                 if (!name.includes(searchText)) {
@@ -288,7 +291,6 @@ class ItemsUIManager {
                 }
             }
 
-            // Фільтр типу
             if (selectedType && visible) {
                 const cardType = card.dataset.type || '';
                 if (cardType !== selectedType) {
@@ -296,30 +298,13 @@ class ItemsUIManager {
                 }
             }
 
-            // Фільтр джерела
             if (selectedSource && visible) {
                 const source = card.dataset.source || '';
-                const biomes = card.dataset.biomes || '';
-                const craftable = card.dataset.craftable === 'true';
-
-                switch (selectedSource) {
-                    case 'loot':
-                        if (!biomes) visible = false;
-                        break;
-                    case 'craft':
-                        if (!craftable) visible = false;
-                        break;
-                    case 'both':
-                        if (!biomes || !craftable) visible = false;
-                        break;
-                    case 'ingredient':
-                        // Інгредієнт - все, що не лут і не крафт
-                        if (biomes || craftable) visible = false;
-                        break;
+                if (source !== selectedSource) {
+                    visible = false;
                 }
             }
 
-            // Фільтр рідкості
             if (selectedRarity && visible) {
                 const rarity = card.dataset.rarity || '';
                 if (rarity.toUpperCase() !== selectedRarity.toUpperCase()) {
@@ -327,7 +312,6 @@ class ItemsUIManager {
                 }
             }
 
-            // Показуємо/ховаємо картку
             card.style.display = visible ? 'flex' : 'none';
             if (visible) visibleCount++;
         });
@@ -335,9 +319,6 @@ class ItemsUIManager {
         this.updateCount(visibleCount);
     }
 
-    /**
-     * Оновити лічильник
-     */
     updateCount(count) {
         const total = count !== undefined ? count : this.allCards.length;
         if (this.countElement) {
@@ -345,12 +326,8 @@ class ItemsUIManager {
         }
     }
 
-    /**
-     * Обробник кліку по предмету
-     */
     onItemClick(item) {
         console.log('Клік по предмету:', item);
-        // Тут можна додати модальне вікно з детальною інформацією
     }
 }
 
