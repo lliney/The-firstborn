@@ -1,0 +1,8 @@
+ level                                   image_file power       hp     atk   armor speed fragments_needed                                                raw_tokens
+     1   Рівні/Герой 5 зірок/Боєць/Screenshot_1.png   —.7        4   8 527     396   "50          OBPA3bI              —.7 | 4 | 8 527 | 396 | "50 | 45 | Lv 1 | 36
+    10  Рівні/Герой 5 зірок/Боєць/Screenshot_10.png   —.7        4 g 2,44K   1,83K  232,          OBPA3bI     —.7 | 4 | g 2,44K | 1,83K | 232, | 208 | Lvl 10 | 165
+    25  Рівні/Герой 5 зірок/Боєць/Screenshot_25.png     2        4   > 45K   3,38K 430 .          OBPA3bI        2 | 4 | > 45K | 3,38K | 430 . | 383 | ivi 25 | 506
+    50  Рівні/Герой 5 зірок/Боєць/Screenshot_50.png     2      —.7       4 @ 7,15K 5,37K          OBPA3bI        2 | —.7 | 4 | @ 7,15K | 5,37K | 684 | 610 | Lvl 50
+    75  Рівні/Герой 5 зірок/Боєць/Screenshot_75.png   —.7        4  g 937K   7,04K   894          OBPA3bI       —.7 | 4 | g 937K | 7,04K | 894 | 799 | iwi 75 | 639
+   100 Рівні/Герой 5 зірок/Боєць/Screenshot_100.png     4 ¢ 16,67K  12,52K   1,59K 1,42K        / OBPA3bI   4 | ¢ 16,67K | 12,52K | 1,59K | 1,42K | ty 100 | 4 | “4
+   111 Рівні/Герой 5 зірок/Боєць/Screenshot_111.png     4 ¢ 18,02K  13,54K   1,72K 1,53K          OBPA3bI 4 | ¢ 18,02K | 13,54K | 1,72K | 1,53K | uv 111 | 122K | 0

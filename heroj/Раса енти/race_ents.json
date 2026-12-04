@@ -1,0 +1,21 @@
+{
+  "id": "ents",
+  "name": "Енти",
+
+  "class": "Інтелект",
+
+  "innate_skills": [
+    {
+      "name": "Древесная стойкость",
+      "effect": "Імунітет до Сну"
+    },
+    {
+      "name": "Древесная стойкость",
+      "effect": "Імунітет до Яду"
+    }
+  ],
+
+  "advantage_against": "Первороджені",
+  "damage_bonus_percent": 50,
+  "damage_reduction_percent": 50
+}

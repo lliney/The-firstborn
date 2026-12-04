@@ -1,0 +1,26 @@
+{
+  "id": "tarnold_dryroot",
+  "name": "Тарнольд Суховенец",
+  "img": "img/hero/ent-fighter-01.png",
+
+  "tier": 2,
+
+  "source": "Біоми",
+
+  "race": "Енти",
+  "class": "Інтелект",
+  "alliance": "Боєць",
+
+  "skills": {
+    "battle": [
+      {
+        "name": "Зов леса",
+        "type": "Активний",
+        "chance": 30,
+        "description": "Атакує 1 випадкового супротивника, завдаючи йому 500% шкоди."
+      }
+    ],
+
+    "bonus": []
+  }
+}

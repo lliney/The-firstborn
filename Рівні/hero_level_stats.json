@@ -1,0 +1,1112 @@
+[
+    {
+        "level": 1,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_1.png",
+        "power": "700",
+        "hp": "8,53K",
+        "atk": "396",
+        "armor": "396",
+        "speed": "36",
+        "fragments_needed": "36"
+    },
+    {
+        "level": 2,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_2.png",
+        "power": "1,02K",
+        "hp": "8,62K",
+        "atk": "420",
+        "armor": "416",
+        "speed": "55",
+        "fragments_needed": "40"
+    },
+    {
+        "level": 3,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_3.png",
+        "power": "1,27K",
+        "hp": "8,69K",
+        "atk": "439",
+        "armor": "433",
+        "speed": "70",
+        "fragments_needed": "45"
+    },
+    {
+        "level": 4,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_4.png",
+        "power": "1,51K",
+        "hp": "8,76K",
+        "atk": "457",
+        "armor": "449",
+        "speed": "84",
+        "fragments_needed": "50"
+    },
+    {
+        "level": 5,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_5.png",
+        "power": "1,74K",
+        "hp": "8,83K",
+        "atk": "475",
+        "armor": "463",
+        "speed": "97",
+        "fragments_needed": "55"
+    },
+    {
+        "level": 6,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_6.png",
+        "power": "1,95K",
+        "hp": "8,89K",
+        "atk": "491",
+        "armor": "477",
+        "speed": "110",
+        "fragments_needed": "61"
+    },
+    {
+        "level": 7,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_7.png",
+        "power": "2,16K",
+        "hp": "8,95K",
+        "atk": "507",
+        "armor": "491",
+        "speed": "123",
+        "fragments_needed": "66"
+    },
+    {
+        "level": 8,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_8.png",
+        "power": "2,37K",
+        "hp": "9,01K",
+        "atk": "523",
+        "armor": "505",
+        "speed": "135",
+        "fragments_needed": "72"
+    },
+    {
+        "level": 9,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_9.png",
+        "power": "2,57K",
+        "hp": "9,07K",
+        "atk": "538",
+        "armor": "518",
+        "speed": "147",
+        "fragments_needed": "78"
+    },
+    {
+        "level": 10,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_10.png",
+        "power": "2,76K",
+        "hp": "9,12K",
+        "atk": "553",
+        "armor": "531",
+        "speed": "159",
+        "fragments_needed": "84"
+    },
+    {
+        "level": 11,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_11.png",
+        "power": "2,96K",
+        "hp": "9,18K",
+        "atk": "568",
+        "armor": "543",
+        "speed": "170",
+        "fragments_needed": "89"
+    },
+    {
+        "level": 12,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_12.png",
+        "power": "3,15K",
+        "hp": "9,23K",
+        "atk": "583",
+        "armor": "556",
+        "speed": "182",
+        "fragments_needed": "95"
+    },
+    {
+        "level": 13,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_13.png",
+        "power": "3,33K",
+        "hp": "9,29K",
+        "atk": "597",
+        "armor": "568",
+        "speed": "193",
+        "fragments_needed": "101"
+    },
+    {
+        "level": 14,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_14.png",
+        "power": "3,52K",
+        "hp": "9,34K",
+        "atk": "611",
+        "armor": "580",
+        "speed": "204",
+        "fragments_needed": "107"
+    },
+    {
+        "level": 15,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_15.png",
+        "power": "3,70K",
+        "hp": "9,40K",
+        "atk": "625",
+        "armor": "592",
+        "speed": "215",
+        "fragments_needed": "114"
+    },
+    {
+        "level": 16,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_16.png",
+        "power": "3,88K",
+        "hp": "9,45K",
+        "atk": "639",
+        "armor": "604",
+        "speed": "226",
+        "fragments_needed": "120"
+    },
+    {
+        "level": 17,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_17.png",
+        "power": "4,06K",
+        "hp": "9,50K",
+        "atk": "653",
+        "armor": "616",
+        "speed": "236",
+        "fragments_needed": "126"
+    },
+    {
+        "level": 18,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_18.png",
+        "power": "4,24K",
+        "hp": "9,55K",
+        "atk": "666",
+        "armor": "627",
+        "speed": "247",
+        "fragments_needed": "132"
+    },
+    {
+        "level": 19,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_19.png",
+        "power": "4,42K",
+        "hp": "9,60K",
+        "atk": "680",
+        "armor": "639",
+        "speed": "257",
+        "fragments_needed": "138"
+    },
+    {
+        "level": 20,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_20.png",
+        "power": "4,59K",
+        "hp": "9,65K",
+        "atk": "693",
+        "armor": "650",
+        "speed": "268",
+        "fragments_needed": "145"
+    },
+    {
+        "level": 21,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_21.png",
+        "power": "4,77K",
+        "hp": "9,70K",
+        "atk": "706",
+        "armor": "662",
+        "speed": "278",
+        "fragments_needed": "151"
+    },
+    {
+        "level": 22,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_22.png",
+        "power": "4,94K",
+        "hp": "9,75K",
+        "atk": "720",
+        "armor": "673",
+        "speed": "289",
+        "fragments_needed": "157"
+    },
+    {
+        "level": 23,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_23.png",
+        "power": "5,11K",
+        "hp": "9,80K",
+        "atk": "733",
+        "armor": "684",
+        "speed": "299",
+        "fragments_needed": "164"
+    },
+    {
+        "level": 24,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_24.png",
+        "power": "5,28K",
+        "hp": "9,85K",
+        "atk": "746",
+        "armor": "695",
+        "speed": "309",
+        "fragments_needed": "170"
+    },
+    {
+        "level": 25,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_25.png",
+        "power": "5,45K",
+        "hp": "9,90K",
+        "atk": "758",
+        "armor": "706",
+        "speed": "319",
+        "fragments_needed": "177"
+    },
+    {
+        "level": 26,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_26.png",
+        "power": "5,62K",
+        "hp": "9,95K",
+        "atk": "771",
+        "armor": "717",
+        "speed": "329",
+        "fragments_needed": "183"
+    },
+    {
+        "level": 27,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_27.png",
+        "power": "5,78K",
+        "hp": "10,00K",
+        "atk": "784",
+        "armor": "728",
+        "speed": "339",
+        "fragments_needed": "190"
+    },
+    {
+        "level": 28,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_28.png",
+        "power": "5,95K",
+        "hp": "10,05K",
+        "atk": "797",
+        "armor": "739",
+        "speed": "349",
+        "fragments_needed": "196"
+    },
+    {
+        "level": 29,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_29.png",
+        "power": "6,11K",
+        "hp": "10,09K",
+        "atk": "809",
+        "armor": "750",
+        "speed": "359",
+        "fragments_needed": "203"
+    },
+    {
+        "level": 30,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_30.png",
+        "power": "6,28K",
+        "hp": "10,14K",
+        "atk": "822",
+        "armor": "761",
+        "speed": "368",
+        "fragments_needed": "209"
+    },
+    {
+        "level": 31,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_31.png",
+        "power": "6,44K",
+        "hp": "10,19K",
+        "atk": "834",
+        "armor": "771",
+        "speed": "378",
+        "fragments_needed": "216"
+    },
+    {
+        "level": 32,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_32.png",
+        "power": "6,60K",
+        "hp": "10,23K",
+        "atk": "847",
+        "armor": "782",
+        "speed": "388",
+        "fragments_needed": "223"
+    },
+    {
+        "level": 33,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_33.png",
+        "power": "6,76K",
+        "hp": "10,28K",
+        "atk": "859",
+        "armor": "793",
+        "speed": "398",
+        "fragments_needed": "229"
+    },
+    {
+        "level": 34,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_34.png",
+        "power": "6,92K",
+        "hp": "10,33K",
+        "atk": "871",
+        "armor": "803",
+        "speed": "407",
+        "fragments_needed": "236"
+    },
+    {
+        "level": 35,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_35.png",
+        "power": "7,08K",
+        "hp": "10,37K",
+        "atk": "884",
+        "armor": "814",
+        "speed": "417",
+        "fragments_needed": "243"
+    },
+    {
+        "level": 36,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_36.png",
+        "power": "7,24K",
+        "hp": "10,42K",
+        "atk": "896",
+        "armor": "824",
+        "speed": "426",
+        "fragments_needed": "249"
+    },
+    {
+        "level": 37,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_37.png",
+        "power": "7,40K",
+        "hp": "10,47K",
+        "atk": "908",
+        "armor": "834",
+        "speed": "436",
+        "fragments_needed": "256"
+    },
+    {
+        "level": 38,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_38.png",
+        "power": "7,56K",
+        "hp": "10,51K",
+        "atk": "920",
+        "armor": "845",
+        "speed": "445",
+        "fragments_needed": "263"
+    },
+    {
+        "level": 39,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_39.png",
+        "power": "7,72K",
+        "hp": "10,56K",
+        "atk": "932",
+        "armor": "855",
+        "speed": "454",
+        "fragments_needed": "270"
+    },
+    {
+        "level": 40,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_40.png",
+        "power": "7,87K",
+        "hp": "10,60K",
+        "atk": "944",
+        "armor": "865",
+        "speed": "464",
+        "fragments_needed": "276"
+    },
+    {
+        "level": 41,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_41.png",
+        "power": "8,03K",
+        "hp": "10,65K",
+        "atk": "956",
+        "armor": "875",
+        "speed": "473",
+        "fragments_needed": "283"
+    },
+    {
+        "level": 42,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_42.png",
+        "power": "8,19K",
+        "hp": "10,69K",
+        "atk": "968",
+        "armor": "886",
+        "speed": "482",
+        "fragments_needed": "290"
+    },
+    {
+        "level": 43,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_43.png",
+        "power": "8,34K",
+        "hp": "10,74K",
+        "atk": "980",
+        "armor": "896",
+        "speed": "492",
+        "fragments_needed": "297"
+    },
+    {
+        "level": 44,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_44.png",
+        "power": "8,49K",
+        "hp": "10,78K",
+        "atk": "991",
+        "armor": "906",
+        "speed": "501",
+        "fragments_needed": "304"
+    },
+    {
+        "level": 45,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_45.png",
+        "power": "8,65K",
+        "hp": "10,83K",
+        "atk": "1003",
+        "armor": "916",
+        "speed": "510",
+        "fragments_needed": "311"
+    },
+    {
+        "level": 46,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_46.png",
+        "power": "8,80K",
+        "hp": "10,87K",
+        "atk": "1015",
+        "armor": "926",
+        "speed": "519",
+        "fragments_needed": "318"
+    },
+    {
+        "level": 47,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_47.png",
+        "power": "8,95K",
+        "hp": "10,92K",
+        "atk": "1027",
+        "armor": "936",
+        "speed": "528",
+        "fragments_needed": "324"
+    },
+    {
+        "level": 48,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_48.png",
+        "power": "9,11K",
+        "hp": "10,96K",
+        "atk": "1038",
+        "armor": "946",
+        "speed": "537",
+        "fragments_needed": "331"
+    },
+    {
+        "level": 49,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_49.png",
+        "power": "9,26K",
+        "hp": "11,00K",
+        "atk": "1050",
+        "armor": "956",
+        "speed": "546",
+        "fragments_needed": "338"
+    },
+    {
+        "level": 50,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_50.png",
+        "power": "9,41K",
+        "hp": "11,05K",
+        "atk": "1061",
+        "armor": "966",
+        "speed": "556",
+        "fragments_needed": "345"
+    },
+    {
+        "level": 51,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_51.png",
+        "power": "9,56K",
+        "hp": "11,09K",
+        "atk": "1073",
+        "armor": "976",
+        "speed": "565",
+        "fragments_needed": "352"
+    },
+    {
+        "level": 52,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_52.png",
+        "power": "9,71K",
+        "hp": "11,13K",
+        "atk": "1084",
+        "armor": "986",
+        "speed": "573",
+        "fragments_needed": "359"
+    },
+    {
+        "level": 53,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_53.png",
+        "power": "9,86K",
+        "hp": "11,18K",
+        "atk": "1096",
+        "armor": "995",
+        "speed": "582",
+        "fragments_needed": "366"
+    },
+    {
+        "level": 54,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_54.png",
+        "power": "10,01K",
+        "hp": "11,22K",
+        "atk": "1107",
+        "armor": "1005",
+        "speed": "591",
+        "fragments_needed": "373"
+    },
+    {
+        "level": 55,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_55.png",
+        "power": "10,16K",
+        "hp": "11,27K",
+        "atk": "1119",
+        "armor": "1015",
+        "speed": "600",
+        "fragments_needed": "380"
+    },
+    {
+        "level": 56,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_56.png",
+        "power": "10,31K",
+        "hp": "11,31K",
+        "atk": "1130",
+        "armor": "1025",
+        "speed": "609",
+        "fragments_needed": "387"
+    },
+    {
+        "level": 57,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_57.png",
+        "power": "10,46K",
+        "hp": "11,35K",
+        "atk": "1141",
+        "armor": "1034",
+        "speed": "618",
+        "fragments_needed": "394"
+    },
+    {
+        "level": 58,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_58.png",
+        "power": "10,61K",
+        "hp": "11,39K",
+        "atk": "1153",
+        "armor": "1044",
+        "speed": "627",
+        "fragments_needed": "401"
+    },
+    {
+        "level": 59,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_59.png",
+        "power": "10,75K",
+        "hp": "11,44K",
+        "atk": "1164",
+        "armor": "1054",
+        "speed": "636",
+        "fragments_needed": "408"
+    },
+    {
+        "level": 60,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_60.png",
+        "power": "10,90K",
+        "hp": "11,48K",
+        "atk": "1175",
+        "armor": "1063",
+        "speed": "644",
+        "fragments_needed": "415"
+    },
+    {
+        "level": 61,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_61.png",
+        "power": "11,05K",
+        "hp": "11,52K",
+        "atk": "1186",
+        "armor": "1073",
+        "speed": "653",
+        "fragments_needed": "423"
+    },
+    {
+        "level": 62,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_62.png",
+        "power": "11,19K",
+        "hp": "11,56K",
+        "atk": "1198",
+        "armor": "1083",
+        "speed": "662",
+        "fragments_needed": "430"
+    },
+    {
+        "level": 63,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_63.png",
+        "power": "11,34K",
+        "hp": "11,61K",
+        "atk": "1209",
+        "armor": "1092",
+        "speed": "671",
+        "fragments_needed": "437"
+    },
+    {
+        "level": 64,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_64.png",
+        "power": "11,48K",
+        "hp": "11,65K",
+        "atk": "1220",
+        "armor": "1102",
+        "speed": "679",
+        "fragments_needed": "444"
+    },
+    {
+        "level": 65,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_65.png",
+        "power": "11,63K",
+        "hp": "11,69K",
+        "atk": "1231",
+        "armor": "1111",
+        "speed": "688",
+        "fragments_needed": "451"
+    },
+    {
+        "level": 66,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_66.png",
+        "power": "11,77K",
+        "hp": "11,73K",
+        "atk": "1242",
+        "armor": "1121",
+        "speed": "697",
+        "fragments_needed": "458"
+    },
+    {
+        "level": 67,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_67.png",
+        "power": "11,92K",
+        "hp": "11,77K",
+        "atk": "1253",
+        "armor": "1130",
+        "speed": "705",
+        "fragments_needed": "465"
+    },
+    {
+        "level": 68,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_68.png",
+        "power": "12,06K",
+        "hp": "11,82K",
+        "atk": "1264",
+        "armor": "1140",
+        "speed": "714",
+        "fragments_needed": "473"
+    },
+    {
+        "level": 69,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_69.png",
+        "power": "12,21K",
+        "hp": "11,86K",
+        "atk": "1275",
+        "armor": "1149",
+        "speed": "723",
+        "fragments_needed": "480"
+    },
+    {
+        "level": 70,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_70.png",
+        "power": "12,35K",
+        "hp": "11,90K",
+        "atk": "1286",
+        "armor": "1158",
+        "speed": "731",
+        "fragments_needed": "487"
+    },
+    {
+        "level": 71,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_71.png",
+        "power": "12,49K",
+        "hp": "11,94K",
+        "atk": "1297",
+        "armor": "1168",
+        "speed": "740",
+        "fragments_needed": "494"
+    },
+    {
+        "level": 72,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_72.png",
+        "power": "12,64K",
+        "hp": "11,98K",
+        "atk": "1308",
+        "armor": "1177",
+        "speed": "748",
+        "fragments_needed": "501"
+    },
+    {
+        "level": 73,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_73.png",
+        "power": "12,78K",
+        "hp": "12,02K",
+        "atk": "1319",
+        "armor": "1186",
+        "speed": "757",
+        "fragments_needed": "509"
+    },
+    {
+        "level": 74,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_74.png",
+        "power": "12,92K",
+        "hp": "12,06K",
+        "atk": "1330",
+        "armor": "1196",
+        "speed": "765",
+        "fragments_needed": "516"
+    },
+    {
+        "level": 75,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_75.png",
+        "power": "13,06K",
+        "hp": "12,11K",
+        "atk": "1341",
+        "armor": "1205",
+        "speed": "774",
+        "fragments_needed": "523"
+    },
+    {
+        "level": 76,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_76.png",
+        "power": "13,21K",
+        "hp": "12,15K",
+        "atk": "1352",
+        "armor": "1214",
+        "speed": "782",
+        "fragments_needed": "530"
+    },
+    {
+        "level": 77,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_77.png",
+        "power": "13,35K",
+        "hp": "12,19K",
+        "atk": "1362",
+        "armor": "1224",
+        "speed": "791",
+        "fragments_needed": "538"
+    },
+    {
+        "level": 78,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_78.png",
+        "power": "13,49K",
+        "hp": "12,23K",
+        "atk": "1373",
+        "armor": "1233",
+        "speed": "799",
+        "fragments_needed": "545"
+    },
+    {
+        "level": 79,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_79.png",
+        "power": "13,63K",
+        "hp": "12,27K",
+        "atk": "1384",
+        "armor": "1242",
+        "speed": "807",
+        "fragments_needed": "552"
+    },
+    {
+        "level": 80,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_80.png",
+        "power": "13,77K",
+        "hp": "12,31K",
+        "atk": "1395",
+        "armor": "1251",
+        "speed": "816",
+        "fragments_needed": "559"
+    },
+    {
+        "level": 81,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_81.png",
+        "power": "13,91K",
+        "hp": "12,35K",
+        "atk": "1406",
+        "armor": "1261",
+        "speed": "824",
+        "fragments_needed": "567"
+    },
+    {
+        "level": 82,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_82.png",
+        "power": "14,05K",
+        "hp": "12,39K",
+        "atk": "1416",
+        "armor": "1270",
+        "speed": "833",
+        "fragments_needed": "574"
+    },
+    {
+        "level": 83,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_83.png",
+        "power": "14,19K",
+        "hp": "12,43K",
+        "atk": "1427",
+        "armor": "1279",
+        "speed": "841",
+        "fragments_needed": "581"
+    },
+    {
+        "level": 84,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_84.png",
+        "power": "14,33K",
+        "hp": "12,47K",
+        "atk": "1438",
+        "armor": "1288",
+        "speed": "849",
+        "fragments_needed": "589"
+    },
+    {
+        "level": 85,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_85.png",
+        "power": "14,47K",
+        "hp": "12,51K",
+        "atk": "1448",
+        "armor": "1297",
+        "speed": "858",
+        "fragments_needed": "596"
+    },
+    {
+        "level": 86,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_86.png",
+        "power": "14,61K",
+        "hp": "12,55K",
+        "atk": "1459",
+        "armor": "1306",
+        "speed": "866",
+        "fragments_needed": "603"
+    },
+    {
+        "level": 87,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_87.png",
+        "power": "14,75K",
+        "hp": "12,59K",
+        "atk": "1470",
+        "armor": "1315",
+        "speed": "874",
+        "fragments_needed": "611"
+    },
+    {
+        "level": 88,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_88.png",
+        "power": "14,89K",
+        "hp": "12,63K",
+        "atk": "1480",
+        "armor": "1325",
+        "speed": "883",
+        "fragments_needed": "618"
+    },
+    {
+        "level": 89,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_89.png",
+        "power": "15,03K",
+        "hp": "12,67K",
+        "atk": "1491",
+        "armor": "1334",
+        "speed": "891",
+        "fragments_needed": "625"
+    },
+    {
+        "level": 90,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_90.png",
+        "power": "15,16K",
+        "hp": "12,71K",
+        "atk": "1501",
+        "armor": "1343",
+        "speed": "899",
+        "fragments_needed": "633"
+    },
+    {
+        "level": 91,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_91.png",
+        "power": "15,30K",
+        "hp": "12,75K",
+        "atk": "1512",
+        "armor": "1352",
+        "speed": "907",
+        "fragments_needed": "640"
+    },
+    {
+        "level": 92,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_92.png",
+        "power": "15,44K",
+        "hp": "12,79K",
+        "atk": "1522",
+        "armor": "1361",
+        "speed": "916",
+        "fragments_needed": "648"
+    },
+    {
+        "level": 93,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_93.png",
+        "power": "15,58K",
+        "hp": "12,83K",
+        "atk": "1533",
+        "armor": "1370",
+        "speed": "924",
+        "fragments_needed": "655"
+    },
+    {
+        "level": 94,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_94.png",
+        "power": "15,72K",
+        "hp": "12,87K",
+        "atk": "1543",
+        "armor": "1379",
+        "speed": "932",
+        "fragments_needed": "662"
+    },
+    {
+        "level": 95,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_95.png",
+        "power": "15,85K",
+        "hp": "12,91K",
+        "atk": "1554",
+        "armor": "1388",
+        "speed": "940",
+        "fragments_needed": "670"
+    },
+    {
+        "level": 96,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_96.png",
+        "power": "15,99K",
+        "hp": "12,95K",
+        "atk": "1564",
+        "armor": "1397",
+        "speed": "948",
+        "fragments_needed": "677"
+    },
+    {
+        "level": 97,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_97.png",
+        "power": "16,13K",
+        "hp": "12,99K",
+        "atk": "1575",
+        "armor": "1406",
+        "speed": "957",
+        "fragments_needed": "685"
+    },
+    {
+        "level": 98,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_98.png",
+        "power": "16,26K",
+        "hp": "13,03K",
+        "atk": "1585",
+        "armor": "1415",
+        "speed": "965",
+        "fragments_needed": "692"
+    },
+    {
+        "level": 99,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_99.png",
+        "power": "16,40K",
+        "hp": "13,07K",
+        "atk": "1596",
+        "armor": "1423",
+        "speed": "973",
+        "fragments_needed": "700"
+    },
+    {
+        "level": 100,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_100.png",
+        "power": "16,54K",
+        "hp": "13,11K",
+        "atk": "1606",
+        "armor": "1432",
+        "speed": "981",
+        "fragments_needed": "707"
+    },
+    {
+        "level": 101,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_101.png",
+        "power": "16,67K",
+        "hp": "13,15K",
+        "atk": "1616",
+        "armor": "1441",
+        "speed": "989",
+        "fragments_needed": "714"
+    },
+    {
+        "level": 102,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_102.png",
+        "power": "16,81K",
+        "hp": "13,19K",
+        "atk": "1627",
+        "armor": "1450",
+        "speed": "997",
+        "fragments_needed": "722"
+    },
+    {
+        "level": 103,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_103.png",
+        "power": "16,94K",
+        "hp": "13,23K",
+        "atk": "1637",
+        "armor": "1459",
+        "speed": "1005",
+        "fragments_needed": "729"
+    },
+    {
+        "level": 104,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_104.png",
+        "power": "17,08K",
+        "hp": "13,27K",
+        "atk": "1648",
+        "armor": "1468",
+        "speed": "1013",
+        "fragments_needed": "737"
+    },
+    {
+        "level": 105,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_105.png",
+        "power": "17,21K",
+        "hp": "13,31K",
+        "atk": "1658",
+        "armor": "1477",
+        "speed": "1021",
+        "fragments_needed": "744"
+    },
+    {
+        "level": 106,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_106.png",
+        "power": "17,35K",
+        "hp": "13,35K",
+        "atk": "1668",
+        "armor": "1486",
+        "speed": "1029",
+        "fragments_needed": "752"
+    },
+    {
+        "level": 107,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_107.png",
+        "power": "17,48K",
+        "hp": "13,38K",
+        "atk": "1678",
+        "armor": "1494",
+        "speed": "1037",
+        "fragments_needed": "759"
+    },
+    {
+        "level": 108,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_108.png",
+        "power": "17,62K",
+        "hp": "13,42K",
+        "atk": "1689",
+        "armor": "1503",
+        "speed": "1045",
+        "fragments_needed": "767"
+    },
+    {
+        "level": 109,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_109.png",
+        "power": "17,75K",
+        "hp": "13,46K",
+        "atk": "1699",
+        "armor": "1512",
+        "speed": "1053",
+        "fragments_needed": "774"
+    },
+    {
+        "level": 110,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_110.png",
+        "power": "17,89K",
+        "hp": "13,50K",
+        "atk": "1709",
+        "armor": "1521",
+        "speed": "1062",
+        "fragments_needed": "782"
+    },
+    {
+        "level": 111,
+        "image_file": "Рівні/Герой 5 зірок/Боєць/Screenshot_111.png",
+        "power": "18,02K",
+        "hp": "13,54K",
+        "atk": "1720",
+        "armor": "1530",
+        "speed": "1070",
+        "fragments_needed": "0"
+    }
+]

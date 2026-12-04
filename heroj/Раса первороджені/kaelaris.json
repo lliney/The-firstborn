@@ -1,0 +1,26 @@
+{
+  "id": "kaelaris",
+  "name": "Каэларис",
+  "img": "img/hero/firstborn-fighter-01.png",
+
+  "tier": 2,
+
+  "source": "Біоми",
+
+  "race": "Первороджені",
+  "class": "Сила",
+  "alliance": "Боєць",
+
+  "skills": {
+    "battle": [
+      {
+        "name": "Натиск древних",
+        "type": "Активний",
+        "chance": 30,
+        "description": "Атакує 3 випадкових супротивників, завдаючи їм 170% шкоди."
+      }
+    ],
+
+    "bonus": []
+  }
+}

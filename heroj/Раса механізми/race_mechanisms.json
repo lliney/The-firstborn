@@ -1,0 +1,21 @@
+{
+  "id": "mechanisms",
+  "name": "Механізми",
+
+  "class": "Ловкість",
+
+  "innate_skills": [
+    {
+      "name": "Металлический корпус",
+      "effect": "Імунітет до Бомб"
+    },
+    {
+      "name": "Металлический корпус",
+      "effect": "Імунітет до Вірусу"
+    }
+  ],
+
+  "advantage_against": "Енти",
+  "damage_bonus_percent": 50,
+  "damage_reduction_percent": 50
+}

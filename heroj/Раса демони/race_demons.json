@@ -1,0 +1,21 @@
+{
+  "id": "demons",
+  "name": "Демони",
+
+  "class": "Сила",
+
+  "innate_skills": [
+    {
+      "name": "Пекельна плоть",
+      "effect": "Імунітет до Горіння"
+    },
+    {
+      "name": "Пекельна плоть",
+      "effect": "Імунітет до Вірусу"
+    }
+  ],
+
+  "advantage_against": "Нежить",
+  "damage_bonus_percent": 50,
+  "damage_reduction_percent": 50
+}

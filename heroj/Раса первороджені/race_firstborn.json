@@ -1,0 +1,21 @@
+{
+  "id": "firstborn",
+  "name": "Первороджені",
+
+  "class": "Сила",
+
+  "innate_skills": [
+    {
+      "name": "Первородная воля",
+      "effect": "Імунітет до Сну"
+    },
+    {
+      "name": "Первородная воля",
+      "effect": "Імунітет до Паралічу"
+    }
+  ],
+
+  "advantage_against": "Люди",
+  "damage_bonus_percent": 50,
+  "damage_reduction_percent": 50
+}

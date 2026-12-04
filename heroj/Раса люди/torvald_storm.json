@@ -1,0 +1,21 @@
+{
+  "id": "torvald_storm",
+  "name": "Торвальд Буря",
+  "img": "img/hero/human-tank-01.png",
+  "tier": 2,
+  "source": "Біоми",
+  "race": "Люди",
+  "class": "Сила",
+  "alliance": "Захисник",
+  "skills": {
+    "battle": [
+      {
+        "name": "Захисник",
+        "type": "Активний",
+        "chance": 50,
+        "description": "Накладає на себе ефект Захисник на 2 ходи. Захисник — персонаж першим отримує удар."
+      }
+    ],
+    "bonus": []
+  }
+}

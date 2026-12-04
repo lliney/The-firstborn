@@ -1,0 +1,21 @@
+{
+  "id": "sarn_thorn",
+  "name": "Сарн Колючий",
+  "img": "img/hero/human-bufer-02.png",
+  "tier": 2,
+  "source": "Біоми",
+  "race": "Люди",
+  "class": "Сила",
+  "alliance": "Боєць",
+  "skills": {
+    "battle": [
+      {
+        "name": "Пісня війни",
+        "type": "Активний",
+        "chance": 75,
+        "description": "Підвищує шкоду випадковому союзному персонажу раси Люди альянсу Боєць на 65%."
+      }
+    ],
+    "bonus": []
+  }
+}

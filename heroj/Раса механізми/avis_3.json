@@ -1,0 +1,26 @@
+{
+  "id": "avis_3",
+  "name": "Авис-3",
+  "img": "img/hero/mechanism-fighter-01.png",
+
+  "tier": 2,
+
+  "source": "Біоми",
+
+  "race": "Механізми",
+  "class": "Ловкість",
+  "alliance": "Боєць",
+
+  "skills": {
+    "battle": [
+      {
+        "name": "Заряд возмездия",
+        "type": "Активний",
+        "chance": 30,
+        "description": "Атакує 2 випадкових супротивників, завдаючи їм 250% шкоди."
+      }
+    ],
+
+    "bonus": []
+  }
+}

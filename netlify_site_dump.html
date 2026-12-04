@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Firstborn — Вікі спільноти</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { overflow-x:hidden; max-width:100%; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background:#0d1117; color:#e6edf3; margin:0; padding:0 24px 32px; }
+
+  a { color:#4db8ff; }
+
+  /* ---------- Site header / top nav ---------- */
+  .site-header{
+    position:sticky; top:0; z-index:50;
+    background:#0d1117;
+    padding:18px 0 12px;
+    border-bottom:1px solid #30363d;
+    margin-bottom:20px;
+  }
+  .site-header h1{
+    color:#f0b429;
+    font-size:22px;
+    margin:0 0 12px;
+  }
+  .page-nav{ display:flex; gap:8px; flex-wrap:wrap; }
+  .page-nav-btn{
+    background:#0d1117;
+    color:#8b949e;
+    border:1px solid #30363d;
+    border-radius:6px;
+    padding:9px 16px;
+    font-size:13.5px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.15s ease;
+  }
+  .page-nav-btn:hover{ background:#1c2128; color:#e6edf3; }
+  .page-nav-btn.active{
+    background:#161b22;
+    border-color:#f0b429;
+    color:#f0b429;
+  }
+
+  .page{ display:none; }
+  .page.active{ display:block; }
+
+  h1 { color:#f0b429; font-size:24px; }
+  h2.section-title{ color:#f0b429; font-size:19px; margin:0 0 14px; }
+  h3.subhead{
+    color:#f0b429;
+    font-size:15px;
+    margin:26px 0 12px;
+    display:flex; align-items:center; gap:10px;
+  }
+  h3.subhead::after{ content:""; flex:1; height:1px; background:#30363d; }
+
+  table { border-collapse: collapse; width:100%; margin-bottom:10px; background:#161b22; }
+  th, td { border:1px solid #30363d; padding:8px 10px; text-align:left; vertical-align:middle; font-size:14px; }
+  th { background:#21262d; color:#f0b429; position:sticky; top:0; cursor:pointer; user-select:none; white-space:nowrap; }
+  th:hover { background:#2b3138; }
+  th.sorted-asc::after { content:" ▲"; }
+  th.sorted-desc::after { content:" ▼"; }
+  tr:hover { background:#1c2128; }
+  img { width:56px; height:56px; object-fit:cover; border-radius:6px; border:1px solid #30363d; background:#21262d; }
+  .noimg { width:56px; height:56px; display:flex; align-items:center; justify-content:center; background:#21262d; border-radius:6px; font-size:10px; color:#8b949e; border:1px solid #30363d; }
+  .role-tank { color:#58a6ff; font-weight:600; }
+  .role-fighter { color:#f78166; font-weight:600; }
+  .role-buffer { color:#3fb950; font-weight:600; }
+  .role-debuffer { color:#d29922; font-weight:600; }
+  .role-killer { color:#f85149; font-weight:600; }
+  .hunt { background:#1f3320 !important; }
+  .tier5 { font-weight:700; color:#f0b429; }
+  .note { color:#8b949e; font-style:italic; }
+  .race-cell { font-weight:600; color:#c9d1d9; white-space:nowrap; }
+  .skill-type { display:inline-block; background:#0d3a5c; color:#4db8ff; border:1px solid #1f6feb; border-radius:12px; padding:2px 10px; font-size:12px; font-weight:600; margin-right:8px; }
+  .skill-chance { color:#f0506e; font-weight:600; font-size:13px; }
+  .skill-desc { display:block; margin-top:6px; color:#c9d1d9; }
+  .legend { margin-bottom:16px; font-size:13px; color:#8b949e; }
+  .legend span { margin-right:16px; display:inline-block; }
+  .controls { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px; background:#161b22; padding:12px; border-radius:8px; border:1px solid #30363d; }
+  .controls label { font-size:13px; color:#8b949e; margin-right:6px; }
+  .controls select, .controls input { background:#0d1117; color:#e6edf3; border:1px solid #30363d; border-radius:6px; padding:6px 10px; font-size:13px; }
+  .controls select { min-width:100px; }
+  .controls input { min-width:220px; flex-grow:1; }
+  .count { color:#f0b429; font-weight:600; margin-left:auto; }
+  .table-wrapper { overflow-x:auto; }
+
+  /* ===== Reward icons ===== */
+  .rw-icon{
+    width:22px; height:22px;
+    object-fit:contain;
+    border-radius:5px;
+    border:1px solid #30363d;
+    background:#21262d;
+    vertical-align:middle;
+    flex-shrink:0;
+  }
+  .legend .rw-icon{ width:20px; height:20px; margin-right:4px; }
+
+  /* ===== Reward sub-nav (Особисті / Кланові / Калькулятор) ===== */
+  .rew-subnav{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+  .rew-subnav button{
+    background:#161b22; color:#8b949e; border:1px solid #30363d;
+    border-radius:6px; padding:9px 16px; font-size:13.5px; font-weight:600; cursor:pointer;
+  }
+  .rew-subnav button.active{ border-color:#f0b429; color:#f0b429; background:#1c2128; }
+  .rew-panel{ display:none; }
+  .rew-panel.active{ display:block; }
+
+  .dur-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .dur-tab{
+    background:#0d1117; color:#8b949e; border:1px solid #30363d;
+    border-radius:20px; padding:7px 15px; font-size:13px; cursor:pointer;
+  }
+  .dur-tab.active{ background:#0d3a5c; border-color:#1f6feb; color:#4db8ff; }
+  .dur-panel{ display:none; }
+  .dur-panel.active{ display:block; }
+
+  .rw-card{
+    background:#161b22; border:1px solid #30363d; border-radius:8px;
+    padding:16px 18px 12px; margin-bottom:20px;
+  }
+  .rw-card-head{
+    display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px 14px;
+    margin-bottom:12px;
+  }
+  .rw-card-head h4{ margin:0; color:#e6edf3; font-size:15px; }
+  .rw-card-head .meta{ color:#f0b429; font-size:11.5px; }
+
+  .rw-table thead th.rw-th{ text-align:right; }
+  .rw-table thead th.rw-th .th-stack{
+    display:inline-flex; flex-direction:column; align-items:flex-end; gap:4px;
+  }
+  .rw-table thead th.rw-th .th-stack small{ font-size:10.5px; color:#8b949e; text-transform:none; }
+  .rw-table td.num{ text-align:right; color:#c9d1d9; }
+  .rw-table td.num .mobile-label{ display:none; }
+  .rw-table td.rank{ color:#e6edf3; font-weight:700; }
+  .rw-table tr.sum td{ background:#12281f; color:#3fb950; font-weight:700; border-top:1px solid #3fb950; }
+
+  .assumption{
+    background:#161b22; border:1px solid #f0b429; border-radius:8px;
+    padding:14px 18px; margin-bottom:20px; font-size:13.5px; color:#c9d1d9; line-height:1.55;
+  }
+  .assumption b{ color:#f0b429; }
+
+  .calc-toolbar{ display:flex; justify-content:flex-end; margin-bottom:10px; }
+  .calc-reset-btn{
+    background:#161b22; color:#8b949e; border:1px solid #30363d;
+    border-radius:20px; padding:8px 16px; font-size:12.5px; cursor:pointer;
+  }
+  .calc-reset-btn:hover{ border-color:#f0b429; color:#f0b429; }
+
+  .calc-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-bottom:8px; }
+  .calc-card{ background:#161b22; border:1px solid #30363d; border-radius:8px; padding:16px 18px 16px; }
+  .calc-card .ph{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; }
+  .calc-card .ph .name{ color:#e6edf3; font-weight:700; font-size:14px; }
+  .calc-card .ph .cycles{ color:#f0b429; font-size:10.5px; }
+  .calc-field{ margin-bottom:12px; }
+  .calc-field:last-child{ margin-bottom:0; }
+  .calc-field label.field-lbl{ display:block; font-size:11px; color:#8b949e; text-transform:uppercase; margin-bottom:6px; }
+  .calc-field select{ width:100%; background:#0d1117; border:1px solid #30363d; color:#e6edf3; font-size:13px; padding:8px 10px; border-radius:6px; }
+  .calc-checkbox{ display:flex; align-items:center; gap:8px; font-size:13px; color:#c9d1d9; cursor:pointer; }
+  .calc-checkbox input{ width:15px; height:15px; accent-color:#f0b429; cursor:pointer; }
+  .calc-card-preview{ margin-top:12px; padding-top:10px; border-top:1px dashed #30363d; display:flex; flex-wrap:wrap; gap:7px 14px; font-size:11.5px; color:#8b949e; }
+  .calc-card-preview span{ display:inline-flex; align-items:center; gap:5px; }
+  .calc-card-preview .rw-icon{ width:16px; height:16px; }
+  .calc-card-preview b{ color:#e6edf3; }
+
+  .grand-total{
+    background:#161b22; border:1px solid #f0b429; border-radius:8px; padding:20px 18px; margin-top:12px;
+  }
+  .grand-total h3{ color:#f0b429; font-size:16px; margin:0 0 14px; }
+  .gt-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .gt-item{ background:#0d1117; border:1px solid #30363d; border-radius:6px; padding:12px 14px; }
+  .gt-item .lbl{ display:flex; align-items:center; gap:7px; font-size:11px; color:#8b949e; text-transform:uppercase; margin-bottom:6px; }
+  .gt-item .val{ color:#f0b429; font-size:21px; font-weight:700; }
+
+  footer.site-footer{ text-align:center; color:#8b949e; font-size:12px; padding:26px 0 6px; }
+
+  /* ===== Планшет / вузький екран: таблиця з горизонтальним скролом ===== */
+  @media (max-width: 900px) {
+    body { padding:0 12px 24px; }
+    h1 { font-size:20px; }
+    .controls { padding:10px; gap:8px; }
+    .controls > div { width:100%; }
+    .controls select, .controls input { width:100%; min-width:0; }
+    .count { margin-left:0; width:100%; text-align:left; }
+  }
+
+  /* ===== Телефон: перетворюємо таблицю героїв в картки ===== */
+  @media (max-width: 640px) {
+    #section-heroes table, #section-heroes thead, #section-heroes tbody, #section-heroes th { display:block; }
+    #section-heroes thead { display:none; }
+    #section-heroes .table-wrapper { overflow-x:visible; }
+
+    #section-heroes tr {
+      display:grid;
+      grid-template-columns: 68px 1fr;
+      grid-template-areas:
+        "img   race"
+        "img   name"
+        "img   role"
+        "img   tier"
+        "skill skill";
+      column-gap:12px;
+      row-gap:2px;
+      margin-bottom:14px;
+      border:1px solid #30363d;
+      border-radius:10px;
+      overflow:hidden;
+      background:#161b22;
+      padding:12px;
+    }
+    #section-heroes tr.hunt { background:#1f3320 !important; }
+
+    #section-heroes td { border:none; padding:0; font-size:13px; min-width:0; overflow-wrap:break-word; }
+
+    #section-heroes td[data-label="Раса"] { white-space:normal; }
+
+    #section-heroes td[data-label="Картинка"] { grid-area: img; display:flex; align-items:center; justify-content:center; }
+    #section-heroes td[data-label="Раса"] { grid-area: race; align-self:end; color:#8b949e; font-size:12px; text-transform:uppercase; letter-spacing:.3px; }
+    #section-heroes td[data-label="Назва"] { grid-area: name; }
+    #section-heroes td[data-label="Назва"] b { font-size:17px; color:#f0b429; }
+    #section-heroes td[data-label="Роль"] { grid-area: role; font-size:13px; }
+    #section-heroes td[data-label="Тір / Джерело"] { grid-area: tier; align-self:start; color:#c9d1d9; font-size:12px; }
+
+    #section-heroes img, #section-heroes .noimg { width:64px; height:64px; }
+
+    #section-heroes td[data-label="Функція"] {
+      grid-area: skill;
+      margin-top:10px;
+      padding-top:10px;
+      border-top:1px solid #30363d;
+    }
+    #section-heroes td[data-label="Функція"]::before {
+      content: "Функція:";
+      font-weight:700;
+      color:#8b949e;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.3px;
+      margin-right:8px;
+    }
+    #section-heroes td[data-label="Функція"] .skill-type,
+    #section-heroes td[data-label="Функція"] .skill-chance { vertical-align:middle; }
+    #section-heroes td[data-label="Функція"] .skill-desc { display:block; font-size:14px; line-height:1.45; margin-top:8px; }
+  }
+
+  /* ===== Телефон: рейтингові таблиці нагород у вигляді карток ===== */
+  @media (max-width: 640px) {
+    .rw-table, .rw-table thead, .rw-table tbody, .rw-table th, .rw-table tr, .rw-table td { display:block; }
+    .rw-table thead{ display:none; }
+    .tbl-wrap{ overflow-x:visible; }
+    .rw-table tr{
+      border:1px solid #30363d; border-radius:8px; margin-bottom:8px; padding:10px 12px; background:#161b22;
+    }
+    .rw-table tr.sum{ border-color:#3fb950; }
+    .rw-table td{ border:none; padding:3px 0; display:flex; justify-content:space-between; align-items:center; font-size:13px; }
+    .rw-table td.rank{ font-size:15px; color:#f0b429; border-bottom:1px solid #30363d; padding-bottom:6px; margin-bottom:4px; }
+    .rw-table td.num{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .rw-table td.num .mobile-label{ display:flex; align-items:center; gap:7px; color:#8b949e; font-size:12.5px; }
+    .rw-table td.num .mobile-label .rw-icon{ width:20px; height:20px; }
+    .rw-table td.num .cell-value{ color:#e6edf3; font-weight:600; font-size:14px; }
+    .rw-table tr.sum td.num .cell-value{ color:#3fb950; }
+  }
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <h1>The Firstborn: Legends of the Worlds — Вікі спільноти</h1>
+  <nav class="page-nav">
+    <button class="page-nav-btn active" data-page="heroes">🗂 Бібліотека героїв</button>
+    <button class="page-nav-btn" data-page="rewards">🏆 Контракти: нагороди</button>
+  </nav>
+</div>
+
+<section id="section-heroes" class="page active">
+
+<h2 class="section-title">Повна база героїв</h2>
+<p class="legend">
+  <span class="role-tank">■ Танк</span>
+  <span class="role-fighter">■ Боєць</span>
+  <span class="role-buffer">■ Баффер</span>
+  <span class="role-debuffer">■ Дебаффер</span>
+  <span class="role-killer">■ Убивця</span>
+  <span>🟩 = рядок підсвічено — герой з джерелом "Полювання"</span>
+</p>
+
+<div class="controls">
+  <div><label>Раса:</label>
+    <select id="raceFilter">
+      <option value="">Всі</option>
+      <option value="Люди">Люди</option><option value="Звірі">Звірі</option><option value="Гноми">Гноми</option><option value="Демони">Демони</option><option value="Нежить">Нежить</option><option value="Ельфи">Ельфи</option><option value="Орки">Орки</option><option value="Механізми">Механізми</option><option value="Енти">Енти</option><option value="Первонароджені">Перв��народжені</option>
+    </select>
+  </div>
+  <div><label>Роль:</label>
+    <select id="roleFilter">
+      <option value="">Всі</option>
+      <option value="role-tank">Танк</option>
+      <option value="role-fighter">Боєць</option>
+      <option value="role-buffer">Баффер</option>
+      <option value="role-debuffer">Дебаффер</option>
+      <option value="role-killer">Убивця</option>
+    </select>
+  </div>
+  <div><label>Тір:</label>
+    <select id="tierFilter">
+      <option value="">Всі</option>
+      <option value="Т1">Т1</option><option value="Т2">Т2</option><option value="Т3">Т3</option><option value="Т4">Т4</option><option value="Т5">Т5</option>
+    </select>
+  </div>
+  <div><label>Джерело:</label>
+    <select id="sourceFilter">
+      <option value="">Всі</option>
+      <option value="Біоми">Біоми</option><option value="Контракти">Контракти</option><option value="Полювання">Полювання</option><option value="Преміум">Преміум</option><option value="Заклик">Заклик</option>
+    </select>
+  </div>
+  <div style="flex-grow:1; min-width:0; width:100%;"><label>Пошук:</label>
+    <input type="text" id="searchBox" placeholder="Ім'я героя або текст скілу...">
+  </div>
+  <div class="count" id="rowCount"></div>
+</div>
+
+<div class="table-wrapper">
+<table id="heroTable">
+<thead>
+<tr>
+  <th data-sort="none">Картинка</th>
+  <th data-sort="text">Раса</th>
+  <th data-sort="text">Назва</th>
+  <th data-sort="text">Роль</th>
+  <th data-sort="text">Тір / Джерело</th>
+  <th data-sort="none">Функція (скіл)</th>
+</tr>
+</thead>
+<tbody id="heroTableBody">
+<tr data-race="Люди" data-role="role-debuffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/human-debufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Люди</td><td data-label="Назва"><b>Варден Душекрад</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Паралізує 1 випадкового противника на 1 хід. Ціль пропускає наступний хід, а її броня знижується на 90% на 2 ходи.</span></td></tr>
+<tr data-race="Люди" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/human-bufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Люди</td><td data-label="Назва"><b>Карден Ясний</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Накладає на 4 союзників раси Людина щит, рівний 10% від їхнього максимального здоров'я.</span></td></tr>
+<tr data-race="Люди" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/human-bufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Люди</td><td data-label="Назва"><b>Сарн Колючий</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 75%</span><span class="skill-desc">Збільшує шкоду 1 випадкового союзника раси Людина з альянсу Боєць на 50%.</span></td></tr>
+<tr data-race="Люди" data-role="role-tank" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/human-tank-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Люди</td><td data-label="Назва"><b>Торвальд Буря</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Накладає на себе ефект Захисника на 1 хід. Персонаж із цим ефектом першим отримує шкоду.</span></td></tr>
+<tr data-race="Люди" data-role="role-fighter" data-tier="Т5" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/main-hero-base.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Люди</td><td data-label="Назва"><b>Головний герой</b></td><td class="role-fighter" data-label="Роль">Боєць</td><td data-label="Тір / Джерело">Т5 / Біоми (безкоштовний)</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Ривок бійця — атакує 2 випадкових суперників, завдаючи їм 250% шкоди.</span></td></tr>
+<tr data-race="Люди" data-role="role-debuffer" data-tier="Т3" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/human-debufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Люди</td><td data-label="Назва"><b>Орвен Мрак</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т3 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Паралізує 1 випадкового противника на 1 хід. Ціль пропускає наступний хід, а її броня знижується на 90% на 2 ходи.</span></td></tr>
+<tr data-race="Люди" data-role="role-buffer" data-tier="Т5" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/human-bufer-03.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Люди</td><td data-label="Назва"><b>Мірос Дзвінкий</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т5 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 60%</span><span class="skill-desc">Збільшує шкоду на 30% від власної атаки всім союзникам із щитами.</span></td></tr>
+<tr data-race="Люди" data-role="role-tank" data-tier="Т3" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/human-tank-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Люди</td><td data-label="Назва"><b>Боргар Щит</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т3 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Накладає на себе ефект Захисника на 1 хід. Персонаж із цим ефектом першим отримує шкоду.</span></td></tr>
+<tr data-race="Люди" data-role="role-fighter" data-tier="Т5" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/human-fighter-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Люди</td><td data-label="Назва"><b>Дракмар Грім</b></td><td class="role-fighter" data-label="Роль">Боєць</td><td data-label="Тір / Джерело">Т5 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Ривок бійця — атакує 2 випадкових суперників, завдаючи їм 250% шкоди.</span></td></tr>
+<tr data-race="Люди" data-role="role-buffer" data-tier="Т2" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/human-bufer-04.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Люди</td><td data-label="Назва"><b>Лірик</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Відновлює 30% здоров'я 4 випадковим союзникам раси Людина.</span></td></tr>
+<tr data-race="Люди" data-role="role-killer" data-tier="Т2" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/human-killer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Люди</td><td data-label="Назва"><b>Мелвар Ніж</b></td><td class="role-killer" data-label="Роль">Убивця</td><td data-label="Тір / Джерело">Т2 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Завдає 125% шкоди 4 випадковим противникам.</span></td></tr>
+<tr data-race="Звірі" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/beast-bufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Звірі</td><td data-label="Назва"><b>Гракс</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Збільшує шкоду 1 випадкового союзника раси Звір з альянсу Боєць на 50%.</span></td></tr>
+<tr data-race="Звірі" data-role="role-tank" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/beast-tank-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Звірі</td><td data-label="Назва"><b>Дроггард Лобогром</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Накладає на себе ефект Захисника на 1 хід. Персонаж із цим ефектом першим отримує шкоду.</span></td></tr>
+<tr data-race="Звірі" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/beast-bufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Звірі</td><td data-label="Назва"><b>Мурок Рогач</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 65%</span><span class="skill-desc">Збільшує максимальний запас здоров'я 1 випадкового союзника раси Звір на 50%.</span></td></tr>
+<tr data-race="Звірі" data-role="role-fighter" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/beast-fighter-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Звірі</td><td data-label="Назва"><b>Тарн</b></td><td class="role-fighter" data-label="Роль">Боєць</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Наносить 170% урону 3 випадковим противникам.</span></td></tr>
+<tr data-race="Звірі" data-role="role-tank" data-tier="Т3" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/beast-tank-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Звірі</td><td data-label="Назва"><b>Брум</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т3 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Поглинає 1 випадкового союзника з альянсу Баффер («Жрец»), отримуючи 100% його характеристик здоров'я, урону, броні та швидкості.</span></td></tr>
+<tr data-race="Звірі" data-role="role-killer" data-tier="Т5" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/beast-killer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Звірі</td><td data-label="Назва"><b>Зорг Рик</b></td><td class="role-killer" data-label="Роль">Убивця</td><td data-label="Тір / Джерело">Т5 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Наносить 170% урону 3 випадковим противникам.</span></td></tr>
+<tr data-race="Звірі" data-role="role-debuffer" data-tier="Т3" data-source="Полювання" class="hunt"><td data-label="Карти��ка"><img src="https://firstborn-wiki.ru/uploads/skins/beast-debufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Звірі</td><td data-label="Назва"><b>Варгос Черношрам</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т3 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Знижує урон 1 випадкового противника на 30% на 2 ходи.</span></td></tr>
+<tr data-race="Звірі" data-role="role-debuffer" data-tier="Т3" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/beast-debufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Звірі</td><td data-label="Назва"><b>Гаррок</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т3 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Накладає на 1 випадкового противника ефект Кровотечі на 3 раунди. Урон становить 30% від поточної атаки заклинача.</span></td></tr>
+<tr data-race="Звірі" data-role="role-buffer" data-tier="Т3" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/beast-bufer-04.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Звірі</td><td data-label="Назва"><b>Скард</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т3 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 65%</span><span class="skill-desc">Призиває на вільне місце персонажа Рагнур Довгий Ікло.</span></td></tr>
+<tr data-race="Гноми" data-role="role-tank" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/dwarf-tank-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Гноми</td><td data-label="Назва"><b>Бордан Крепкорук</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 100%</span><span class="skill-desc">За кожні 10% втраченого здоров'я, 1 випадковий союзник раси Гном з альянсу Боєць отримує 30% до урону.</span></td></tr>
+<tr data-race="Гноми" data-role="role-fighter" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/dwarf-fighter-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Гноми</td><td data-label="Назва"><b>Ворик</b></td><td class="role-fighter" data-label="Роль">Боєць</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Атакує 2 випадкових суперників, завдаючи їм 250% урону.</span></td></tr>
+<tr data-race="Гноми" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/dwarf-bufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Гноми</td><td data-label="Назва"><b>Громмір Залізобород</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 65%</span><span class="skill-desc">Відновлює 30% здоров'я 4 випадковим союзникам раси Гном.</span></td></tr>
+<tr data-race="Гноми" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/dwarf-bufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Гноми</td><td data-label="Назва"><b>Дурик</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Збільшує максимальний запас здоров'я 4 випадковим союзникам раси Гном на 90%.</span></td></tr>
+<tr data-race="Гноми" data-role="role-debuffer" data-tier="Т3" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/dwarf-debufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Гноми</td><td data-label="Назва"><b>Тарлін Рудокоп</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т3 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Заморожує 1 противника на 1 хід. Ціль пропускає наступний хід і втрачає 90% швидкості на 3 ходи.</span></td></tr>
+<tr data-race="Гноми" data-role="role-buffer" data-tier="Т5" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/dwarf-bufer-03.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Гноми</td><td data-label="Назва"><b>Трор Каменепад</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т5 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Збільшує Урон і Броню 4 випадковим союзникам раси Гном на 40%.</span></td></tr>
+<tr data-race="Гноми" data-role="role-debuffer" data-tier="Т3" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/dwarf-debufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Гноми</td><td data-label="Назва"><b>Крадок Молотобоєць</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т3 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Заморожує 1 противника на 1 хід. Ціль пропускає наступний хід і втрачає 90% швидкості на 3 ходи.</span></td></tr>
+<tr data-race="Гноми" data-role="role-buffer" data-tier="Т5" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/dwarf-bufer-04.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Гноми</td><td data-label="Назва"><b>Балрик</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т5 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Наносить 200% урону 1 випадковому союзнику раси Гном з альянсу Боєць. ⚠️ Схоже на помилку опису у вікі (шкодить своєму союзнику) — варто перевірити в грі.</span></td></tr>
+<tr data-race="Гноми" data-role="role-tank" data-tier="Т3" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/dwarf-tank-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Гноми</td><td data-label="Назва"><b>Бурнек</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т3 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Передає 30% свого здоров'я 1 випадковому союзнику раси Гном з альянсу Боєць.</span></td></tr>
+<tr data-race="Гноми" data-role="role-killer" data-tier="Т3" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/dwarf-killer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Гноми</td><td data-label="Назва"><b>Грастон Мідний Щит</b></td><td class="role-killer" data-label="Роль">Убивця</td><td data-label="Тір / Джерело">Т3 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Наносить 500% урону 1 випадковому противнику.</span></td></tr>
+<tr data-race="Демони" data-role="role-tank" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/demon-tank-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Демони</td><td data-label="Назва"><b>Ворзул</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 100%</span><span class="skill-desc">При кожному отриманні звичайної атаки, збільшує урон 1 випадкового союзника раси Демон з альянсу Боєць на 30%.</span></td></tr>
+<tr data-race="Демони" data-role="role-fighter" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/demon-fighter-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Демони</td><td data-label="Назва"><b>Гралмор Рогохват</b></td><td class="role-fighter" data-label="Роль">Боєць</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Наносить 250% урону 2 випадковим противникам.</span></td></tr>
+<tr data-race="Демони" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/demon-bufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Демони</td><td data-label="Назва"><b>Залтар</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 65%</span><span class="skill-desc">Збільшує максимальний запас здоров'я 4 випадковим союзникам раси Демон на 90%.</span></td></tr>
+<tr data-race="Демони" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/demon-bufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Демони</td><td data-label="Назва"><b>Кредас Огнеклеймо</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 70%</span><span class="skill-desc">Відновлює 30% здоров'я 4 випадковим союзникам раси Демон.</span></td></tr>
+<tr data-race="Демони" data-role="role-tank" data-tier="Т3" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/demon-tank-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Демони</td><td data-label="Назва"><b>Малдрак Трупоїд</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т3 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Передає 30% свого здоров'я 1 випадковому союзнику раси Демон з альянсу Боєць.</span></td></tr>
+<tr data-race="Демони" data-role="role-killer" data-tier="Т5" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/demon-killer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Демони</td><td data-label="Назва"><b>Урзек</b></td><td class="role-killer" data-label="Роль">Убивця</td><td data-label="Тір / Джерело">Т5 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Наносить 250% урону 2 випадковим противникам.</span></td></tr>
+<tr data-race="Демони" data-role="role-debuffer" data-tier="Т3" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/demon-debufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Демони</td><td data-label="Назва"><b>Драксір</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т3 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Підпалює 1 противника на 3 раунди. Урон по цілі становить 30% від поточної атаки заклинача.</span></td></tr>
+<tr data-race="Демони" data-role="role-buffer" data-tier="Т5" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/demon-bufer-03.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Демони</td><td data-label="Назва"><b>Азгар Палаючий</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т5 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Збільшує Урон і Броню 4 випадковим союзникам раси Демон на 90%.</span></td></tr>
+<tr data-race="Демони" data-role="role-buffer" data-tier="Т3" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/demon-bufer-04.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Демони</td><td data-label="Назва"><b>Моргрус</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т3 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Збільшує максимальний запас здоров'я 4 випадковим союзникам раси Демон на 90%.</span></td></tr>
+<tr data-race="Демони" data-role="role-debuffer" data-tier="Т3" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/demon-debufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Демони</td><td data-label="Назва"><b>Шурнек Розоритель</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т3 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Підпалює 1 противника на 3 раунди. Урон по цілі становить 30% від поточної атаки заклинача.</span></td></tr>
+<tr data-race="Нежить" data-role="role-debuffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/undead-debufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Нежить</td><td data-label="Назва"><b>Драксор</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Накладає ефект Гниття на 1 випадкового противника. Ефект триває 3 раунди. Наносить 5%, 10% і 15% урону від поточної атаки заклинача в 1-му, 2-му і 3-му раундах відповідно.</span></td></tr>
+<tr data-race="Нежить" data-role="role-fighter" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/undead-fighter-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Нежить</td><td data-label="Назва"><b>Оргрім Гнилошрам</b></td><td class="role-fighter" data-label="Роль">Боєць</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Атакує 2 випадкових противників, завдаючи їм 250% урону.</span></td></tr>
+<tr data-race="Нежить" data-role="role-killer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/undead-killer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Нежить</td><td data-label="Назва"><b>Саргот</b></td><td class="role-killer" data-label="Роль">Убивця</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 100%</span><span class="skill-desc">При нанесенні урону посилює параметр атаки 5 випадкових союзників раси Нежить на 10% і передає їм цю здатність. Бонус урону підсумовується.</span></td></tr>
+<tr data-race="Нежить" data-role="role-tank" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/undead-tank-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Нежить</td><td data-label="Назва"><b>Ульмар</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 65%</span><span class="skill-desc">Накладає на себе ефект Захисника на 2 ходи. Персонаж із цим ефектом першим отримує шкоду.</span></td></tr>
+<tr data-race="Нежить" data-role="role-buffer" data-tier="Т3" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/undead-bufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Нежить</td><td data-label="Назва"><b>Скелдор</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т3 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 100%</span><span class="skill-desc">При смерті збільшує урон 5 випадкових союзників раси Нежить на 5% від свого максимального запасу здоров'я.</span></td></tr>
+<tr data-race="Нежить" data-role="role-tank" data-tier="Т5" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/undead-tank-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Нежить</td><td data-label="Назва"><b>Ликрон</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т5 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 65%</span><span class="skill-desc">Накладає на себе ефект Захисника на 2 ходи. Персонаж із цим ефектом першим отримує шкоду.</span></td></tr>
+<tr data-race="Нежить" data-role="role-buffer" data-tier="Т3" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/undead-bufer-03.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Нежить</td><td data-label="Назва"><b>Тарвіс Гниючий</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т3 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 100%</span><span class="skill-desc">Збільшує урон 5 випадковим союзникам раси Нежить на 50%.</span></td></tr>
+<tr data-race="Нежить" data-role="role-buffer" data-tier="Т5" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/undead-bufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Нежить</td><td data-label="Назва"><b>Морван</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т5 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 70%</span><span class="skill-desc">Відновлює 30% здоров'я 4 випадковим союзникам раси Нежить з альянсу Захисник.</span></td></tr>
+<tr data-race="Нежить" data-role="role-buffer" data-tier="Т4" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/undead-bufer-04.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Нежить</td><td data-label="Назва"><b>Ардіс Безокий</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т4 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 100%</span><span class="skill-desc">Збільшує броню 5 випадковим союзникам раси Нежить на 50%.</span></td></tr>
+<tr data-race="Нежить" data-role="role-debuffer" data-tier="Т4" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/undead-debufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Нежить</td><td data-label="Назва"><b>Веріс Костеклин</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т4 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Знижує броню на 50% у 1 випадкового противника на 2 ходи.</span></td></tr>
+<tr data-race="Ельфи" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/elf-bufer-04.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Ельфи</td><td data-label="Назва"><b>Аеліса Тиха Пісня</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Підвищує урон 4 випадковим союзним персонажам раси Ельф на 150% на 3 раунди.</span></td></tr>
+<tr data-race="Ельфи" data-role="role-tank" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/elf-tank-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Ельфи</td><td data-label="Назва"><b>Гальдіс Каменкор</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Накладає на себе ефект Захисника на 2 ходи. Персонаж із цим ефектом першим отримує шкоду.</span></td></tr>
+<tr data-race="Ельфи" data-role="role-fighter" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/elf-fighter-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Ельфи</td><td data-label="Назва"><b>Дарілан</b></td><td class="role-fighter" data-label="Роль">Боєць</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Наносить 170% урону 3 випадковим противникам.</span></td></tr>
+<tr data-race="Ельфи" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/elf-bufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Ельфи</td><td data-label="Назва"><b>Селіна Зоряна</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 65%</span><span class="skill-desc">Збільшує Урон і Броню 4 випадковим союзникам раси Ельф на 90% на 3 ходи.</span></td></tr>
+<tr data-race="Ельфи" data-role="role-tank" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/elf-tank-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Ельфи</td><td data-label="Назва"><b>Тарвель Дубощит</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 65%</span><span class="skill-desc">Кожен тимчасовий ефект, накладений союзниками раси Ельф у минулому ході, збільшує випадковому союзнику раси Ельф з альянсу Боєць здоров'я, урон, броню і швидкість на 150%.</span></td></tr>
+<tr data-race="Ельфи" data-role="role-debuffer" data-tier="Т3" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/elf-debufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Ельфи</td><td data-label="Назва"><b>Фаерінн Лісотінь</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т3 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Осліплює 1 випадкового противника на 1 хід. Ціль пропускає наступний хід, а шанс промаху збільшується на 30% на 3 ходи.</span></td></tr>
+<tr data-race="Ельфи" data-role="role-buffer" data-tier="Т5" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/elf-bufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Ельфи</td><td data-label="Назва"><b>Елуріель</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т5 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Збільшує максимальний запас здоров'я і параметр швидкості 4 випадковим союзникам раси Ельф на 90% на 3 ходи.</span></td></tr>
+<tr data-race="Ельфи" data-role="role-debuffer" data-tier="Т3" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/elf-debufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Ельфи</td><td data-label="Назва"><b>Оріан</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т3 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Осліплює 1 випадкового противника на 1 хід. Ціль пропускає наступний хід, а шанс промаху збільшується на 30% на 3 ходи.</span></td></tr>
+<tr data-race="Ельфи" data-role="role-buffer" data-tier="Т5" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/elf-bufer-03.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Ельфи</td><td data-label="Назва"><b>Мірель Місячне Світло</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т5 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 70%</span><span class="skill-desc">Відновлює 30% здоров'я 4 випадковим союзникам раси Ельф з альянсу Захисник.</span></td></tr>
+<tr data-race="Ельфи" data-role="role-killer" data-tier="Т4" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/elf-killer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Ельфи</td><td data-label="Назва"><b>Ліорін Нічний Крок</b></td><td class="role-killer" data-label="Роль">Убивця</td><td data-label="Тір / Джерело">Т4 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Наносить 250% урону 2 випадковим противникам.</span></td></tr>
+<tr data-race="Орки" data-role="role-fighter" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/orc-fighter-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Орки</td><td data-label="Назва"><b>Дрокгар</b></td><td class="role-fighter" data-label="Роль">Боєць</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Наносить 250% урону 2 випадковим противникам.</span></td></tr>
+<tr data-race="Орки" data-role="role-tank" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/orc-tank-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Орки</td><td data-label="Назва"><b>Зорук</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Накладає на себе ефект Захисника на 2 ходи. Захисник — персонаж, який першим отримує удар.</span></td></tr>
+<tr data-race="Орки" data-role="role-tank" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/orc-tank-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Орки</td><td data-label="Назва"><b>Мурдрак Костолом</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 65%</span><span class="skill-desc">Знижує поточний показник здоров'я 4 випадкових союзників раси Орк на 10%. Загальне процентне значення підсумовується і перетворюється на урон для випадкового союзника раси Орк з альянсу Боєць.</span></td></tr>
+<tr data-race="Орки" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/orc-bufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Орки</td><td data-label="Назва"><b>Таргул Костолом</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 65%</span><span class="skill-desc">Відновлює 30% здоров'я 4 випадковим союзникам раси Орк.</span></td></tr>
+<tr data-race="Орки" data-role="role-debuffer" data-tier="Т3" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/orc-debufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Орки</td><td data-label="Назва"><b>Брагнар Кривозуб</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т3 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Оглушує 1 випадкового противника на 1 хід. Ціль пропускає наступний хід і наносить на 50% менше урону на 3 ходи.</span></td></tr>
+<tr data-race="Орки" data-role="role-buffer" data-tier="Т5" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/orc-bufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Орки</td><td data-label="Назва"><b>Г��ог</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т5 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 65%</span><span class="skill-desc">Знижує урон 1 випадковому союзнику раси Орк з альянсу Баффер («Жрец») на 30%, перетворює це значення на 200% і передає випадковому союзнику раси Орк з альянсу Убивця.</span></td></tr>
+<tr data-race="Орки" data-role="role-debuffer" data-tier="Т3" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/orc-debufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Орки</td><td data-label="Назва"><b>Зурмак</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т3 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Оглушує 1 випадкового противника на 1 хід. Ціль пропускає наступний хід і наносить на 50% менше урону на 3 ходи.</span></td></tr>
+<tr data-race="Орки" data-role="role-buffer" data-tier="Т5" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/orc-bufer-03.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Орки</td><td data-label="Назва"><b>Грор Крушитель</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т5 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Знижує броню 1 випадковому союзнику раси Орк на 30%, перетворює її на 100% і додає до власної броні.</span></td></tr>
+<tr data-race="Орки" data-role="role-buffer" data-tier="Т4" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/orc-bufer-04.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Орки</td><td data-label="Назва"><b>Урган</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т4 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Знижує швидкість випадкового союзника раси Орк на 30%, перетворює її на 100% і додає до власної швидкості.</span></td></tr>
+<tr data-race="Орки" data-role="role-killer" data-tier="Т4" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/orc-killer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Орки</td><td data-label="Назва"><b>Хургос</b></td><td class="role-killer" data-label="Роль">Убивця</td><td data-label="Тір / Джерело">Т4 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Поглинає 1 випадкового союзника раси Орк з альянсу Баффер («Жрец») і отримує його здоров'я, урон, броню і швидкість у розмірі 500%.</span></td></tr>
+<tr data-race="Механізми" data-role="role-fighter" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/mechanism-fighter-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Механізми</td><td data-label="Назва"><b>Авіс-3</b></td><td class="role-fighter" data-label="Роль">Боєць</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Наносить 250% урону 2 випадковим противникам.</span></td></tr>
+<tr data-race="Механізми" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/mechanism-bufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Механізми</td><td data-label="Назва"><b>Коггард</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 60%</span><span class="skill-desc">Перероджується з 10% здоров'я і базовими характеристиками.</span></td></tr>
+<tr data-race="Механізми" data-role="role-tank" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/mechanism-tank-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Механізми</td><td data-label="Назва"><b>Ривекс-8</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 100%</span><span class="skill-desc">При переродженні будь-якого союзника раси Механізм, 1 випадковий Механізм з альянсу Убивця отримує +100% до життя, урону, броні і швидкості. <b>Ключова синергія колоди «Механічна лавина».</b></span></td></tr>
+<tr data-race="Механізми" data-role="role-tank" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/mechanism-tank-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Механізми</td><td data-label="Назва"><b>Титан-12</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 100%</span><span class="skill-desc">Накладає міну на 1 випадкового союзника раси Механізм з альянсу Баффер («Жрец»). Коли противник атакує замінованого союзника, він отримує урон, рівний 30% від атаки Мінера. Заміноване союзник гине одразу після вибуху.</span></td></tr>
+<tr data-race="Механізми" data-role="role-debuffer" data-tier="Т3" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/mechanism-debufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Механізми</td><td data-label="Назва"><b>Силекс-9</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т3 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Накладає на 1 випадкового противника ефект Бомби на 3 ходи. Після закінчення часу бомба вибухає, наносячи 50% урону від атаки заклинача, і знижує здоров'я, урон, броню і швидкість на 20%.</span></td></tr>
+<tr data-race="Механізми" data-role="role-buffer" data-tier="Т5" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/mechanism-bufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Механізми</td><td data-label="Назва"><b>Арктос-7</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т5 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 60%</span><span class="skill-desc">Перероджується з 10% здоров'я і базовими характеристиками.</span></td></tr>
+<tr data-race="Механізми" data-role="role-buffer" data-tier="Т3" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/mechanism-bufer-03.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Механізми</td><td data-label="Назва"><b>Модулус</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т3 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 60%</span><span class="skill-desc">Перероджується з 10% здоров'я і базовими характеристиками.</span></td></tr>
+<tr data-race="Механізми" data-role="role-killer" data-tier="Т5" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/mechanism-killer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Механізми</td><td data-label="Назва"><b>Клоксіум</b></td><td class="role-killer" data-label="Роль">Убивця</td><td data-label="Тір / Джерело">Т5 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Наносить 250% урону 2 випадковим противникам. <b>Головний ДПС для синергії з Ривекс-8.</b></span></td></tr>
+<tr data-race="Механізми" data-role="role-buffer" data-tier="Т5" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/mechanism-bufer-04.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Механізми</td><td data-label="Назва"><b>Гірон</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т5 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 60%</span><span class="skill-desc">Перероджується з 10% здоров'я і базовими характеристиками.</span></td></tr>
+<tr data-race="Механізми" data-role="role-debuffer" data-tier="Т5" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/mechanism-debufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Механізми</td><td data-label="Назва"><b>Феррон Шестерн</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т5 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Накладає на 1 випадкового противника ефект Бомби на 3 ходи. По закінченні часу бомба вибухає, наносячи 50% урону від атаки заклинача, і знижує здоров'я, урон, броню і швидкість на 20%.</span></td></tr>
+<tr data-race="Енти" data-role="role-tank" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/ent-tank-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Енти</td><td data-label="Назва"><b>Браннус</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Призиває на вільне місце 2 Корешки. Вони збільшують урон 5 випадковим союзникам раси Ент на 10%.</span></td></tr>
+<tr data-race="Енти" data-role="role-tank" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/ent-tank-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Енти</td><td data-label="Назва"><b>Кронвелл</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Накладає на себе ефект Захисника на 2 ходи. Захисник — персонаж, який першим отримує удар.</span></td></tr>
+<tr data-race="Енти" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/ent-bufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Енти</td><td data-label="Назва"><b>Орвендар</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 100%</span><span class="skill-desc">За кожного призваного союзника раси Ент, який не помістився на полі бою, дарує випадковому союзнику раси Ент з альянсу Боєць 100% до параметрів життя, урону, броні і швидкості на 4 ходи. <b>Ключова синергія колоди «Поклик лісу».</b></span></td></tr>
+<tr data-race="Енти" data-role="role-fighter" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/ent-fighter-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Енти</td><td data-label="Назва"><b>Тарнольд Суховенець</b></td><td class="role-fighter" data-label="Роль">Боєць</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Наносить 500% урону випадковому противнику. <b>Топовий ДПС навіть у тірі 2.</b></span></td></tr>
+<tr data-race="Енти" data-role="role-debuffer" data-tier="Т3" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/ent-debufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Енти</td><td data-label="Назва"><b>Гроліс</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т3 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Отруює 1 випадкового противника на 3 ходи. Ефект наносить урон у розмірі 5%, 10% і 15% від поточної атаки заклинача в 1-му, 2-му і 3-му раундах відповідно.</span></td></tr>
+<tr data-race="Енти" data-role="role-buffer" data-tier="Т5" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/ent-bufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Енти</td><td data-label="Назва"><b>Древоліст</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т5 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Збільшує урон і броню 4 випадковим союзникам раси Ент на 90%.</span></td></tr>
+<tr data-race="Енти" data-role="role-buffer" data-tier="Т3" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/ent-bufer-03.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Енти</td><td data-label="Назва"><b>Карнель Сукотрес</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т3 / <b>Полювання</b></td><td data-label="Функція">Опис скілу поки не додано — буде уточнено пізніше</td></tr>
+<tr data-race="Енти" data-role="role-killer" data-tier="Т5" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/ent-killer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Енти</td><td data-label="Назва"><b>Елдермір</b></td><td class="role-killer" data-label="Роль">Убивця</td><td data-label="Тір / Джерело">Т5 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Наносить 500% урону випадковому противнику. <b>Топовий ДПС для колоди «Поклик лісу».</b></span></td></tr>
+<tr data-race="Енти" data-role="role-debuffer" data-tier="Т5" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/ent-debufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Енти</td><td data-label="Назва"><b>Ветроклон</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т5 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Отруює 1 випадкового противника на 3 ходи. Ефект наносить урон у розмірі 5%, 10% і 15% від поточної атаки заклинача в 1-му, 2-му і 3-му раундах відповідно.</span></td></tr>
+<tr data-race="Енти" data-role="role-buffer" data-tier="Т5" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/ent-bufer-04.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Енти</td><td data-label="Назва"><b>Мурград</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т5 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 100%</span><span class="skill-desc">Відновлює 30% здоров'я 4 випадковим союзникам раси Ент.</span></td></tr>
+<tr data-race="Енти" data-role="role-buffer" data-tier="Т1" data-source="Заклик"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/ent-bufer-05.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Енти</td><td data-label="Назва"><b>Корешок</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т1 / Заклик</td><td data-label="Функція">Призивна одиниця — тригерить синергії Браннуса/Орвендара</td></tr>
+<tr data-race="Первонароджені" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/firstborn-bufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Первонароджені</td><td data-label="Назва"><b>Ардалір</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 65%</span><span class="skill-desc">Збільшує урон 1 випадковому союзнику раси Перворождений з альянсу Боєць на 50%.</span></td></tr>
+<tr data-race="Первонароджені" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/firstborn-bufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Первонароджені</td><td data-label="Назва"><b>Воранис Зоряний</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 65%</span><span class="skill-desc">Воскрешає 1 випадкового союзника раси Перворождений і відновлює йому 10% здоров'я.</span></td></tr>
+<tr data-race="Первонароджені" data-role="role-fighter" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/firstborn-fighter-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Первонароджені</td><td data-label="Назва"><b>Каэларіс</b></td><td class="role-fighter" data-label="Роль">Боєць</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Наносить 170% урону 3 випадковим противникам.</span></td></tr>
+<tr data-race="Первонароджені" data-role="role-tank" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/firstborn-tank-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Первонароджені</td><td data-label="Назва"><b>Лумінар</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Накладає на себе ефект Захисника на 3 ходи. Персонаж із цим ефектом першим отримує шкоду.</span></td></tr>
+<tr data-race="Первонароджені" data-role="role-tank" data-tier="Т3" data-source="Контракти"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/firstborn-tank-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Первонароджені</td><td data-label="Назва"><b>Аеллярон</b></td><td class="role-tank" data-label="Роль">Танк</td><td data-label="Тір / Джерело">Т3 / Контракти</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Накладає на себе ефект Захисника на 2 ходи. Персонаж із цим ефектом першим отримує шкоду.</span></td></tr>
+<tr data-race="Первонароджені" data-role="role-debuffer" data-tier="Т3" data-source="Полювання" class="hunt"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/firstborn-debufer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Первонароджені</td><td data-label="Назва"><b>Сільдар</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т3 / <b>Полювання</b></td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Присипляє випадкового противника на 1 хід. Ціль пропускає наступний хід і отримує зниження ефективності лікування на 40% на 3 ходи.</span></td></tr>
+<tr data-race="Первонароджені" data-role="role-debuffer" data-tier="Т5" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/firstborn-debufer-02.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Первонароджені</td><td data-label="Назва"><b>Морвелл Світозар</b></td><td class="role-debuffer" data-label="Роль">Дебаффер</td><td data-label="Тір / Джерело">Т5 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 30%</span><span class="skill-desc">Присипляє випадкового противника на 1 хід. Ціль пропускає наступний хід і отримує зниження ефективності лікування на 40% на 3 ходи.</span></td></tr>
+<tr data-race="Первонароджені" data-role="role-buffer" data-tier="Т5" data-source="Преміум"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/firstborn-bufer-04.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Первонароджені</td><td data-label="Назва"><b>Таримель</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т5 / Преміум</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 100%</span><span class="skill-desc">Відновлює 30% здоров'я 4 випадковим союзникам раси Перворождений.</span></td></tr>
+<tr data-race="Первонароджені" data-role="role-buffer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/firstborn-bufer-03.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Первонароджені</td><td data-label="Назва"><b>Волгром</b></td><td class="role-buffer" data-label="Роль">Баффер</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція">Опис ще не додано в вікі</td></tr>
+<tr data-race="Первонароджені" data-role="role-killer" data-tier="Т2" data-source="Біоми"><td data-label="Картинка"><img src="https://firstborn-wiki.ru/uploads/skins/firstborn-killer-01.png" onerror="this.style.display='none'"></td><td class="race-cell" data-label="Раса">Первонароджені</td><td data-label="Назва"><b>Сайрон Великий</b></td><td class="role-killer" data-label="Роль">Убивця</td><td data-label="Тір / Джерело">Т2 / Біоми</td><td data-label="Функція"><span class="skill-type">Активна</span><span class="skill-chance">Шанс: 50%</span><span class="skill-desc">Атакує 2 випадкових союзники, завдаючи їм 250% урону. ⚠️ Схоже на помилку опису у вікі (Убивця, що б'є союзників, а не ворогів) — варто перевірити в грі.</span></td></tr>
+</tbody>
+</table>
+</div>
+
+
+</section>
+
+<section id="section-rewards" class="page">
+  <div class="legend" id="rew-legend"></div>
+
+  <div class="rew-subnav">
+    <button class="rew-subnav-btn active" data-target="rew-personal">Особисті контракти</button>
+    <button class="rew-subnav-btn" data-target="rew-clan">Кланові контракти</button>
+    <button class="rew-subnav-btn" data-target="rew-calc">Калькулятор нагород</button>
+  </div>
+
+  <div id="rew-personal" class="rew-panel active">
+    <div class="dur-tabs" id="rew-personal-durtabs"></div>
+    <div id="rew-personal-content"></div>
+  </div>
+
+  <div id="rew-clan" class="rew-panel">
+    <div class="dur-tabs" id="rew-clan-durtabs"></div>
+    <div id="rew-clan-content"></div>
+  </div>
+
+  <div id="rew-calc" class="rew-panel">
+    <div class="assumption">
+      Обери своє <b>зайняте місце</b> в рейтингу для кожного контракту та познач, чи закриті <b>всі планки</b>. Розрахунок за добу й за тиждень оновлюється одразу.
+    </div>
+    <div class="calc-toolbar">
+      <button type="button" id="calc-reset" class="calc-reset-btn">↺ Скинути (не брав участь)</button>
+    </div>
+    <h3 class="subhead">Особисті контракти</h3>
+    <div class="calc-grid" id="calc-personal"></div>
+    <h3 class="subhead">Кланові контракти</h3>
+    <div class="calc-grid" id="calc-clan"></div>
+    <div class="grand-total" style="margin-top:26px;">
+      <h3>Разом за добу</h3>
+      <div class="gt-grid" id="calc-day-totals"></div>
+      <p class="note" style="margin-top:14px;">7‑денні контракти не входять у добовий підсумок — їх не можна завершити швидше ніж за тиждень.</p>
+    </div>
+    <div class="grand-total">
+      <h3>🏆 Разом за тиждень</h3>
+      <div class="gt-grid" id="calc-week-totals"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">The Firstborn — Вікі спільноти · Бібліотека героїв та реєстр нагород контрактів</footer>
+
+<script>
+
+const table = document.getElementById('heroTable');
+const tbody = document.getElementById('heroTableBody');
+const raceFilter = document.getElementById('raceFilter');
+const roleFilter = document.getElementById('roleFilter');
+const tierFilter = document.getElementById('tierFilter');
+const sourceFilter = document.getElementById('sourceFilter');
+const searchBox = document.getElementById('searchBox');
+const rowCount = document.getElementById('rowCount');
+
+function applyFilters() {
+  const race = raceFilter.value;
+  const role = roleFilter.value;
+  const tier = tierFilter.value;
+  const source = sourceFilter.value;
+  const search = searchBox.value.trim().toLowerCase();
+  let visible = 0;
+  for (const row of tbody.rows) {
+    const matchesRace = !race || row.dataset.race === race;
+    const matchesRole = !role || row.dataset.role === role;
+    const matchesTier = !tier || row.dataset.tier === tier;
+    const matchesSource = !source || row.dataset.source === source;
+    const text = row.textContent.toLowerCase();
+    const matchesSearch = !search || text.includes(search);
+    const show = matchesRace && matchesRole && matchesTier && matchesSource && matchesSearch;
+    row.style.display = show ? '' : 'none';
+    if (show) visible++;
+  }
+  rowCount.textContent = `Показано: ${visible} / 101`;
+}
+
+raceFilter.addEventListener('change', applyFilters);
+roleFilter.addEventListener('change', applyFilters);
+tierFilter.addEventListener('change', applyFilters);
+sourceFilter.addEventListener('change', applyFilters);
+searchBox.addEventListener('input', applyFilters);
+
+// Sorting
+let sortState = { col: null, dir: 1 };
+table.querySelectorAll('th').forEach((th, colIndex) => {
+  if (th.dataset.sort === 'none') return;
+  th.addEventListener('click', () => {
+    const rowsArr = Array.from(tbody.rows);
+    const dir = (sortState.col === colIndex) ? -sortState.dir : 1;
+    sortState = { col: colIndex, dir };
+    table.querySelectorAll('th').forEach(h => h.classList.remove('sorted-asc','sorted-desc'));
+    th.classList.add(dir === 1 ? 'sorted-asc' : 'sorted-desc');
+    rowsArr.sort((a, b) => {
+      const at = a.cells[colIndex].textContent.trim().toLowerCase();
+      const bt = b.cells[colIndex].textContent.trim().toLowerCase();
+      return at.localeCompare(bt, 'uk') * dir;
+    });
+    rowsArr.forEach(r => tbody.appendChild(r));
+  });
+});
+
+applyFilters();
+
+</script>
+
+<script>
+// ===================== REWARD DATA =====================
+const ICONS = {
+  contracts:  'https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png',
+  shard:      'https://firstborn-wiki.ru/uploads/res/Universalnye_oskolki.png',
+  silver:     'https://firstborn-wiki.ru/uploads/res/Serebro.png',
+  heroshard:  'https://firstborn-wiki.ru/uploads/res/game-item-191.png',
+  chest:      'https://firstborn-wiki.ru/uploads/res/game-item-429.png',
+  sphere:     'https://lh3.googleusercontent.com/d/1Poetb-VHx8FQgm0vZi1bJacFT89BAJVk',
+};
+const REWARD_ORDER = ['contracts','shard','silver','heroshard','chest','sphere'];
+const REWARD_LABEL = {
+  contracts:'Монета контрактів', shard:'Універсальний осколок', silver:'Монета срібла',
+  heroshard:'Осколки героя', chest:'Ящик розвитку', sphere:'Сфера перших',
+};
+const REWARD_SHORT = {
+  contracts:'Контракти', shard:'Осколок', silver:'Срібло',
+  heroshard:'Осколки героя', chest:'Ящик', sphere:'Сфера',
+};
+
+const PLACES_STD = ['1','2','3','4-5','6-10','11-25','26-50','51-75','76-100','101-150','151-200','201-300'];
+const PLACES_CLAN24 = ['1','2','3','4-5','6-10','11-25','26-50','51-75','76-100'];
+const PLACE_LABEL = p => p==='1'?'1-е місце':p==='2'?'2-е місце':p==='3'?'3-є місце':`${p}-і місця`;
+
+const CONTRACTS = [
+  {
+    id:'p4', group:'personal', name:'4 години', threshold:'2K очок', cyclesDay:6, cyclesWeek:42,
+    planks:{contracts:10, shard:6, silver:150},
+    planksSteps:[
+      {contracts:3, shard:3, silver:50},
+      {contracts:2, shard:2, silver:40},
+      {contracts:2, shard:1, silver:30},
+      {contracts:2, shard:null, silver:20},
+      {contracts:1, shard:null, silver:10},
+    ],
+    places: PLACES_STD,
+    rating:{
+      '1':{contracts:90, silver:4000, heroshard:90, chest:20},
+      '2':{contracts:80, silver:3000, heroshard:80, chest:15},
+      '3':{contracts:75, silver:2500, heroshard:75, chest:10},
+      '4-5':{contracts:65, silver:2000, heroshard:65, chest:9},
+      '6-10':{contracts:50, silver:1500, heroshard:50, chest:7},
+      '11-25':{contracts:45, silver:1000, heroshard:45, chest:5},
+      '26-50':{contracts:40, silver:500, heroshard:40, chest:4},
+      '51-75':{contracts:30, silver:400, heroshard:30, chest:3},
+      '76-100':{contracts:25, silver:350, heroshard:25, chest:2},
+      '101-150':{contracts:20, silver:300, heroshard:20, chest:2},
+      '151-200':{contracts:18, silver:250, heroshard:18, chest:1},
+      '201-300':{contracts:15, silver:200, heroshard:15, chest:1},
+    }
+  },
+  {
+    id:'p8', group:'personal', name:'8 годин', threshold:'4K очок', cyclesDay:3, cyclesWeek:21,
+    planks:{contracts:20, shard:10, silver:300},
+    planksSteps:[
+      {contracts:6, shard:4, silver:100},
+      {contracts:5, shard:3, silver:80},
+      {contracts:4, shard:2, silver:60},
+      {contracts:3, shard:1, silver:40},
+      {contracts:2, shard:null, silver:20},
+    ],
+    places: PLACES_STD,
+    rating:{
+      '1':{contracts:175, silver:8000, heroshard:175, chest:35},
+      '2':{contracts:150, silver:6000, heroshard:150, chest:25},
+      '3':{contracts:125, silver:5000, heroshard:125, chest:20},
+      '4-5':{contracts:100, silver:4000, heroshard:100, chest:18},
+      '6-10':{contracts:90, silver:3000, heroshard:90, chest:15},
+      '11-25':{contracts:75, silver:2000, heroshard:75, chest:10},
+      '26-50':{contracts:60, silver:1000, heroshard:60, chest:8},
+      '51-75':{contracts:50, silver:800, heroshard:50, chest:6},
+      '76-100':{contracts:45, silver:700, heroshard:45, chest:5},
+      '101-150':{contracts:40, silver:600, heroshard:40, chest:4},
+      '151-200':{contracts:30, silver:500, heroshard:30, chest:3},
+      '201-300':{contracts:25, silver:400, heroshard:25, chest:2},
+    }
+  },
+  {
+    id:'p12', group:'personal', name:'12 годин', threshold:'6K очок', cyclesDay:2, cyclesWeek:14,
+    planks:{contracts:30, shard:15, silver:450},
+    planksSteps:[
+      {contracts:7, shard:5, silver:150},
+      {contracts:7, shard:4, silver:120},
+      {contracts:6, shard:3, silver:90},
+      {contracts:5, shard:2, silver:60},
+      {contracts:5, shard:1, silver:30},
+    ],
+    places: PLACES_STD,
+    rating:{
+      '1':{contracts:250, silver:12000, heroshard:250, chest:50},
+      '2':{contracts:225, silver:9000, heroshard:225, chest:35},
+      '3':{contracts:200, silver:7500, heroshard:200, chest:30},
+      '4-5':{contracts:175, silver:6000, heroshard:175, chest:25},
+      '6-10':{contracts:150, silver:4500, heroshard:150, chest:20},
+      '11-25':{contracts:125, silver:3000, heroshard:125, chest:15},
+      '26-50':{contracts:100, silver:1500, heroshard:100, chest:10},
+      '51-75':{contracts:90, silver:1200, heroshard:90, chest:9},
+      '76-100':{contracts:75, silver:1000, heroshard:75, chest:7},
+      '101-150':{contracts:60, silver:900, heroshard:60, chest:6},
+      '151-200':{contracts:50, silver:750, heroshard:50, chest:5},
+      '201-300':{contracts:40, silver:600, heroshard:40, chest:4},
+    }
+  },
+  {
+    id:'p24', group:'personal', name:'24 години', threshold:'12K очок', cyclesDay:1, cyclesWeek:7,
+    planks:{contracts:60, shard:20, silver:900},
+    planksSteps:[
+      {contracts:14, shard:6, silver:300},
+      {contracts:14, shard:5, silver:240},
+      {contracts:12, shard:4, silver:180},
+      {contracts:10, shard:3, silver:120},
+      {contracts:10, shard:2, silver:60},
+    ],
+    places: PLACES_STD,
+    rating:{
+      '1':{contracts:500, silver:25000, heroshard:500, chest:100},
+      '2':{contracts:450, silver:18000, heroshard:450, chest:70},
+      '3':{contracts:400, silver:15000, heroshard:400, chest:55},
+      '4-5':{contracts:350, silver:12000, heroshard:350, chest:45},
+      '6-10':{contracts:300, silver:9500, heroshard:300, chest:35},
+      '11-25':{contracts:250, silver:6500, heroshard:250, chest:30},
+      '26-50':{contracts:200, silver:3500, heroshard:200, chest:20},
+      '51-75':{contracts:175, silver:3000, heroshard:175, chest:18},
+      '76-100':{contracts:150, silver:2000, heroshard:150, chest:15},
+      '101-150':{contracts:125, silver:1800, heroshard:125, chest:12},
+      '151-200':{contracts:100, silver:1500, heroshard:100, chest:10},
+      '201-300':{contracts:90, silver:1200, heroshard:90, chest:7},
+    }
+  },
+  {
+    id:'p7d', group:'personal', name:'7 днів', threshold:'84K очок', cyclesDay:0, cyclesWeek:1,
+    planks:{contracts:500, shard:40, silver:6300},
+    planksSteps:[
+      {contracts:200, shard:15, silver:2100},
+      {contracts:150, shard:10, silver:1700},
+      {contracts:75, shard:7, silver:1200},
+      {contracts:50, shard:5, silver:900},
+      {contracts:25, shard:3, silver:400},
+    ],
+    places: PLACES_STD,
+    rating:{
+      '1':{contracts:3500, shard:200, silver:170000, heroshard:3500, chest:700, sphere:900},
+      '2':{contracts:3300, shard:175, silver:130000, heroshard:3300, chest:500, sphere:750},
+      '3':{contracts:3000, shard:150, silver:100000, heroshard:3000, chest:400, sphere:650},
+      '4-5':{contracts:2500, shard:140, silver:85000, heroshard:2500, chest:300, sphere:550},
+      '6-10':{contracts:2000, shard:130, silver:65000, heroshard:2000, chest:250, sphere:450},
+      '11-25':{contracts:1800, shard:100, silver:45000, heroshard:1800, chest:200, sphere:350},
+      '26-50':{contracts:1500, shard:75, silver:25000, heroshard:1500, chest:150, sphere:250},
+      '51-75':{contracts:1300, shard:50, silver:20000, heroshard:1300, chest:125, sphere:200},
+      '76-100':{contracts:1200, shard:40, silver:15000, heroshard:1200, chest:100, sphere:150},
+      '101-150':{contracts:1000, shard:30, silver:13000, heroshard:1000, chest:80, sphere:100},
+      '151-200':{contracts:900, shard:25, silver:10000, heroshard:900, chest:60, sphere:80},
+      '201-300':{contracts:800, shard:22, silver:8000, heroshard:800, chest:50, sphere:50},
+    }
+  },
+  {
+    id:'c24', group:'clan', name:'24 години', threshold:'600K очок', cyclesDay:1, cyclesWeek:7,
+    planks:{contracts:10, shard:6, silver:150},
+    planksSteps:[
+      {contracts:3, shard:3, silver:50},
+      {contracts:2, shard:2, silver:40},
+      {contracts:2, shard:1, silver:30},
+      {contracts:2, shard:null, silver:20},
+      {contracts:1, shard:null, silver:10},
+    ],
+    places: PLACES_CLAN24,
+    rating:{
+      '1':{contracts:90, silver:4000, chest:20},
+      '2':{contracts:80, silver:3000, chest:15},
+      '3':{contracts:75, silver:2500, chest:10},
+      '4-5':{contracts:65, silver:2000, chest:9},
+      '6-10':{contracts:50, silver:1500, chest:7},
+      '11-25':{contracts:45, silver:1000, chest:5},
+      '26-50':{contracts:40, silver:500, chest:4},
+      '51-75':{contracts:30, silver:400, chest:3},
+      '76-100':{contracts:25, silver:350, chest:2},
+    }
+  },
+  {
+    id:'c7d', group:'clan', name:'7 днів', threshold:'6M очок', cyclesDay:0, cyclesWeek:1,
+    planks:{contracts:60, shard:20, silver:900},
+    planksSteps:[
+      {contracts:14, shard:6, silver:300},
+      {contracts:14, shard:5, silver:240},
+      {contracts:12, shard:4, silver:180},
+      {contracts:10, shard:3, silver:120},
+      {contracts:10, shard:2, silver:60},
+    ],
+    places: PLACES_CLAN24,
+    rating:{
+      '1':{contracts:500, shard:30, silver:25000, chest:100},
+      '2':{contracts:450, shard:25, silver:18000, chest:70},
+      '3':{contracts:400, shard:22, silver:15000, chest:55},
+      '4-5':{contracts:350, shard:20, silver:12000, chest:45},
+      '6-10':{contracts:300, shard:18, silver:9500, chest:35},
+      '11-25':{contracts:250, shard:15, silver:6500, chest:30},
+      '26-50':{contracts:200, shard:13, silver:3500, chest:20},
+      '51-75':{contracts:175, shard:8, silver:3000, chest:18},
+      '76-100':{contracts:150, shard:5, silver:2000, chest:15},
+    }
+  },
+];
+
+function fmt(n){
+  if(!n) return '0';
+  return n.toLocaleString('uk-UA');
+}
+function iconTag(key){
+  return `<img class="rw-icon" src="${ICONS[key]}" alt="${REWARD_LABEL[key]}" loading="lazy">`;
+}
+
+// ===================== LEGEND =====================
+document.getElementById('rew-legend').innerHTML = REWARD_ORDER.map(k=>
+  `<span>${iconTag(k)}${REWARD_LABEL[k]}</span>`
+).join('');
+
+// ===================== STATIC TABLES (Планки / Рейтинг) =====================
+function keysUsedInRating(contract){
+  const set = new Set();
+  Object.values(contract.rating).forEach(row=>{
+    REWARD_ORDER.forEach(k=>{ if(row[k]) set.add(k); });
+  });
+  return REWARD_ORDER.filter(k=>set.has(k));
+}
+
+function cellTd(k, value){
+  const val = value ? fmt(value) : '—';
+  return `<td class="num" data-key="${k}"><span class="mobile-label">${iconTag(k)}${REWARD_LABEL[k]}</span><span class="cell-value">${val}</span></td>`;
+}
+
+function buildPlanksTable(contract){
+  const keys = ['contracts','shard','silver'].filter(k=>contract.planks[k]!==undefined);
+  let head = '<tr><th>Планка</th>' + keys.map(k=>
+    `<th class="rw-th"><span class="th-stack">${iconTag(k)}<small>${REWARD_SHORT[k]}</small></span></th>`
+  ).join('') + '</tr>';
+
+  let stepRows = contract.planksSteps.map((step, i)=>
+    `<tr><td class="rank">${i+1}</td>` +
+    keys.map(k=>cellTd(k, step[k])).join('') +
+    `</tr>`
+  ).join('');
+
+  let sumRow = `<tr class="sum"><td>Сума</td>` +
+    keys.map(k=>cellTd(k, contract.planks[k])).join('') +
+    `</tr>`;
+
+  return `<div class="tbl-wrap"><table class="rw-table"><thead>${head}</thead><tbody>${stepRows}${sumRow}</tbody></table></div>`;
+}
+
+function buildRatingTable(contract){
+  const keys = keysUsedInRating(contract);
+  let head = '<tr><th>Місце</th>' + keys.map(k=>
+    `<th class="rw-th"><span class="th-stack">${iconTag(k)}<small>${REWARD_SHORT[k]}</small></span></th>`
+  ).join('') + '</tr>';
+
+  let rows = contract.places.map(p=>{
+    const row = contract.rating[p] || {};
+    return `<tr><td class="rank">${PLACE_LABEL(p)}</td>` +
+      keys.map(k=>cellTd(k, row[k])).join('') +
+      `</tr>`;
+  }).join('');
+
+  return `<div class="tbl-wrap"><table class="rw-table"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function mountDurationTabs(group, panelPrefix){
+  const contracts = CONTRACTS.filter(c=>c.group===group);
+  const tabsMount = document.getElementById(`${panelPrefix}-durtabs`);
+  const contentMount = document.getElementById(`${panelPrefix}-content`);
+
+  contracts.forEach((c, i)=>{
+    const tab = document.createElement('button');
+    tab.className = 'dur-tab' + (i===0 ? ' active' : '');
+    tab.textContent = c.name;
+    tab.dataset.dur = `${panelPrefix}-${c.id}`;
+    tabsMount.appendChild(tab);
+
+    const panel = document.createElement('div');
+    panel.className = 'dur-panel' + (i===0 ? ' active' : '');
+    panel.id = `${panelPrefix}-${c.id}`;
+    panel.innerHTML = `
+      <div class="rw-card">
+        <div class="rw-card-head"><h4>Планки</h4><span class="meta">поріг рейтингу — ${c.threshold}</span></div>
+        ${buildPlanksTable(c)}
+      </div>
+      <div class="rw-card">
+        <div class="rw-card-head"><h4>Рейтинг за місце</h4></div>
+        ${buildRatingTable(c)}
+      </div>
+    `;
+    contentMount.appendChild(panel);
+
+    tab.addEventListener('click', ()=>{
+      tabsMount.querySelectorAll('.dur-tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      contentMount.querySelectorAll('.dur-panel').forEach(p=>p.classList.remove('active'));
+      panel.classList.add('active');
+    });
+  });
+}
+
+mountDurationTabs('personal', 'rew-personal');
+mountDurationTabs('clan', 'rew-clan');
+
+// ===================== REWARDS SUB-NAV =====================
+const rewSubBtns = document.querySelectorAll('.rew-subnav-btn');
+const rewPanels = {
+  'rew-personal': document.getElementById('rew-personal'),
+  'rew-clan': document.getElementById('rew-clan'),
+  'rew-calc': document.getElementById('rew-calc'),
+};
+rewSubBtns.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    rewSubBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    Object.values(rewPanels).forEach(p=>p.classList.remove('active'));
+    rewPanels[btn.dataset.target].classList.add('active');
+  });
+});
+
+// ===================== CALCULATOR =====================
+function buildCalcCard(c){
+  const wrap = document.createElement('div');
+  wrap.className = 'calc-card';
+  wrap.dataset.id = c.id;
+
+  const cyclesLabel = c.cyclesDay > 0
+    ? `${c.cyclesDay}×/добу · ${c.cyclesWeek}×/тиждень`
+    : `1×/тиждень`;
+
+  const placeOptions = ['<option value="none">— не брав участь —</option>']
+    .concat(c.places.map(p => `<option value="${p}">${PLACE_LABEL(p)}</option>`))
+    .join('');
+
+  const groupLabel = c.group === 'personal' ? 'Особисті' : 'Кланові';
+
+  wrap.innerHTML = `
+    <div class="ph"><span class="name">${groupLabel} · ${c.name}</span><span class="cycles">${cyclesLabel}</span></div>
+    <div class="calc-field">
+      <label class="calc-checkbox">
+        <input type="checkbox" class="calc-planks">
+        Усі планки закриті
+      </label>
+    </div>
+    <div class="calc-field">
+      <label class="field-lbl">Зайняте місце в рейтингу</label>
+      <select class="calc-place">${placeOptions}</select>
+    </div>
+    <div class="calc-card-preview"></div>
+  `;
+  wrap.querySelector('.calc-place').value = 'none';
+  return wrap;
+}
+
+const personalMount = document.getElementById('calc-personal');
+const clanMount = document.getElementById('calc-clan');
+CONTRACTS.forEach(c=>{
+  const card = buildCalcCard(c);
+  (c.group === 'personal' ? personalMount : clanMount).appendChild(card);
+  card.querySelector('.calc-planks').addEventListener('change', runCalculator);
+  card.querySelector('.calc-place').addEventListener('change', runCalculator);
+});
+
+document.getElementById('calc-reset').addEventListener('click', ()=>{
+  document.querySelectorAll('.calc-card').forEach(card=>{
+    card.querySelector('.calc-planks').checked = false;
+    card.querySelector('.calc-place').value = 'none';
+  });
+  runCalculator();
+});
+
+function emptyTotals(){
+  const t = {};
+  REWARD_ORDER.forEach(k=>t[k]=0);
+  return t;
+}
+function addInto(target, source, mult){
+  REWARD_ORDER.forEach(k=>{ if(source[k]) target[k] += source[k]*mult; });
+}
+
+function renderTotals(mountId, totals){
+  const mount = document.getElementById(mountId);
+  mount.innerHTML = REWARD_ORDER.map(k=>`
+    <div class="gt-item">
+      <div class="lbl">${iconTag(k)}${REWARD_LABEL[k]}</div>
+      <div class="val">${fmt(totals[k])}</div>
+    </div>
+  `).join('');
+}
+
+function runCalculator(){
+  const dayTotals = emptyTotals();
+  const weekTotals = emptyTotals();
+
+  CONTRACTS.forEach(c=>{
+    const card = document.querySelector(`.calc-card[data-id="${c.id}"]`);
+    if(!card) return;
+    const planksOn = card.querySelector('.calc-planks').checked;
+    const place = card.querySelector('.calc-place').value;
+
+    const perCycle = emptyTotals();
+    if(planksOn) addInto(perCycle, c.planks, 1);
+    if(place !== 'none' && c.rating[place]) addInto(perCycle, c.rating[place], 1);
+
+    if(c.cyclesDay > 0) addInto(dayTotals, perCycle, c.cyclesDay);
+    addInto(weekTotals, perCycle, c.cyclesWeek);
+
+    const preview = card.querySelector('.calc-card-preview');
+    const parts = REWARD_ORDER
+      .filter(k=>perCycle[k] > 0)
+      .map(k=>`<span>${iconTag(k)}× 1 цикл: <b>${fmt(perCycle[k])}</b></span>`);
+    preview.innerHTML = parts.length ? parts.join('') : '<span>Без нагород за цей цикл</span>';
+  });
+
+  renderTotals('calc-day-totals', dayTotals);
+  renderTotals('calc-week-totals', weekTotals);
+}
+
+runCalculator();
+
+</script>
+
+<script>
+  // ---- Top-level page switcher ----
+  const pageBtns = document.querySelectorAll('.page-nav-btn');
+  const pages = {
+    heroes: document.getElementById('section-heroes'),
+    rewards: document.getElementById('section-rewards'),
+  };
+  pageBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      pageBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      Object.values(pages).forEach(p=>p.classList.remove('active'));
+      pages[btn.dataset.page].classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+</script>
+
+</body>
+</html>

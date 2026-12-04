@@ -1,0 +1,17 @@
+{
+  "id": "",
+  "name": "",
+
+  "tier": 0,
+
+  "source": "",
+
+  "race": "",
+  "class": "",
+  "alliance": "",
+
+  "skills": {
+    "battle": [],
+    "bonus": []
+  }
+}

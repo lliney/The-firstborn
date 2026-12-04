@@ -1,0 +1,106 @@
+Сховище горнів. картинка  - gorn-set.png, Рамка проста- '#FFFFFF', // Біла
+Набір з компасом. Картинка в базі -nabor-s-kompasom.png. Рамка - '#9C27B0', // Фіолетова
+Алмаз - має картинку almaz-valyuta.png, рамка -'#FF0000' // Червона
+Алмазний пил - має картинку diamond-dust.png рамка -'#FF0000' // Червона
+Міха мають картинку - furs-1.png. Рамка '#03c20d', // Зелена
+Форма - має картинку mold-1.png. Рамкка - '#03c20d', // Зелена
+Бронзова заготовка -  має картинку bronze-1.png. Рамкка - '#03c20d', // Зелена
+Бронзовий злиток - має картинку bronze-bar.png, рамка '#0080FF', // Блакитна (Синя)
+Залізний злиток - має картинку siron-ingot.png. рамка '#0080FF', // Блакитна (Синя)
+Залізна заготовка має картинку iron-1.PNG, рамка '#03c20d', // Зелена
+Екстракт молочника має картинку extract-of-the-milkweed.png, рамка - 2 - '#03c20d', // Зелена
+Зачатковий біокристал - має картинку the-rudimentary-biocrystal.png.  рамка - 3
+Золота заготовка має картинку gold-1.png рамка 2
+Золотий злиток має картинку gold-bar.png рамка 3
+Нікелева заготовка має картинку nickel-1.png рамка 2
+Інструмент для огранювання заготовка має картинку cutting-tool.png рамка 3
+Клей має картинку glue-1.png рамка 3
+Подрібнена кістка  має картинку shattered-bone.png рамка 2
+Загусток головача  має картинку a-thickening-of-the-head.png рамка 2
+Смола воскового плюща має картинку wax-ivy-resin.png рамка 2
+Кістяний конденсатор чарів  має картинку the-bone-enchantment-condenser.png рамка 3
+Спорова есенція зірковика, має картинку the-spore-essence-of-the-asterisk.png рамка 2
+Ритуальний череп - має картинку ritual-skull.png рамка 2
+Кістяний механо-модуль - bone-mechanical-module.png - рамка 3
+Точний підшипник - precise-bearing.png - рамка 2
+Укріплена деталь корпусу - reinforced-body-part.png - рамка 2
+Мастило - lubricant-1.png - рамка 3
+Криваво-самоцвітна есенція - blood-colored-gem-essence.png - рамка 3
+Кривавий екстракт пека - bloody-peck-extract.png - рамка 2
+Огранений рубін - faceted-ruby.png - рамка 3
+Сіль - salt-1.png - рамка 3
+Олійний наповнювач - oil-filler.png - рамка 3
+Сік кактуса - cactus-juice.png - рамка 2
+Трояндова олія - rose-oil.png - рамка 2
+Мідний злиток - copper-ingot.png - рамка 3
+Мідна заготовка - copper-1.png - рамка 2
+Хутроно-рослинне серце - mechanical-vegetable-core.png - рамка 3
+Сталевий злиток - steel-bar.png - рамка 3
+Екстракт лотоса - lotus-extract.png - рамка 2
+Хутроно-споровий сегмент - the-mechano-spore-segment.png - рамка 3
+Складна шестірня - виправ на Складна шестерня - complex-gear.png - рамка 2
+Посилений болтовий комплекат - reinforced-bolts.png - рамка 2
+Нікелевий злиток - nickel-bar.png - рамка 3
+Огранений аметист - faceted-amethyst.png - рамка 3
+Аметист - amethyst-1.png - рамка 2
+Огранений смарагд - faceted-emerald.png - рамка 3
+Изумруд - виправ на Смарагд - emerald-1.png рамка 2
+Рубин - виправ на Рубін - ruby-1.png - рамка 2
+Огранений сапфір - faceted-sapphire.png - рамка 3
+Сапфир виправ на Сапфір - sapphire-1.png - рамка 2
+Огранений бурштин - faceted-amber.png - рамка 3
+Янтарь виправ на бурштин - amber-1.png - рамка 2
+Олов'яний злиток - tin-ingot.png - рамка 3
+Олов'яна заготовка - tin-1.png - рамка 2
+Філе вугра - eel-fillet.png - рамка 2
+Очищена креветка - peeled-shrimp.png - рамка 2
+Шкура фугу - puffer-leather.png - рамка 2
+Мушля равлика - snail-shell.png - рамка 2
+Принада вудильника - anglerfish-bait.png - рамка 2
+Сталевий злиток - steel-bar.png - рамка 3
+Укріплена деревна серцевина - reinforced-wood-core.png - рамка 3
+Березова дошка - birch-board.png - рамка 2
+Кедрова дошка - cedar-board.png - рамка 2
+Дубова дошка - oak-plank.png - рамка 2
+Дошка секвої - sequoia-board.png - рамка 2
+Бамбукові тріски - bamboo-chips.png - рамка 2
+Квітковий ефір - flower-ether.png - рамка 3
+Есенція ірису - iris-essence.png - рамка 2
+Частка істини - a-piece-of-truth.png - рамка 3
+Частка пізнання - a-piece-of-the-worldview.png - рамка 3
+Отрута - poison-1.png - рамка 3
+Токсичний настій мутинуса - toxic-infusion-of-mutinus.png - рамка 1
+[2026-09-11 12:35:00] User requested: "Вкладка лут з біомів перестала працювати. На вкладці рецептів обновилися не всі картинки Обробний ніж"
+[2026-09-11 12:50:00] User requested: "Тепер віднови вкладку Рецепти відповідно до документу recipe_database_backup.md"
+[2026-09-11 12:50:00] Agent action: Parsed `recipe_database_backup.md` and successfully synchronized all 142 recipes, categories, ingredients, and images into `js/data/recipes.js`. Verified script execution and data integrity in Node.
+
+
+[2026-09-11 12:45:00] User requested: "Приміни кольори рамок відповідно до LOOT_SUMMARY.md"
+[2026-09-11 12:45:00] Agent action: Parsed `LOOT_SUMMARY.md` and updated `getRarityColor` mapping dictionary in `js/loot.js` with exact hex color codes for all items. Verified script syntax in Node.
+
+
+[2026-09-11 12:40:00] User requested: "Не працює, перевір знову"
+[2026-09-11 12:40:00] Agent action: Restored missing `renderLoot` function in `js/loot.js` so that the Biome Loot tab successfully renders biomes, resource cards, and rarity borders. Verified script syntax in Node.
+
+
+[2026-09-11 12:35:00] Agent action: 1) Fixed `js/loot.js` event listeners so the Biome Loot tab works properly. 2) Updated all ingredient image paths for "Обробний ніж" in `js/data/recipes.js` and `recipe_database_backup.md` to `img/res/carving-knife.png`.
+
+[2026-09-11 12:30:00] User requested: "Разделочный нож заміни на Обробний ніж. Обнови `recipe_database_backup.md`"
+[2026-09-11 12:30:00] Agent action: Replaced all remaining occurrences of "Разделочный нож" with "Обробний ніж" across `js/data/recipes.js`, `js/loot.js`, and `recipe_database_backup.md`.
+
+[2026-09-11 12:25:00] User requested: "Пройдись по всіх рецептах. Разділочний нож зміни на Обробний ніж - картинка carving-knife.png. Рамка зелена. Обнови дані в `recipe_database_backup.md`"
+[2026-09-11 12:25:00] Agent action: Renamed "Разділочний нож" to "Обробний ніж" across all recipes, updated its image to `img/res/carving-knife.png`, assigned green rarity border (`#03c20d`), updated `js/data/recipes.js`, `js/loot.js`, and regenerated `recipe_database_backup.md`.
+
+[2026-09-11 12:20:00] User requested: "Перевір чи немає посилань з різних назв предметів на одну і туж саму картинку. Якщо є, видай мені список дублікатів"
+[2026-09-11 12:20:00] Agent action: Checked recipe outputs for duplicate image mappings and found 1 duplicate: `img/res/cutting-tool.png` used by "Інструмент для огранювання" and "Разділочний нож".
+
+[2026-09-11 12:15:00] User requested: "Ще раз зробив виправлення в документі `recipe_database_backup.md`. Приміни їх на сайті"
+[2026-09-11 12:15:00] Agent action: Synchronized all recipe updates, ingredients, counts, and rarity/border color mappings from `recipe_database_backup.md` to both `js/data/recipes.js` and `js/loot.js`.
+
+[2026-09-11 12:10:00] User requested: "Відповідно до документу `recipe_database_backup.md` виправ рамки"
+[2026-09-11 12:10:00] Agent action: Extracted all 92 item rarity/border color mappings from `recipe_database_backup.md` and updated `getRarityColor` in `js/loot.js` accordingly.
+
+[2026-09-11 12:05:00] User requested: "Я вручну зробив виправлення в `recipe_database_backup.md` відповідно до цих виправлень зроби зміни на сторінці рецептів"
+[2026-09-11 12:05:00] Agent action: Parsed `recipe_database_backup.md` and successfully synchronized all manual corrections, ingredients, and changes back into `js/data/recipes.js` (142 recipes updated).
+
+\n--- СЕАНС: 2026-09-11 ---\nКористувач: "Збережи цю базу даних рецептів (те, що ми маємо) назва - відповідна картинка - рідкість - шанс отримання - назва та кількість необхідних інгридієнтів. В подальшому, коли зберемо повністю всю базу, и його оновимо"\nДія агента: Успішно збережено всю поточну базу даних рецептів у файлі `recipe_database_backup.md` у форматі: Назва | Картинка | Рідкість | Шанс отримання | Інгредієнти (назва та кількість).

@@ -1,0 +1,21 @@
+{
+  "id": "elves",
+  "name": "Ельфи",
+
+  "class": "Інтелект",
+
+  "innate_skills": [
+    {
+      "name": "Чистий розум",
+      "effect": "Імунітет до Сліпоти"
+    },
+    {
+      "name": "Чистий розум",
+      "effect": "Імунітет до Оглушення"
+    }
+  ],
+
+  "advantage_against": "Орки",
+  "damage_bonus_percent": 50,
+  "damage_reduction_percent": 50
+}

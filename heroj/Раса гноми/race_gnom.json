@@ -1,0 +1,21 @@
+{
+  "id": "dwarves",
+  "name": "Гноми",
+
+  "class": "Інтелект",
+
+  "innate_skills": [
+    {
+      "name": "Гірська загартування",
+      "effect": "Імунітет до Заморозки"
+    },
+    {
+      "name": "Гірська загартування",
+      "effect": "Імунітет до Горіння"
+    }
+  ],
+
+  "advantage_against": "Демони",
+  "damage_bonus_percent": 50,
+  "damage_reduction_percent": 50
+}

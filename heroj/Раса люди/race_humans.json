@@ -1,0 +1,21 @@
+{
+  "id": "humans",
+  "name": "Люди",
+
+  "class": "Сила",
+
+  "innate_skills": [
+    {
+      "name": "Стійкість людей",
+      "effect": "Імунітет до паралічу"
+    },
+    {
+      "name": "Стійкість людей",
+      "effect": "Імунітет до кровотечі"
+    }
+  ],
+
+  "advantage_against": "Звірі",
+  "damage_bonus_percent": 50,
+  "damage_reduction_percent": 50
+}

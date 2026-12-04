@@ -1,0 +1,26 @@
+{
+  "id": "droggard_skullcrusher",
+  "name": "Дроггард Лобогром",
+ "img": "img/hero/beast-tank-01.png",
+
+  "tier": 2,
+
+  "source": "Біоми",
+
+  "race": "Звірі",
+  "class": "Ловкість",
+  "alliance": "Захисник",
+
+  "skills": {
+    "battle": [
+      {
+        "name": "Захисник",
+        "type": "Активний",
+        "chance": 30,
+        "description": "Накладає на себе ефект Захисник на 3 ходи. Захисник — персонаж першим отримує удар."
+      }
+    ],
+
+    "bonus": []
+  }
+}

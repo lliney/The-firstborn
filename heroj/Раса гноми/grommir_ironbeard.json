@@ -1,0 +1,26 @@
+{
+  "id": "grommir_ironbeard",
+  "name": "Громмир Железобород",
+  "img": "img/hero/dwarf-bufer-01.png",
+
+  "tier": 2,
+
+  "source": "Біоми",
+
+  "race": "Гноми",
+  "class": "Інтелект",
+  "alliance": "Жрець",
+
+  "skills": {
+    "battle": [
+      {
+        "name": "Цілитель руд",
+        "type": "Активний",
+        "chance": 65,
+        "description": "Відновлює 30% здоров'я 4 випадковим союзним персонажам раси Гноми."
+      }
+    ],
+
+    "bonus": []
+  }
+}

@@ -1,0 +1,57 @@
+/**
+ * ==========================================================================
+ * The Firstborn Wiki - Головний файл стилів (style.css)
+ * Опис: Кастомні стилі, анімації та кастомізація інтерфейсу.
+ * ==========================================================================
+ */
+
+/* Плавний скрол для сторінки */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Кастомний світлий скролбар для темної теми */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a; /* slate-900 */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155; /* slate-700 */
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569; /* slate-600 */
+}
+
+/* Ефекти для карток героїв при наведенні */
+.hero-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+/* Анімація появи контенту при перемиканні табів */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tab-content:not(.hidden) {
+    animation: fadeIn 0.3s ease-in-out forwards;
+}

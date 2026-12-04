@@ -1,0 +1,21 @@
+{
+  "id": "undead",
+  "name": "Нежить",
+
+  "class": "Ловкість",
+
+  "innate_skills": [
+    {
+      "name": "Мертва плоть",
+      "effect": "Імунітет до Сліпоти"
+    },
+    {
+      "name": "Мертва плоть",
+      "effect": "Імунітет до Вірусу"
+    }
+  ],
+
+  "advantage_against": "Ельфи",
+  "damage_bonus_percent": 50,
+  "damage_reduction_percent": 50
+}

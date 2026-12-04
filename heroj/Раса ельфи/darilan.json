@@ -1,0 +1,26 @@
+{
+  "id": "darilan",
+  "name": "Дарилан",
+  "img": "img/hero/elf-fighter-01.png",
+
+  "tier": 2,
+
+  "source": "Біоми",
+
+  "race": "Ельфи",
+  "class": "Інтелект",
+  "alliance": "Боєць",
+
+  "skills": {
+    "battle": [
+      {
+        "name": "Эфирный прилив",
+        "type": "Активний",
+        "chance": 30,
+        "description": "Атакує 3 випадкових супротивників, завдаючи їм 170% шкоди."
+      }
+    ],
+
+    "bonus": []
+  }
+}

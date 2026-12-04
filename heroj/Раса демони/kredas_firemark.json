@@ -1,0 +1,26 @@
+{
+  "id": "kredas_firemark",
+  "name": "Кредас Огнеклеймо",
+  "img": "img/hero/demon-bufer-01.png",
+
+  "tier": 2,
+
+  "source": "Біоми",
+
+  "race": "Демони",
+  "class": "Сила",
+  "alliance": "Жрець",
+
+  "skills": {
+    "battle": [
+      {
+        "name": "Демонічне зцілення",
+        "type": "Активний",
+        "chance": 70,
+        "description": "Відновлює 30% здоров'я 4 випадковим союзним персонажам раси Демони."
+      }
+    ],
+
+    "bonus": []
+  }
+}

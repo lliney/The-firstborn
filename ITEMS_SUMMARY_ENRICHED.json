@@ -1,0 +1,2551 @@
+[
+  {
+    "name": "Алмаз",
+    "image": "img/res/almaz-valyuta.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#FF0000",
+    "rarityName": "Червона (#FF0000)",
+    "sources": [],
+    "sourceType": "Інгредієнт",
+    "biomes": [],
+    "craftable": false,
+    "usedInRecipes": 1,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Алмазний пил",
+    "image": "img/res/diamond-dust.png",
+    "type": "Ресурси",
+    "rarityColor": "#FF0000",
+    "rarityName": "Червона (#FF0000)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 3,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Аметист",
+    "image": "img/res/amethyst-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Аркові ребра",
+    "image": "img/res/arched-ribs.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Бамбук",
+    "image": "img/res/bamboo-1.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Місто Людей"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Місто Людей"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Місто Людей"
+  },
+  {
+    "name": "Бамбукові тріски",
+    "image": "img/res/bamboo-chips.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Береза",
+    "image": "img/res/birch-1.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Місто Людей"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Місто Людей"
+    ],
+    "craftable": false,
+    "usedInRecipes": 6,
+    "description": "Матеріал • Місто Людей"
+  },
+  {
+    "name": "Березова дошка",
+    "image": "img/res/birch-board.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 2,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Болти",
+    "image": "img/res/bolty.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Завод механізмів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Завод механізмів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Завод механізмів"
+  },
+  {
+    "name": "Бронзова заготовка",
+    "image": "img/res/bronze-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 2,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Бронзовий злиток",
+    "image": "img/res/bronze-bar.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Бурштин",
+    "image": "img/res/amber-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Вичесана шерсть лінивця",
+    "image": "img/res/combed-sloth-fur.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Вичинена шкіра пітона",
+    "image": "img/res/tanned-python-skin.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Восковий плющ",
+    "image": "img/res/plyushch.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Чеща ентів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Чеща ентів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 6,
+    "description": "Матеріал • Чеща ентів"
+  },
+  {
+    "name": "Вугор",
+    "image": "img/res/ugor.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Ельфійський ліс"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Ельфійський ліс"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Ельфійський ліс"
+  },
+  {
+    "name": "Гіднелум пека",
+    "image": "img/res/gidnellum.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Оркові степи"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Оркові степи"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Оркові степи"
+  },
+  {
+    "name": "Головач гігантський",
+    "image": "img/res/golovach.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Оркові степи"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Оркові степи"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Оркові степи"
+  },
+  {
+    "name": "Грибоварня",
+    "image": "img/res/mushroom-factory.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 5,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Деталь корпусу",
+    "image": "img/res/detal-korpusa.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Завод механізмів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Завод механізмів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Завод механізмів"
+  },
+  {
+    "name": "Дошка секвої",
+    "image": "img/res/sequoia-board.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Дуб",
+    "image": "img/res/oak-1.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Місто Людей"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Місто Людей"
+    ],
+    "craftable": false,
+    "usedInRecipes": 9,
+    "description": "Матеріал • Місто Людей"
+  },
+  {
+    "name": "Дубильний набір",
+    "image": "img/res/tanning-set.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 5,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Дубова дошка",
+    "image": "img/res/oak-plank.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Екстракт лотоса",
+    "image": "img/res/lotus-extract.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 3,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Екстракт молочника",
+    "image": "img/res/extract-of-the-milkweed.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 3,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Есенція ірису",
+    "image": "img/res/iris-essence.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 2,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Загартована луска дракона",
+    "image": "img/res/tempered-dragon-scales.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Загусток головача",
+    "image": "img/res/a-thickening-of-the-head.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Залізна заготовка",
+    "image": "img/res/iron-1.PNG",
+    "type": "Інгредієнт",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 9,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Залізна руда",
+    "image": "img/res/zhelezo.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Гномова гора"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Гномова гора"
+    ],
+    "craftable": false,
+    "usedInRecipes": 4,
+    "description": "Матеріал • Гномова гора"
+  },
+  {
+    "name": "Залізний злиток",
+    "image": "img/res/iron-ingot.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 2,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Зачатковий біокристал",
+    "image": "img/res/the-rudimentary-biocrystal.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Збірний верстак",
+    "image": "img/res/assembly-workbench.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 5,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Зірковик",
+    "image": "img/res/zvezdovik.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Оркові степи"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Оркові степи"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Оркові степи"
+  },
+  {
+    "name": "Золота заготовка",
+    "image": "img/res/gold-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 7,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Золота руда",
+    "image": "img/res/zoloto-1.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Гномова гора"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Гномова гора"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Гномова гора"
+  },
+  {
+    "name": "Золотий злиток",
+    "image": "img/res/gold-bar.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Інструмент для огранювання",
+    "image": "img/res/cutting-tool.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 5,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Ірис",
+    "image": "img/res/iris.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Чеща ентів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Чеща ентів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Чеща ентів"
+  },
+  {
+    "name": "Кайло",
+    "image": "img/res/pickaxe-1.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 5,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Кактус",
+    "image": "img/res/kaktus.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Чеща ентів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Чеща ентів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Чеща ентів"
+  },
+  {
+    "name": "Квітковий ефір",
+    "image": "img/res/flower-ether.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Кедр",
+    "image": "img/res/cedar-1.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Місто Людей"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Місто Людей"
+    ],
+    "craftable": false,
+    "usedInRecipes": 8,
+    "description": "Матеріал • Місто Людей"
+  },
+  {
+    "name": "Кедрова дошка",
+    "image": "img/res/cedar-board.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Кістка",
+    "image": "img/res/kost.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Чертоги нежиті"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Чертоги нежиті"
+    ],
+    "craftable": false,
+    "usedInRecipes": 7,
+    "description": "Матеріал • Чертоги нежиті"
+  },
+  {
+    "name": "Кістяна кисть",
+    "image": "img/res/kostyannaya-kist.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Чертоги нежиті"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Чертоги нежиті"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Чертоги нежиті"
+  },
+  {
+    "name": "Кістяний конденсатор чарів",
+    "image": "img/res/the-bone-enchantment-condenser.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Кістяний механо-модуль",
+    "image": "img/res/bone-mechanical-module.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Кістяний хвіст",
+    "image": "img/res/kostyanoy-hvost.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Чертоги нежиті"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Чертоги нежиті"
+    ],
+    "craftable": false,
+    "usedInRecipes": 10,
+    "description": "Матеріал • Чертоги нежиті"
+  },
+  {
+    "name": "Клей",
+    "image": "img/res/glue-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 2,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Корисна склянка",
+    "image": "img/res/poleznaya-sklyanka.png",
+    "type": "Підсилювачі",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Підсилювачі"
+  },
+  {
+    "name": "Косторізний набір",
+    "image": "img/res/bone-cutting-kit.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 5,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Креветка",
+    "image": "img/res/krevetka.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Ельфійський ліс"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Ельфійський ліс"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Ельфійський ліс"
+  },
+  {
+    "name": "Кривавий екстракт пека",
+    "image": "img/res/bloody-peck-extract.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Криваво-самоцвітна есенція",
+    "image": "img/res/blood-colored-gem-essence.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Кристал ембріон",
+    "image": "img/res/kristall-embrion.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Обитель первороджених"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Обитель первороджених"
+    ],
+    "craftable": false,
+    "usedInRecipes": 4,
+    "description": "Матеріал • Обитель первороджених"
+  },
+  {
+    "name": "Листок-ампула",
+    "image": "img/res/petal-ampoule.png",
+    "type": "Матеріал",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Випадає з біому: Обитель первороджених"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Обитель первороджених"
+    ],
+    "craftable": false,
+    "usedInRecipes": 6,
+    "description": "Матеріал • Обитель первороджених"
+  },
+  {
+    "name": "Лотос",
+    "image": "img/res/lotos.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Чеща ентів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Чеща ентів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Чеща ентів"
+  },
+  {
+    "name": "Мантія пробудження",
+    "image": "img/res/mantiya-probuzhdeniya.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Обитель первороджених"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Обитель первороджених"
+    ],
+    "craftable": false,
+    "usedInRecipes": 3,
+    "description": "Матеріал • Обитель первороджених"
+  },
+  {
+    "name": "Мастило",
+    "image": "img/res/lubricant-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 3,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Мідна заготовка",
+    "image": "img/res/copper-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 6,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Мідна руда",
+    "image": "img/res/med.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Гномова гора"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Гномова гора"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Гномова гора"
+  },
+  {
+    "name": "Мідний злиток",
+    "image": "img/res/copper-ingot.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Міха",
+    "image": "img/res/furs-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 13,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Молочник блакитний",
+    "image": "img/res/mlechnik.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Оркові степи"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Оркові степи"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Оркові степи"
+  },
+  {
+    "name": "Монета срібла",
+    "image": "img/res/serebro-1.png",
+    "type": "Валюта",
+    "rarityColor": "#00BCD4",
+    "rarityName": "Бірюзова (#00BCD4)",
+    "sources": [
+      "Випадає з біому: Місто Людей",
+      "Випадає з біому: Звірине лігво",
+      "Випадає з біому: Гномова гора",
+      "Випадає з біому: Долина демонів",
+      "Випадає з біому: Чертоги нежиті",
+      "Випадає з біому: Ельфійський ліс",
+      "Випадає з біому: Оркові степи",
+      "Випадає з біому: Завод механізмів",
+      "Випадає з біому: Чеща ентів",
+      "Випадає з біому: Обитель первороджених",
+      "Крафтиться"
+    ],
+    "sourceType": "Лут та крафт",
+    "biomes": [
+      "Місто Людей",
+      "Звірине лігво",
+      "Гномова гора",
+      "Долина демонів",
+      "Чертоги нежиті",
+      "Ельфійський ліс",
+      "Оркові степи",
+      "Завод механізмів",
+      "Чеща ентів",
+      "Обитель первороджених"
+    ],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Валюта • Місто Людей, Звірине лігво, Гномова гора, Долина демонів, Чертоги нежиті, Ельфійський ліс, Оркові степи, Завод механізмів, Чеща ентів, Обитель первороджених"
+  },
+  {
+    "name": "Мутінус равенеллі",
+    "image": "img/res/mutinus.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Оркові степи"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Оркові степи"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Оркові степи"
+  },
+  {
+    "name": "Мушля равлика",
+    "image": "img/res/snail-shell.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Набір з компасом",
+    "image": "img/res/nabor-s-kompasom.png",
+    "type": "Скрині",
+    "rarityColor": "#9C27B0",
+    "rarityName": "Фіолетова (#9C27B0)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Скрині"
+  },
+  {
+    "name": "Наковальня",
+    "image": "img/res/anvil-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Необроблений аметист",
+    "image": "img/res/ametist.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Долина демонів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Долина демонів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 6,
+    "description": "Матеріал • Долина демонів"
+  },
+  {
+    "name": "Необроблений ізумруд",
+    "image": "img/res/izumrud.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Долина демонів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Долина демонів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Долина демонів"
+  },
+  {
+    "name": "Необроблений рубін",
+    "image": "img/res/rubin.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Долина демонів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Долина демонів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Долина демонів"
+  },
+  {
+    "name": "Необроблений сапфір",
+    "image": "img/res/sapfir.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Долина демонів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Долина демонів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Долина демонів"
+  },
+  {
+    "name": "Необроблений янтар",
+    "image": "img/res/yantar.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Долина демонів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Долина демонів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Долина демонів"
+  },
+  {
+    "name": "Нікелева заготовка",
+    "image": "img/res/nickel-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 3,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Нікелева руда",
+    "image": "img/res/nikel.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Гномова гора"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Гномова гора"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Гномова гора"
+  },
+  {
+    "name": "Нікелевий злиток",
+    "image": "img/res/nickel-bar.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Оброблена шкура медведя",
+    "image": "img/res/processed-bear-skin.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Обробний ніж",
+    "image": "img/res/carving-knife.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 5,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Огранений аметист",
+    "image": "img/res/faceted-amethyst.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Огранений бурштин",
+    "image": "img/res/faceted-amber.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Огранений рубін",
+    "image": "img/res/faceted-ruby.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Огранений сапфір",
+    "image": "img/res/faceted-sapphire.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Огранений смарагд",
+    "image": "img/res/faceted-emerald.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Олійний наповнювач",
+    "image": "img/res/oil-filler.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Олов'яна заготовка",
+    "image": "img/res/tin-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 4,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Олов'яна руда",
+    "image": "img/res/olovo.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Гномова гора"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Гномова гора"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Гномова гора"
+  },
+  {
+    "name": "Олов'яний злиток",
+    "image": "img/res/tin-ingot.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Отрута",
+    "image": "img/res/poison-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Очищена креветка",
+    "image": "img/res/peeled-shrimp.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Пила",
+    "image": "img/res/saw-1.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 5,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Підшипник",
+    "image": "img/res/podshipnik.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Завод механізмів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Завод механізмів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 6,
+    "description": "Матеріал • Завод механізмів"
+  },
+  {
+    "name": "Пір'я зимородка",
+    "image": "img/res/pero-zimorodka.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Звірине лігво"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Звірине лігво"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Звірине лігво"
+  },
+  {
+    "name": "Подрібнена кістка",
+    "image": "img/res/shattered-bone.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 2,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Посилений болтовий комплект",
+    "image": "img/res/reinforced-bolts.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Принада вудильника",
+    "image": "img/res/anglerfish-bait.png",
+    "type": "Ресурси",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Равлик",
+    "image": "img/res/ulitka.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Ельфійський ліс"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Ельфійський ліс"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Ельфійський ліс"
+  },
+  {
+    "name": "Разбита кисть",
+    "image": "img/res/broken-brush.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Ребра",
+    "image": "img/res/rebra.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Чертоги нежиті"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Чертоги нежиті"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Чертоги нежиті"
+  },
+  {
+    "name": "Ритуальний череп",
+    "image": "img/res/ritual-skull.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Рубін",
+    "image": "img/res/ruby-1.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Сапфір",
+    "image": "img/res/sapphire-1.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Секвоя",
+    "image": "img/res/sequoia-1.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Місто Людей"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Місто Людей"
+    ],
+    "craftable": false,
+    "usedInRecipes": 8,
+    "description": "Матеріал • Місто Людей"
+  },
+  {
+    "name": "Серце механізму",
+    "image": "img/res/serdtse-mehanizma.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Завод механізмів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Завод механізмів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Завод механізмів"
+  },
+  {
+    "name": "Сік кактуса",
+    "image": "img/res/cactus-juice.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 3,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Сіль",
+    "image": "img/res/salt-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 2,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Складна шестерня",
+    "image": "img/res/complex-gear.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Скриня гномів",
+    "image": "img/res/03-chest-dwarf.png",
+    "type": "Скриня",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Випадає з біому: Гномова гора"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Гномова гора"
+    ],
+    "craftable": false,
+    "usedInRecipes": 0,
+    "description": "Скриня • Гномова гора"
+  },
+  {
+    "name": "Скриня демонів",
+    "image": "img/res/04-chest-demon.png",
+    "type": "Скриня",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Випадає з біому: Долина демонів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Долина демонів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 0,
+    "description": "Скриня • Долина демонів"
+  },
+  {
+    "name": "Скриня ельфів",
+    "image": "img/res/06-chest-elf.png",
+    "type": "Скриня",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Випадає з біому: Ельфійський ліс"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Ельфійський ліс"
+    ],
+    "craftable": false,
+    "usedInRecipes": 0,
+    "description": "Скриня • Ельфійський ліс"
+  },
+  {
+    "name": "Скриня ентів",
+    "image": "img/res/09-chest-ent.png",
+    "type": "Скриня",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Випадає з біому: Чеща ентів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Чеща ентів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 0,
+    "description": "Скриня • Чеща ентів"
+  },
+  {
+    "name": "Скриня звірів",
+    "image": "img/res/02-chest-beast.png",
+    "type": "Скриня",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Випадає з біому: Звірине лігво"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Звірине лігво"
+    ],
+    "craftable": false,
+    "usedInRecipes": 0,
+    "description": "Скриня • Звірине лігво"
+  },
+  {
+    "name": "Скриня людей",
+    "image": "img/res/01-chest-human.png",
+    "type": "Скриня",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Випадає з біому: Місто Людей"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Місто Людей"
+    ],
+    "craftable": false,
+    "usedInRecipes": 0,
+    "description": "Скриня • Місто Людей"
+  },
+  {
+    "name": "Скриня механізмів",
+    "image": "img/res/08-chest-mechanism.png",
+    "type": "Скриня",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Випадає з біому: Завод механізмів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Завод механізмів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 0,
+    "description": "Скриня • Завод механізмів"
+  },
+  {
+    "name": "Скриня нежиті",
+    "image": "img/res/05-chest-undead.png",
+    "type": "Скриня",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Випадає з біому: Чертоги нежиті"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Чертоги нежиті"
+    ],
+    "craftable": false,
+    "usedInRecipes": 0,
+    "description": "Скриня • Чертоги нежиті"
+  },
+  {
+    "name": "Скриня орків",
+    "image": "img/res/07-chest-orc.png",
+    "type": "Скриня",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Випадає з біому: Оркові степи"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Оркові степи"
+    ],
+    "craftable": false,
+    "usedInRecipes": 0,
+    "description": "Скриня • Оркові степи"
+  },
+  {
+    "name": "Скриня первороджених",
+    "image": "img/res/10-chest-firstborn.png",
+    "type": "Скриня",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Випадає з біому: Обитель первороджених"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Обитель первороджених"
+    ],
+    "craftable": false,
+    "usedInRecipes": 0,
+    "description": "Скриня • Обитель первороджених"
+  },
+  {
+    "name": "Скриня секретів",
+    "image": "img/res/sunduk-1.jpg",
+    "type": "Скриня",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Випадає з біому: Місто Людей",
+      "Випадає з біому: Звірине лігво",
+      "Випадає з біому: Гномова гора",
+      "Випадає з біому: Долина демонів",
+      "Випадає з біому: Чертоги нежиті",
+      "Випадає з біому: Ельфійський ліс",
+      "Випадає з біому: Оркові степи",
+      "Випадає з біому: Завод механізмів",
+      "Випадає з біому: Чеща ентів",
+      "Випадає з біому: Обитель первороджених"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Місто Людей",
+      "Звірине лігво",
+      "Гномова гора",
+      "Долина демонів",
+      "Чертоги нежиті",
+      "Ельфійський ліс",
+      "Оркові степи",
+      "Завод механізмів",
+      "Чеща ентів",
+      "Обитель первороджених"
+    ],
+    "craftable": false,
+    "usedInRecipes": 0,
+    "description": "Скриня • Місто Людей, Звірине лігво, Гномова гора, Долина демонів, Чертоги нежиті, Ельфійський ліс, Оркові степи, Завод механізмів, Чеща ентів, Обитель первороджених"
+  },
+  {
+    "name": "Смарагд",
+    "image": "img/res/emerald-1.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Смола воскового плюща",
+    "image": "img/res/wax-ivy-resin.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 2,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Сосуд інкубації",
+    "image": "img/res/sosud-inkubatsii.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Обитель первороджених"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Обитель первороджених"
+    ],
+    "craftable": false,
+    "usedInRecipes": 8,
+    "description": "Матеріал • Обитель первороджених"
+  },
+  {
+    "name": "Спорова есенція зірковика",
+    "image": "img/res/the-spore-essence-of-the-asterisk.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 3,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Стабілізоване серце механизма",
+    "image": "img/res/stabilized-heart-mechanism.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Сталевий злиток",
+    "image": "img/res/steel-bar.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 2,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Ступа",
+    "image": "img/res/stupa-1.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 5,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Сувій істини",
+    "image": "img/res/svod-istiny.png",
+    "type": "Ресурси",
+    "rarityColor": "#9C27B0",
+    "rarityName": "Фіолетова (#9C27B0)",
+    "sources": [
+      "Випадає з біому: Місто Людей",
+      "Випадає з біому: Звірине лігво",
+      "Випадає з біому: Гномова гора"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Місто Людей",
+      "Звірине лігво",
+      "Гномова гора"
+    ],
+    "craftable": false,
+    "usedInRecipes": 17,
+    "description": "Ресурси • Місто Людей, Звірине лігво, Гномова гора"
+  },
+  {
+    "name": "Сувій пізнання",
+    "image": "img/res/svod-poznaniya.png",
+    "type": "Ресурси",
+    "rarityColor": "#9C27B0",
+    "rarityName": "Фіолетова (#9C27B0)",
+    "sources": [
+      "Випадає з біому: Обитель первороджених"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Обитель первороджених"
+    ],
+    "craftable": false,
+    "usedInRecipes": 3,
+    "description": "Ресурси • Обитель первороджених"
+  },
+  {
+    "name": "Сувій світогляду",
+    "image": "img/res/svod-mirovozzreniya.png",
+    "type": "Ресурси",
+    "rarityColor": "#9C27B0",
+    "rarityName": "Фіолетова (#9C27B0)",
+    "sources": [
+      "Випадає з біому: Оркові степи",
+      "Випадає з біому: Завод механізмів",
+      "Випадає з біому: Чеща ентів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Оркові степи",
+      "Завод механізмів",
+      "Чеща ентів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 17,
+    "description": "Ресурси • Оркові степи, Завод механізмів, Чеща ентів"
+  },
+  {
+    "name": "Сувій удачі",
+    "image": "img/res/svod-udachi.png",
+    "type": "Ресурси",
+    "rarityColor": "#9C27B0",
+    "rarityName": "Фіолетова (#9C27B0)",
+    "sources": [
+      "Випадає з біому: Долина демонів",
+      "Випадає з біому: Чертоги нежиті",
+      "Випадає з біому: Ельфійський ліс"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Долина демонів",
+      "Чертоги нежиті",
+      "Ельфійський ліс"
+    ],
+    "craftable": false,
+    "usedInRecipes": 18,
+    "description": "Ресурси • Долина демонів, Чертоги нежиті, Ельфійський ліс"
+  },
+  {
+    "name": "Сховище горнів",
+    "image": "img/res/gorn-set.png",
+    "type": "Скрині",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Скрині"
+  },
+  {
+    "name": "Токсичний настій мутинуса",
+    "image": "img/res/toxic-infusion-of-mutinus.png",
+    "type": "Ресурси",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Точний підшипник",
+    "image": "img/res/precise-bearing.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Троянда",
+    "image": "img/res/roza.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Чеща ентів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Чеща ентів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Чеща ентів"
+  },
+  {
+    "name": "Трояндова олія",
+    "image": "img/res/rose-oil.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 4,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Удільщик",
+    "image": "img/res/udilshchik.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Ельфійський ліс"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Ельфійський ліс"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Ельфійський ліс"
+  },
+  {
+    "name": "Укріплена деревна серцевина",
+    "image": "img/res/reinforced-wood-core.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Укріплена деталь корпусу",
+    "image": "img/res/reinforced-body-part.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 2,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Укріплене пір'я зимородка",
+    "image": "img/res/reinforced-kingfisher-feather.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Укріплений кістяний хвіст",
+    "image": "img/res/reinforced-bone-tail.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Філе вугра",
+    "image": "img/res/eel-fillet.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Форма",
+    "image": "img/res/mold-1.png",
+    "type": "Інгредієнт",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 7,
+    "description": "Інгредієнт"
+  },
+  {
+    "name": "Фугу",
+    "image": "img/res/fugu.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Ельфійський ліс"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Ельфійський ліс"
+    ],
+    "craftable": false,
+    "usedInRecipes": 6,
+    "description": "Матеріал • Ельфійський ліс"
+  },
+  {
+    "name": "Хутроно-рослинне серце",
+    "image": "img/res/mechanical-vegetable-core.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Хутроно-споровий сегмент",
+    "image": "img/res/the-mechano-spore-segment.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Частка істини",
+    "image": "img/res/a-piece-of-truth.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Частка пізнання",
+    "image": "img/res/a-particle-of-knowledge.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Частка світогляду",
+    "image": "img/res/a-piece-of-the-worldview.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Частка удачі",
+    "image": "img/res/a-piece-of-luck.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя / Блакитна (#0080FF)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 0,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Череп",
+    "image": "img/res/cherep.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Чертоги нежиті"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Чертоги нежиті"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Чертоги нежиті"
+  },
+  {
+    "name": "Чешуя дракона",
+    "image": "img/res/cheshuya-drakona.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Звірине лігво"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Звірине лігво"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Звірине лігво"
+  },
+  {
+    "name": "Шерсть лінивця",
+    "image": "img/res/sherst-lenivtsa.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Звірине лігво"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Звірине лігво"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Звірине лігво"
+  },
+  {
+    "name": "Шестерня",
+    "image": "img/res/sherteryonka.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Завод механізмів"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Завод механізмів"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Завод механізмів"
+  },
+  {
+    "name": "Шкіра пітона",
+    "image": "img/res/kozha-pitona.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Звірине лігво"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Звірине лігво"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Звірине лігво"
+  },
+  {
+    "name": "Шкура медведя",
+    "image": "img/res/bear-skin.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Звірине лігво"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Звірине лігво"
+    ],
+    "craftable": false,
+    "usedInRecipes": 5,
+    "description": "Матеріал • Звірине лігво"
+  },
+  {
+    "name": "Шкура фугу",
+    "image": "img/res/puffer-leather.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
+    "sources": [
+      "Крафтиться"
+    ],
+    "sourceType": "Крафт",
+    "biomes": [],
+    "craftable": true,
+    "usedInRecipes": 1,
+    "description": "Ресурси"
+  },
+  {
+    "name": "Ящик зачатків",
+    "image": "img/res/sunduk-zachatka.png",
+    "type": "Матеріал",
+    "rarityColor": "#FFFFFF",
+    "rarityName": "Біла (#FFFFFF)",
+    "sources": [
+      "Випадає з біому: Обитель первороджених"
+    ],
+    "sourceType": "Лут з біомів",
+    "biomes": [
+      "Обитель первороджених"
+    ],
+    "craftable": false,
+    "usedInRecipes": 2,
+    "description": "Матеріал • Обитель первороджених"
+  }
+]

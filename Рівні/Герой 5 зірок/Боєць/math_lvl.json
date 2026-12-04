@@ -1,0 +1,175 @@
+{
+  "schema_version": "2.0",
+  "game": "The Firstborn",
+
+  "research": {
+    "hero": "Оргрим Гнилошрам",
+    "tier": 1,
+    "levels_analyzed": 150,
+    "status": "validated"
+  },
+
+  "validated_data": {
+    "real_levels": [
+      "1-110",
+      "125",
+      "126",
+      "149",
+      "150"
+    ],
+    "estimated_levels": [
+      "111-124",
+      "127-148"
+    ]
+  },
+
+  "core_conclusions": {
+    "stat_growth_depends_on_level": true,
+    "stat_growth_depends_on_resources": false,
+    "description": "Характеристики залежать від рівня героя. Вартість прокачування є лише ціною доступу до рівня та не впливає на приріст характеристик."
+  },
+
+  "growth_model": {
+    "phase_1": {
+      "levels": "1-99",
+      "model": "sqrt_growth",
+      "formula": "BaseStat × (0.98 + 2.05 × sqrt(level))",
+      "status": "validated",
+      "notes": [
+        "HP, Attack, Armor та Speed використовують спільний множник.",
+        "Похибка між характеристиками менше 1%.",
+        "Attack іноді відрізняється через округлення."
+      ]
+    },
+
+    "awakening_1": {
+      "from_level": 99,
+      "to_level": 100,
+      "type": "awakening",
+      "multiplier_jump": 1.476,
+      "stat_jump_percent": 47.6,
+      "description": "На рівні 100 відбувається різкий стрибок характеристик."
+    },
+
+    "phase_2": {
+      "levels": "100-150",
+      "model": "linear_growth",
+      "status": "validated",
+      "description": "Після пробудження характеристики ростуть майже лінійно.",
+      "linear_growth_per_level": {
+        "hp": 89,
+        "attack": 11.4,
+        "armor": 10,
+        "power": 118,
+        "speed": 8.2
+      }
+    }
+  },
+
+  "cost_model": {
+    "phase_1": {
+      "levels": "1-99",
+      "formula": "floor(level / 10) + 1",
+      "silver_formula": "shards_required × 10",
+
+      "tiers": [
+        { "levels": "1-10", "shards_required": 1, "silver_required": 10 },
+        { "levels": "11-19", "shards_required": 2, "silver_required": 20 },
+        { "levels": "20-29", "shards_required": 3, "silver_required": 30 },
+        { "levels": "30-39", "shards_required": 4, "silver_required": 40 },
+        { "levels": "40-49", "shards_required": 5, "silver_required": 50 },
+        { "levels": "50-59", "shards_required": 6, "silver_required": 60 },
+        { "levels": "60-69", "shards_required": 7, "silver_required": 70 },
+        { "levels": "70-79", "shards_required": 8, "silver_required": 80 },
+        { "levels": "80-89", "shards_required": 9, "silver_required": 90 },
+        { "levels": "90-99", "shards_required": 10, "silver_required": 100 }
+      ]
+    },
+
+    "awakening_1": {
+      "from_level": 99,
+      "to_level": 100,
+      "requirements": {
+        "hero_shards": 10,
+        "silver": 1000,
+        "awakening_stones": 500
+      }
+    },
+
+    "phase_2": {
+      "tiers": [
+        {
+          "levels": "100-124",
+          "shards_required": 10,
+          "silver_required": 1000
+        },
+        {
+          "levels": "125-149",
+          "shards_required": 20,
+          "silver_required": 2000
+        },
+        {
+          "levels": "150-199",
+          "shards_required": 40,
+          "silver_required": 4000
+        }
+      ]
+    }
+  },
+
+  "known_breakpoints": [
+    {
+      "level": 100,
+      "type": "awakening",
+      "effects": [
+        "Різкий стрибок характеристик",
+        "Зміна вартості прокачування",
+        "Потрібні камені пробудження"
+      ]
+    },
+    {
+      "level": 125,
+      "type": "cost_breakpoint",
+      "effects": [
+        "Подвоєння вартості прокачування",
+        "Характеристики не змінюють формулу росту"
+      ]
+    },
+    {
+      "level": 150,
+      "type": "cost_breakpoint",
+      "effects": [
+        "Подвоєння вартості прокачування",
+        "Характеристики не змінюють формулу росту"
+      ]
+    }
+  ],
+
+  "calculator_rules": {
+    "stat_formula_pre_100": "BaseStat × LevelMultiplier(level)",
+    "stat_formula_post_100": "AwakenedBaseStat + LinearGrowth × (level - 100)",
+    "rounding": "round_to_integer",
+    "power_is_derived": true,
+    "shared_multiplier_before_100": true
+  },
+
+  "future_validation_points": [
+    151,
+    175,
+    199,
+    200,
+    201,
+    225,
+    249,
+    250,
+    299,
+    300
+  ],
+
+  "confidence": {
+    "levels_1_99": 0.95,
+    "awakening_at_100": 1.0,
+    "levels_100_150": 0.90,
+    "post_150_predictions": 0.70
+  }
+}

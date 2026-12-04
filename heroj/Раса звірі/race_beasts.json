@@ -1,0 +1,21 @@
+{
+  "id": "beasts",
+  "name": "Звірі",
+
+  "class": "Ловкість",
+
+  "innate_skills": [
+    {
+      "name": "Дика природа",
+      "effect": "Імунітет до кровотечі"
+    },
+    {
+      "name": "Дика природа",
+      "effect": "Імунітет до заморозки"
+    }
+  ],
+
+  "advantage_against": "Гноми",
+  "damage_bonus_percent": 50,
+  "damage_reduction_percent": 50
+}
