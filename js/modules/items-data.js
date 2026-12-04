@@ -19,6 +19,7 @@ class ItemsDataManager {
         try {
             const response = await fetch('ITEMS_SUMMARY.json');
             if (!response.ok) {
+                console.error(`❌ HTTP error! status: ${response.status} for URL: ITEMS_SUMMARY.json`);
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
             
@@ -29,7 +30,7 @@ class ItemsDataManager {
             console.log(`✅ Завантажено ${this.allItems.length} предметів`);
             return this.allItems;
         } catch (error) {
-            console.error('❌ Помилка завантаження даних предметів:', error);
+            console.error('❌ Помилка завантаження даних предметів (ITEMS_SUMMARY.json):', error);
             return [];
         }
     }
@@ -45,7 +46,10 @@ class ItemsDataManager {
      * Отримати унікальні типи предметів
      */
     getUniqueTypes() {
-        const types = new Set(this.allItems.map(item => item.type));
+        const types = new Set(this.allItems.map(item => {
+            const t = item.type;
+            return t ? t.replace(/^\*+\s*/, '').trim() : 'Предмет';
+        }));
         return Array.from(types).sort();
     }
 
@@ -70,31 +74,41 @@ class ItemsDataManager {
             }
 
             // Фільтр типу
-            if (type && item.type !== type) {
-                return false;
+            if (type && item.type) {
+                const typeClean = item.type.replace(/^\*+\s*/, '').trim();
+                if (typeClean !== type) {
+                    return false;
+                }
             }
 
             // Фільтр джерела
             if (source) {
+                const dropped = item.sources && item.sources.droppedInBiomes ? item.sources.droppedInBiomes : [];
+                const crafted = item.sources && item.sources.craftedInRecipes ? item.sources.craftedInRecipes : [];
+                const hasBiomes = dropped.length > 0;
+                const isCraftable = crafted.length > 0;
+
                 switch (source) {
                     case 'loot':
-                        if (!item.biomes || item.biomes.length === 0) return false;
+                        if (!hasBiomes) return false;
                         break;
                     case 'craft':
-                        if (!item.craftable) return false;
+                        if (!isCraftable) return false;
                         break;
                     case 'both':
-                        if (!item.biomes || item.biomes.length === 0 || !item.craftable) return false;
+                        if (!hasBiomes || !isCraftable) return false;
                         break;
                     case 'ingredient':
-                        if (!item.usedInRecipes || item.usedInRecipes === 0) return false;
+                        if (hasBiomes || isCraftable) return false;
                         break;
                 }
             }
 
             // Фільтр рідкості
-            if (rarity && item.rarityColor.toUpperCase() !== rarity.toUpperCase()) {
-                return false;
+            if (rarity && item.rarityColor) {
+                if (item.rarityColor.toUpperCase() !== rarity.toUpperCase()) {
+                    return false;
+                }
             }
 
             return true;
