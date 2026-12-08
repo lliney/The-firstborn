@@ -3,4 +3,6 @@ backup/
 reports/
 
 dist/
+node_modules/
+
 

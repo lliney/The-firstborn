@@ -46,7 +46,7 @@ function getFiles(dir, extList, fileList = []) {
     if (!fs.existsSync(dir)) return fileList;
     fs.readdirSync(dir).forEach(file => {
         const fp = path.join(dir, file);
-        if (file === 'dist' || file === 'backup' || file === 'reports' || file === '.git' || file === 'node_modules') return;
+        if (file === 'dist' || file === 'backup' || file === 'reports' || file === '.git' || file === 'node_modules' || file === 'tailwind-src.css') return;
         if (fs.statSync(fp).isDirectory()) {
             getFiles(fp, extList, fileList);
         } else if (extList.some(ext => fp.endsWith(ext))) {
@@ -122,6 +122,7 @@ function copyRecursive(src, dest) {
             rel.includes('ITEMS_SUMMARY_ENRICHED.json') ||
             rel.endsWith('.md') ||
             rel.includes('dump') ||
+            rel.endsWith('tailwind-src.css') ||
             /(parse_|translate_|fix_|update_).*\.js$/.test(path.basename(src))
         ) {
             return;
