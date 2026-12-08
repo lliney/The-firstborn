@@ -30,33 +30,44 @@
 <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
     <noscript><div class="bg-red-950/90 border-b border-red-800 text-red-200 px-4 py-3 text-center text-sm font-medium">Для роботи вікі потрібен увімкнений JavaScript</div></noscript>
 
-    <!-- Header -->
     <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <div class="flex items-center space-x-3">
                     <span class="text-2xl">🐟</span>
-                    <a href="#" class="text-xl font-bold text-emerald-400">The Firstborn Wiki</a>
+                    <a href="#" class="text-lg sm:text-xl font-bold text-emerald-400 truncate"><span class="hidden sm:inline">The Firstborn Wiki</span><span class="sm:hidden">Wiki</span></a>
                 </div>
                 <div class="flex items-center gap-3">
-                    <!-- Font scale switcher -->
                     <div class="flex items-center gap-1 bg-slate-900/80 p-1 rounded-lg border border-slate-700 text-xs">
-                        <button onclick="setBaseFontScale('down')" id="font-btn-sm" aria-label="Зменшити текст" class="px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white transition focus:outline-none focus:ring-1 focus:ring-emerald-400 font-semibold">A−</button>
-                        <button onclick="setBaseFontScale('100%')" id="font-btn-md" aria-label="Стандартний розмір" class="px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white transition focus:outline-none focus:ring-1 focus:ring-emerald-400 font-semibold">A</button>
-                        <button onclick="setBaseFontScale('up')" id="font-btn-lg" aria-label="Збільшити текст" class="px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white transition focus:outline-none focus:ring-1 focus:ring-emerald-400 font-semibold">A+</button>
+                        <button onclick="setBaseFontScale('down')" id="font-btn-sm" aria-label="Зменшити текст" class="px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white transition focus:outline-none focus:ring-1 focus:ring-emerald-400 font-semibold min-h-[32px] min-w-[32px] flex items-center justify-center">A−</button>
+                        <button onclick="setBaseFontScale('100%')" id="font-btn-md" aria-label="Стандартний розмір" class="px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white transition focus:outline-none focus:ring-1 focus:ring-emerald-400 font-semibold min-h-[32px] min-w-[32px] flex items-center justify-center">A</button>
+                        <button onclick="setBaseFontScale('up')" id="font-btn-lg" aria-label="Збільшити текст" class="px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white transition focus:outline-none focus:ring-1 focus:ring-emerald-400 font-semibold min-h-[32px] min-w-[32px] flex items-center justify-center">A+</button>
                     </div>
-                    <nav class="hidden md:flex space-x-6">
-                    <button onclick="switchTab('home')" class="nav-btn text-emerald-400 font-medium transition hover:text-emerald-300" data-target="home">Головна</button>
-                    <button onclick="switchTab('heroes')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="heroes">Герої</button>
-                    <button onclick="switchTab('loot')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="loot">Лут з біомів</button>
-                    <button onclick="switchTab('recipes')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="recipes">Рецепти</button>
-                    <button onclick="switchTab('items')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="items">Всі предмети</button>
-                    <button onclick="switchTab('contracts')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="contracts">Контракти</button>
-                    <button onclick="switchTab('calculator')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="calculator">Калькулятор крафту</button>
-
-                </nav>
+                    <nav class="hidden xl:flex space-x-6">
+                        <button onclick="switchTab('home')" class="nav-btn text-emerald-400 font-medium transition hover:text-emerald-300" data-target="home">Головна</button>
+                        <button onclick="switchTab('heroes')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="heroes">Герої</button>
+                        <button onclick="switchTab('loot')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="loot">Лут з біомів</button>
+                        <button onclick="switchTab('recipes')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="recipes">Рецепти</button>
+                        <button onclick="switchTab('items')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="items">Всі предмети</button>
+                        <button onclick="switchTab('contracts')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="contracts">Контракти</button>
+                        <button onclick="switchTab('calculator')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="calculator">Калькулятор крафту</button>
+                    </nav>
+                    <button id="burger-btn" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-lg bg-slate-800 text-slate-200 hover:text-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 min-h-[44px] min-w-[44px] flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
                 </div>
             </div>
+        </div>
+        <div id="mobile-menu" class="hidden xl:hidden bg-slate-800 border-b border-slate-700 px-4 pt-2 pb-4 space-y-1 max-h-[calc(100vh-4rem)] overflow-y-auto shadow-xl">
+            <button onclick="switchTab('home'); toggleMobileMenu(false);" class="nav-btn w-full text-left px-3 py-3 rounded-lg text-emerald-400 font-medium transition hover:bg-slate-700 hover:text-white min-h-[44px] flex items-center" data-target="home">Головна</button>
+            <button onclick="switchTab('heroes'); toggleMobileMenu(false);" class="nav-btn w-full text-left px-3 py-3 rounded-lg text-slate-300 font-medium transition hover:bg-slate-700 hover:text-white min-h-[44px] flex items-center" data-target="heroes">Герої</button>
+            <button onclick="switchTab('loot'); toggleMobileMenu(false);" class="nav-btn w-full text-left px-3 py-3 rounded-lg text-slate-300 font-medium transition hover:bg-slate-700 hover:text-white min-h-[44px] flex items-center" data-target="loot">Лут з біомів</button>
+            <button onclick="switchTab('recipes'); toggleMobileMenu(false);" class="nav-btn w-full text-left px-3 py-3 rounded-lg text-slate-300 font-medium transition hover:bg-slate-700 hover:text-white min-h-[44px] flex items-center" data-target="recipes">Рецепти</button>
+            <button onclick="switchTab('items'); toggleMobileMenu(false);" class="nav-btn w-full text-left px-3 py-3 rounded-lg text-slate-300 font-medium transition hover:bg-slate-700 hover:text-white min-h-[44px] flex items-center" data-target="items">Всі предмети</button>
+            <button onclick="switchTab('contracts'); toggleMobileMenu(false);" class="nav-btn w-full text-left px-3 py-3 rounded-lg text-slate-300 font-medium transition hover:bg-slate-700 hover:text-white min-h-[44px] flex items-center" data-target="contracts">Контракти</button>
+            <button onclick="switchTab('calculator'); toggleMobileMenu(false);" class="nav-btn w-full text-left px-3 py-3 rounded-lg text-slate-300 font-medium transition hover:bg-slate-700 hover:text-white min-h-[44px] flex items-center" data-target="calculator">Калькулятор крафту</button>
         </div>
     </header>
 
@@ -337,6 +348,32 @@
                 if (el) { el.classList.remove('bg-slate-800', 'text-slate-300'); el.classList.add('bg-emerald-600', 'text-white', 'font-bold'); }
             }
         }
+        function toggleMobileMenu(forceState) {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('burger-btn');
+            if (!menu || !btn) return;
+            const isHidden = menu.classList.contains('hidden');
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+            if (shouldOpen) {
+                menu.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                menu.classList.add('hidden');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                toggleMobileMenu(false);
+            }
+        });
+        document.addEventListener('click', (e) => {
+            const header = document.querySelector('header');
+            const menu = document.getElementById('mobile-menu');
+            if (header && menu && !header.contains(e.target)) {
+                toggleMobileMenu(false);
+            }
+        });
         document.addEventListener('DOMContentLoaded', () => {
             try {
                 const scale = localStorage.getItem('fb-font-scale') || '100%';

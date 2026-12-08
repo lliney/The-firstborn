@@ -5,15 +5,37 @@
  * ==========================================================================
  */
 
-/* Плавний скрол для сторінки */
+/* Плавний скрол та відступ для sticky шапки */
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
 }
 body {
     line-height: 1.6;
 }
 
+/* Оптимізація тач-акцій */
+button, a, select {
+    touch-action: manipulation;
+}
 
+/* Форми та поля вводу для мобільних пристроїв та coarse pointer */
+@media (max-width: 767px), (pointer: coarse) {
+    /* !important потрібен, бо css/tailwind.css підключено після style.css і items.css, і його утиліти інакше перебивають правило */
+    input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+        font-size: max(16px, 1rem) !important;
+        min-height: 44px !important;
+    }
+}
+
+/* Мінімальні зони дотику (не менше 44x44px) для coarse pointer */
+@media (pointer: coarse) {
+    button, select, input[type="button"], input[type="submit"], input[type="reset"] {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
 
 /* Кастомний світлий скролбар для темної теми */
 ::-webkit-scrollbar {
@@ -34,15 +56,17 @@ body {
     background: #475569; /* slate-600 */
 }
 
-/* Ефекти для карток героїв при наведенні */
+/* Ефекти для карток героїв при наведенні (тільки коли підтримується hover) */
 .hero-card {
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.hero-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.15);
-    border-color: rgba(16, 185, 129, 0.4);
+@media (hover: hover) {
+    .hero-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.15);
+        border-color: rgba(16, 185, 129, 0.4);
+    }
 }
 
 /* Анімація появи контенту при перемиканні табів */
@@ -60,3 +84,4 @@ body {
 .tab-content:not(.hidden) {
     animation: fadeIn 0.3s ease-in-out forwards;
 }
+

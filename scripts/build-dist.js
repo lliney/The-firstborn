@@ -21,7 +21,7 @@ if (fs.existsSync('index.html')) {
     const hrefMatches = indexHtml.matchAll(/href="([^"]+)"/g);
     for (const m of hrefMatches) {
         const href = m[1].split('?')[0];
-        if (!href.startsWith('http') && !href.startsWith('#')) {
+        if (!href.startsWith('http') && !href.startsWith('#') && !href.startsWith('data:')) {
             referencedFiles.add(href);
         }
     }

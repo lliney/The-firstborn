@@ -18,7 +18,7 @@ function switchTab(tabId) {
         console.error('Tab not found:', 'tab-' + tabId);
     }
 
-    // Оновлюємо активний стан кнопок меню
+    // Оновлюємо активний стан кнопок меню (десктоп та мобільні)
     document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.remove('text-emerald-400');
         btn.classList.add('text-slate-300');
@@ -28,11 +28,16 @@ function switchTab(tabId) {
         }
     });
 
-    // Скролимо вгору при перемиканні
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Скролимо вгору при перемиканні з врахуванням prefers-reduced-motion
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+        top: 0,
+        behavior: prefersReduced ? 'auto' : 'smooth'
+    });
 
     if (tabId === 'items' && typeof window.initAllItems === 'function') {
         window.initAllItems();
     }
 }
+
 
