@@ -9,6 +9,11 @@
 html {
     scroll-behavior: smooth;
 }
+body {
+    line-height: 1.6;
+}
+
+
 
 /* Кастомний світлий скролбар для темної теми */
 ::-webkit-scrollbar {

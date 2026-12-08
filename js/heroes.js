@@ -91,9 +91,9 @@ function renderHeroes(heroesToRender) {
                             ${hero.img ? `<img src="${hero.img}" alt="${hero.name}" class="w-12 h-12 rounded-xl object-cover bg-slate-900 border border-slate-700 shadow" onerror="this.style.display='none'">` : ''}
                             <div>
                                 <div class="flex gap-1 flex-wrap mb-1">
-                                    <span class="text-[10px] uppercase px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-semibold border border-emerald-500/35">${hero.race}</span>
-                                    <span class="text-[10px] uppercase px-2 py-0.5 rounded bg-blue-950 text-blue-300 font-semibold border border-blue-500/35">${hero.class}</span>
-                                    <span class="text-[10px] uppercase px-2 py-0.5 rounded bg-purple-950 text-purple-300 font-semibold border border-purple-500/35">${hero.alliance}</span>
+                                    <span class="text-xs uppercase px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-semibold border border-emerald-500/35">${hero.race}</span>
+                                    <span class="text-xs uppercase px-2 py-0.5 rounded bg-blue-950 text-blue-300 font-semibold border border-blue-500/35">${hero.class}</span>
+                                    <span class="text-xs uppercase px-2 py-0.5 rounded bg-purple-950 text-purple-300 font-semibold border border-purple-500/35">${hero.alliance}</span>
                                 </div>
                                 <h3 class="text-base font-bold text-white leading-tight">${hero.name}</h3>
                             </div>
@@ -108,15 +108,15 @@ function renderHeroes(heroesToRender) {
                     <div class="space-y-3 mb-4">
                         ${combat.length > 0 ? `
                             <div>
-                                <div class="text-[11px] font-bold text-emerald-400 uppercase tracking-wide mb-1.5">⚔️ Бойові навички:</div>
+                                <div class="text-xs font-bold text-emerald-400 uppercase tracking-wide mb-1.5">⚔️ Бойові навички:</div>
                                 <div class="space-y-1.5">
                                     ${combat.map(s => `
                                         <div class="bg-slate-900/85 p-2 rounded-lg border border-emerald-500/20 text-xs">
                                             <div class="flex justify-between text-emerald-300 font-semibold mb-0.5">
                                                 <span>${s.name}</span>
-                                                ${s.chance ? `<span class="text-[10px] bg-emerald-950 px-1.5 rounded">${s.chance}%</span>` : ''}
+                                                ${s.chance ? `<span class="text-xs bg-emerald-950 px-1.5 rounded">${s.chance}%</span>` : ''}
                                             </div>
-                                            <div class="text-slate-300 text-[11px] leading-tight">${s.description}</div>
+                                            <div class="text-slate-300 text-xs leading-tight">${s.description}</div>
                                         </div>
                                     `).join('')}
                                 </div>
@@ -125,12 +125,12 @@ function renderHeroes(heroesToRender) {
 
                         ${bonus.length > 0 ? `
                             <div>
-                                <div class="text-[11px] font-bold text-amber-400 uppercase tracking-wide mb-1.5 mt-2">✨ Бонусні навички:</div>
+                                <div class="text-xs font-bold text-amber-400 uppercase tracking-wide mb-1.5 mt-2">✨ Бонусні навички:</div>
                                 <div class="space-y-1.5">
                                     ${bonus.map(b => `
                                         <div class="bg-slate-900/85 p-2 rounded-lg border border-amber-500/20 text-xs">
                                             <div class="text-amber-300 font-semibold mb-0.5">${b.name}</div>
-                                            <div class="text-slate-300 text-[11px] leading-tight">${b.description}</div>
+                                            <div class="text-slate-300 text-xs leading-tight">${b.description}</div>
                                         </div>
                                     `).join('')}
                                 </div>
@@ -139,7 +139,7 @@ function renderHeroes(heroesToRender) {
                     </div>
                 </div>
 
-                <div class="flex justify-end items-center text-[11px] text-slate-500 pt-3 border-t border-slate-700/50">
+                <div class="flex justify-end items-center text-xs text-slate-500 pt-3 border-t border-slate-700/50">
                     <span>Tier ${hero.tier}</span>
                 </div>
             </div>
@@ -244,14 +244,14 @@ function renderRaces(selectedRace = 'all') {
                         <h4 class="text-sm font-bold text-white flex items-center gap-2">
                             <span>${raceIcon}</span> ${race.name}
                         </h4>
-                        <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">Клас: ${race.class}</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">Клас: ${race.class}</span>
                     </div>
                     <div class="mb-2">
-                        <span class="text-[11px] font-semibold text-slate-400 block mb-1">Вроджені навички раси:</span>
+                        <span class="text-xs font-semibold text-slate-400 block mb-1">Вроджені навички раси:</span>
                         <ul class="space-y-1">${innateList}</ul>
                     </div>
                 </div>
-                <div class="text-[11px] text-slate-400 pt-2 border-t border-slate-800 flex justify-between">
+                <div class="text-xs text-slate-400 pt-2 border-t border-slate-800 flex justify-between">
                     <span>Перевага проти: <strong class="text-emerald-400">${race.advantage_against || 'Н/Д'}</strong></span>
                     <span>Бонус шкоди: <strong class="text-amber-400">${race.damage_bonus_percent !== undefined ? '+' + race.damage_bonus_percent + '%' : 'Н/Д'}</strong></span>
                 </div>

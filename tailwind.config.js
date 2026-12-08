@@ -2,7 +2,11 @@
 module.exports = {
   content: ["./index.html", "./js/**/*.js"],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        sans: ['"Inter Variable"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
+      },
+    },
   },
   plugins: [],
 }

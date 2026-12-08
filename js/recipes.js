@@ -34,9 +34,9 @@ function renderRecipes(recipesToRender) {
                         <img src="${recipe.output.image}" class="w-full h-full rounded object-contain" onerror="this.src='img/res/anvil-1.png'">
                     </div>
                     <div class="flex-1">
-                        <span class="text-[9px] uppercase px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-semibold border border-emerald-500/35">${recipe.category}</span>
+                        <span class="text-xs uppercase px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-semibold border border-emerald-500/35">${recipe.category}</span>
                         <h3 class="text-base font-bold text-white mt-1">${recipe.name}</h3>
-                        <div class="flex items-center gap-2 text-[10px] text-slate-400 mt-0.5">
+                        <div class="flex items-center gap-2 text-xs text-slate-400 mt-0.5">
                             <span>Вихід: <span class="text-emerald-400 font-semibold">${recipe.output.count}</span></span>
                             <span>•</span>
                             <span class="${getChanceColor(recipe.chance)}">Успіх: ${recipe.chance}</span>
@@ -47,7 +47,7 @@ function renderRecipes(recipesToRender) {
                 <!-- Інгредієнти -->
                 ${recipe.ingredients.length > 0 ? `
                 <div class="space-y-2">
-                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Інгредієнти:</div>
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Інгредієнти:</div>
                     <div class="grid grid-cols-2 gap-1.5">
                         ${recipe.ingredients.map(ing => {
                             const ingColor = (typeof getRarityColor === 'function') ? getRarityColor('', ing.name) : '#475569';
@@ -56,7 +56,7 @@ function renderRecipes(recipesToRender) {
                                 <div class="w-7 h-7 rounded bg-slate-800 flex-shrink-0 flex items-center justify-center" style="border: 2px solid ${ingColor};">
                                     <img src="${ing.image}" class="w-full h-full rounded object-contain" onerror="this.src='img/res/anvil-1.png'">
                                 </div>
-                                <div class="text-[10px] flex-1 min-w-0">
+                                <div class="text-xs flex-1 min-w-0">
                                     <div class="font-semibold text-slate-200 truncate">${ing.name}</div>
                                     <div class="text-emerald-400">${ing.count}</div>
                                 </div>

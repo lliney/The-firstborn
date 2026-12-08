@@ -229,10 +229,10 @@ function renderLoot(lootData) {
                             <div class="flex-1 min-w-0">
                                 <div class="flex items-center justify-between gap-2">
                                     <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
-                                    <span class="text-[10px] text-emerald-400 font-semibold bg-emerald-950 px-1.5 py-0.5 rounded border border-emerald-500/30 flex-shrink-0">${item.dropRate}</span>
+                                    <span class="text-xs text-emerald-400 font-semibold bg-emerald-950 px-1.5 py-0.5 rounded border border-emerald-500/30 flex-shrink-0">${item.dropRate}</span>
                                 </div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">${item.type}</div>
-                                ${item.description ? `<div class="text-[10px] text-slate-500 mt-1 line-clamp-2">${item.description}</div>` : ''}
+                                <div class="text-xs text-slate-400 mt-0.5">${item.type}</div>
+                                ${item.description ? `<div class="text-xs text-slate-500 mt-1 line-clamp-2">${item.description}</div>` : ''}
                             </div>
                         </div>
                     `;

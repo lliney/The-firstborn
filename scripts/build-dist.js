@@ -136,7 +136,7 @@ function copyRecursive(src, dest) {
 // Copy whitelist items or directories (js/, css/, img/, index.html, ITEMS_SUMMARY.json)
 const whitelistRoots = ['index.html', 'ITEMS_SUMMARY.json', 'favicon.ico'];
 // also add all directories containing referenced files
-const dirsToCopy = new Set(['js', 'css', 'img']);
+const dirsToCopy = new Set(['js', 'css', 'img', 'fonts']);
 
 whitelistRoots.forEach(r => {
     if (fs.existsSync(r)) copyRecursive(r, path.join(distDir, r));

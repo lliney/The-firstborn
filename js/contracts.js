@@ -28,7 +28,7 @@ function initContractsCalculator() {
                                 <img src="img/hero/mechanism-tank-01.png" class="w-8 h-8 rounded object-cover bg-slate-700">
                                 <div class="flex-1">
                                     <div class="font-semibold text-white">Карган Страж</div>
-                                    <div class="text-[10px] text-emerald-400">Бонус: +8% до контрактів</div>
+                                    <div class="text-xs text-emerald-400">Бонус: +8% до контрактів</div>
                                 </div>
                             </label>
 
@@ -37,7 +37,7 @@ function initContractsCalculator() {
                                 <img src="img/hero/beast-tank-01.png" class="w-8 h-8 rounded object-cover bg-slate-700">
                                 <div class="flex-1">
                                     <div class="font-semibold text-white">Дроггард Лобогром</div>
-                                    <div class="text-[10px] text-emerald-400">Бонус: +1.5% до контрактів</div>
+                                    <div class="text-xs text-emerald-400">Бонус: +1.5% до контрактів</div>
                                 </div>
                             </label>
                         </div>
@@ -65,7 +65,7 @@ function initContractsCalculator() {
                     </div>
 
                     <div class="mt-6 text-center">
-                        <div class="text-[11px] text-slate-400 bg-slate-800/80 p-3 rounded-lg border border-slate-700">
+                        <div class="text-xs text-slate-400 bg-slate-800/80 p-3 rounded-lg border border-slate-700">
                             💡 Порада: Комбінуйте героїв із пасивними бонусами на контракти у загоні.
                         </div>
                     </div>

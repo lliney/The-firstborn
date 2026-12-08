@@ -10,10 +10,22 @@
     <meta property="og:description" content="Українськомовна база знань по грі The Firstborn: герої, лут з біомів, рецепти крафту, предмети, контракти та калькулятор крафту.">
     <meta property="og:locale" content="uk_UA">
     <meta name="theme-color" content="#0f172a">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/inter-cyrillic-wght-normal.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/inter-latin-wght-normal.woff2">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐟</text></svg>">
     <!-- Підключення стилів проєкту -->
+    <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/items.css">
     <link rel="stylesheet" href="css/tailwind.css">
+    <script>
+        try {
+            const scale = localStorage.getItem('fb-font-scale');
+            if (scale) {
+                document.documentElement.style.fontSize = scale;
+            }
+        } catch (e) {}
+    </script>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
     <noscript><div class="bg-red-950/90 border-b border-red-800 text-red-200 px-4 py-3 text-center text-sm font-medium">Для роботи вікі потрібен увімкнений JavaScript</div></noscript>
@@ -26,7 +38,14 @@
                     <span class="text-2xl">🐟</span>
                     <a href="#" class="text-xl font-bold text-emerald-400">The Firstborn Wiki</a>
                 </div>
-                <nav class="hidden md:flex space-x-6">
+                <div class="flex items-center gap-3">
+                    <!-- Font scale switcher -->
+                    <div class="flex items-center gap-1 bg-slate-900/80 p-1 rounded-lg border border-slate-700 text-xs">
+                        <button onclick="setBaseFontScale('down')" id="font-btn-sm" aria-label="Зменшити текст" class="px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white transition focus:outline-none focus:ring-1 focus:ring-emerald-400 font-semibold">A−</button>
+                        <button onclick="setBaseFontScale('100%')" id="font-btn-md" aria-label="Стандартний розмір" class="px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white transition focus:outline-none focus:ring-1 focus:ring-emerald-400 font-semibold">A</button>
+                        <button onclick="setBaseFontScale('up')" id="font-btn-lg" aria-label="Збільшити текст" class="px-2 py-1 rounded bg-slate-800 text-slate-300 hover:text-white transition focus:outline-none focus:ring-1 focus:ring-emerald-400 font-semibold">A+</button>
+                    </div>
+                    <nav class="hidden md:flex space-x-6">
                     <button onclick="switchTab('home')" class="nav-btn text-emerald-400 font-medium transition hover:text-emerald-300" data-target="home">Головна</button>
                     <button onclick="switchTab('heroes')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="heroes">Герої</button>
                     <button onclick="switchTab('loot')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="loot">Лут з біомів</button>
@@ -36,6 +55,7 @@
                     <button onclick="switchTab('calculator')" class="nav-btn text-slate-300 font-medium transition hover:text-emerald-300" data-target="calculator">Калькулятор крафту</button>
 
                 </nav>
+                </div>
             </div>
         </div>
     </header>
@@ -46,7 +66,7 @@
         <section id="tab-home" class="tab-content space-y-8">
             <div class="bg-gradient-to-r from-emerald-900/50 to-slate-800 border border-emerald-500/30 rounded-2xl p-8 shadow-xl">
                 <h1 class="text-4xl font-extrabold text-white mb-4">Вітаємо у Вікі The Firstborn!</h1>
-                <p class="text-slate-300 text-lg mb-6">Українськомовна база знань по грі: герої, скіли, лут, крафт та контракти.</p>
+                <p class="text-slate-300 text-lg mb-6 max-w-prose">Українськомовна база знань по грі: герої, скіли, лут, крафт та контракти.</p>
                 <div class="flex flex-wrap gap-4">
                     <button onclick="switchTab('heroes')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3 rounded-xl transition shadow-lg flex items-center gap-2">Герої ⚔️</button>
                     <button onclick="switchTab('loot')" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-6 py-3 rounded-xl transition border border-slate-600 flex items-center gap-2">Лут з біомів 🗺️</button>
@@ -268,6 +288,62 @@
     <script src="js/modules/items-ui.js"></script>
     <script src="js/items.js"></script>
     <script src="js/calculator.js"></script>
+
+    <script>
+        const FONT_SCALES = ['87.5%', '100%', '112.5%', '125%'];
+        function getFontScaleIndex() {
+            try {
+                const current = localStorage.getItem('fb-font-scale') || '100%';
+                const idx = FONT_SCALES.indexOf(current);
+                return idx !== -1 ? idx : 1;
+            } catch (e) {
+                return 1;
+            }
+        }
+        function setBaseFontScale(scaleOrDir) {
+            let idx = getFontScaleIndex();
+            if (scaleOrDir === 'down') {
+                idx = Math.max(0, idx - 1);
+            } else if (scaleOrDir === 'up') {
+                idx = Math.min(FONT_SCALES.length - 1, idx + 1);
+            } else if (FONT_SCALES.includes(scaleOrDir)) {
+                idx = FONT_SCALES.indexOf(scaleOrDir);
+            } else {
+                idx = 1;
+            }
+            const scale = FONT_SCALES[idx];
+            document.documentElement.style.fontSize = scale;
+            try {
+                localStorage.setItem('fb-font-scale', scale);
+            } catch (e) {}
+            updateFontButtonsActive(scale);
+        }
+        function updateFontButtonsActive(scale) {
+            ['sm', 'md', 'lg'].forEach(id => {
+                const el = document.getElementById('font-btn-' + id);
+                if (el) {
+                    el.classList.remove('bg-emerald-600', 'text-white', 'font-bold');
+                    el.classList.add('bg-slate-800', 'text-slate-300');
+                }
+            });
+            if (scale === '87.5%') {
+                const el = document.getElementById('font-btn-sm');
+                if (el) { el.classList.remove('bg-slate-800', 'text-slate-300'); el.classList.add('bg-emerald-600', 'text-white', 'font-bold'); }
+            } else if (scale === '100%') {
+                const el = document.getElementById('font-btn-md');
+                if (el) { el.classList.remove('bg-slate-800', 'text-slate-300'); el.classList.add('bg-emerald-600', 'text-white', 'font-bold'); }
+            } else {
+                const el = document.getElementById('font-btn-lg');
+                if (el) { el.classList.remove('bg-slate-800', 'text-slate-300'); el.classList.add('bg-emerald-600', 'text-white', 'font-bold'); }
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                const scale = localStorage.getItem('fb-font-scale') || '100%';
+                updateFontButtonsActive(scale);
+            } catch (e) {}
+        });
+    </script>
 
 
 
