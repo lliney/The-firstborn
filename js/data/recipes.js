@@ -2054,11 +2054,11 @@ const RECIPES_DATA = [
     },
     {
         "id": "resource-91",
-        "name": "Монета срібла",
+        "name": "Срібна монета",
         "category": "Валюта",
         "time": "30 хв",
         "output": {
-            "name": "Монета срібла",
+            "name": "Срібна монета",
             "count": "×1",
             "image": "img/res/serebro-1.png"
         },
@@ -2080,11 +2080,11 @@ const RECIPES_DATA = [
     },
     {
         "id": "resource-90",
-        "name": "Монета срібла",
+        "name": "Срібна монета",
         "category": "Валюта",
         "time": "30 хв",
         "output": {
-            "name": "Монета срібла",
+            "name": "Срібна монета",
             "count": "×1",
             "image": "img/res/serebro-1.png"
         },
@@ -4152,11 +4152,11 @@ const RECIPES_DATA = [
     },
     {
         "id": "resource-92",
-        "name": "Монета срібла",
+        "name": "Срібна монета",
         "category": "Валюта",
         "time": "30 хв",
         "output": {
-            "name": "Монета срібла",
+            "name": "Срібна монета",
             "count": "×1",
             "image": "img/res/serebro-1.png"
         },

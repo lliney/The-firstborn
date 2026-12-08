@@ -5,7 +5,7 @@ const LOOT_DATA = [
         "icon": "img/res/BiomeImage1.png",
         "items": [
             {
-                "name": "Монета срібла",
+                "name": "Срібна монета",
                 "type": "Валюта",
                 "dropRate": "100%",
                 "description": "",
@@ -75,7 +75,7 @@ const LOOT_DATA = [
         "icon": "img/res/BiomeImage2.png",
         "items": [
             {
-                "name": "Монета срібла",
+                "name": "Срібна монета",
                 "type": "Валюта",
                 "dropRate": "100%",
                 "description": "",
@@ -145,7 +145,7 @@ const LOOT_DATA = [
         "icon": "img/res/BiomeImage3.png",
         "items": [
             {
-                "name": "Монета срібла",
+                "name": "Срібна монета",
                 "type": "Валюта",
                 "dropRate": "100%",
                 "description": "",
@@ -215,7 +215,7 @@ const LOOT_DATA = [
         "icon": "img/res/BiomeImage4.png",
         "items": [
             {
-                "name": "Монета срібла",
+                "name": "Срібна монета",
                 "type": "Валюта",
                 "dropRate": "100%",
                 "description": "",
@@ -285,7 +285,7 @@ const LOOT_DATA = [
         "icon": "img/res/BiomeImage5.png",
         "items": [
             {
-                "name": "Монета срібла",
+                "name": "Срібна монета",
                 "type": "Валюта",
                 "dropRate": "100%",
                 "description": "",
@@ -355,7 +355,7 @@ const LOOT_DATA = [
         "icon": "img/res/BiomeImage6.png",
         "items": [
             {
-                "name": "Монета срібла",
+                "name": "Срібна монета",
                 "type": "Валюта",
                 "dropRate": "100%",
                 "description": "",
@@ -425,7 +425,7 @@ const LOOT_DATA = [
         "icon": "img/res/BiomeImage7.png",
         "items": [
             {
-                "name": "Монета срібла",
+                "name": "Срібна монета",
                 "type": "Валюта",
                 "dropRate": "100%",
                 "description": "",
@@ -495,7 +495,7 @@ const LOOT_DATA = [
         "icon": "img/res/BiomeImage8.png",
         "items": [
             {
-                "name": "Монета срібла",
+                "name": "Срібна монета",
                 "type": "Валюта",
                 "dropRate": "100%",
                 "description": "",
@@ -565,7 +565,7 @@ const LOOT_DATA = [
         "icon": "img/res/BiomeImage9.png",
         "items": [
             {
-                "name": "Монета срібла",
+                "name": "Срібна монета",
                 "type": "Валюта",
                 "dropRate": "100%",
                 "description": "",
@@ -635,7 +635,7 @@ const LOOT_DATA = [
         "icon": "img/res/BiomeImage10.png",
         "items": [
             {
-                "name": "Монета срібла",
+                "name": "Срібна монета",
                 "type": "Валюта",
                 "dropRate": "100%",
                 "description": "",

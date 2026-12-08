@@ -41,15 +41,15 @@
       ],
       "usedInRecipes": [
         {
-          "recipeName": "Монета срібла",
+          "recipeName": "Срібна монета",
           "count": "×1"
         },
         {
-          "recipeName": "Монета срібла",
+          "recipeName": "Срібна монета",
           "count": "×1"
         },
         {
-          "recipeName": "Монета срібла",
+          "recipeName": "Срібна монета",
           "count": "×1"
         }
       ]
@@ -1154,7 +1154,7 @@
       ],
       "usedInRecipes": [
         {
-          "recipeName": "Монета срібла",
+          "recipeName": "Срібна монета",
           "count": "×1"
         },
         {
@@ -1261,7 +1261,7 @@
       ],
       "usedInRecipes": [
         {
-          "recipeName": "Монета срібла",
+          "recipeName": "Срібна монета",
           "count": "×1"
         },
         {
@@ -2821,7 +2821,7 @@
     }
   },
   {
-    "name": "Монета срібла",
+    "name": "Срібна монета",
     "image": "img/res/serebro-1.png",
     "type": "Валюта",
     "rarityColor": "#00BCD4",
@@ -2871,7 +2871,7 @@
       ],
       "craftedInRecipes": [
         {
-          "recipeName": "Монета срібла",
+          "recipeName": "Срібна монета",
           "chance": "100%",
           "time": "30 хв",
           "outputCount": "×1",
@@ -2889,7 +2889,7 @@
           ]
         },
         {
-          "recipeName": "Монета срібла",
+          "recipeName": "Срібна монета",
           "chance": "100%",
           "time": "30 хв",
           "outputCount": "×1",
@@ -2907,7 +2907,7 @@
           ]
         },
         {
-          "recipeName": "Монета срібла",
+          "recipeName": "Срібна монета",
           "chance": "100%",
           "time": "30 хв",
           "outputCount": "×1",
@@ -6517,7 +6517,7 @@
       ],
       "usedInRecipes": [
         {
-          "recipeName": "Монета срібла",
+          "recipeName": "Срібна монета",
           "count": "×1"
         },
         {
