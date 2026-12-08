@@ -78,13 +78,13 @@
             <div class="bg-gradient-to-r from-emerald-900/50 to-slate-800 border border-emerald-500/30 rounded-2xl p-8 shadow-xl">
                 <h1 class="text-4xl font-extrabold text-white mb-4">Вітаємо у Вікі The Firstborn!</h1>
                 <p class="text-slate-300 text-lg mb-6 max-w-prose">Українськомовна база знань по грі: герої, скіли, лут, крафт та контракти.</p>
-                <div class="flex flex-wrap gap-4">
-                    <button onclick="switchTab('heroes')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3 rounded-xl transition shadow-lg flex items-center gap-2">Герої ⚔️</button>
-                    <button onclick="switchTab('loot')" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-6 py-3 rounded-xl transition border border-slate-600 flex items-center gap-2">Лут з біомів 🗺️</button>
-                    <button onclick="switchTab('recipes')" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-6 py-3 rounded-xl transition border border-slate-600 flex items-center gap-2">Рецепти 📜</button>
-                    <button onclick="switchTab('items')" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-6 py-3 rounded-xl transition border border-slate-600 flex items-center gap-2">Всі предмети 🎒</button>
-                    <button onclick="switchTab('contracts')" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-6 py-3 rounded-xl transition border border-slate-600 flex items-center gap-2">Контракти 🏆</button>
-                    <button onclick="switchTab('calculator')" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-6 py-3 rounded-xl transition border border-slate-600 flex items-center gap-2">Калькулятор крафту ⚙️</button>
+                <div class="grid grid-cols-2 gap-3 md:grid-cols-3">
+                    <button onclick="switchTab('heroes')" class="w-full min-h-[44px] text-center leading-tight bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-3 rounded-xl transition shadow-lg flex items-center justify-center gap-2">Герої ⚔️</button>
+                    <button onclick="switchTab('loot')" class="w-full min-h-[44px] text-center leading-tight bg-slate-700 hover:bg-slate-600 text-white font-semibold px-4 py-3 rounded-xl transition border border-slate-600 flex items-center justify-center gap-2">Лут з біомів 🗺️</button>
+                    <button onclick="switchTab('recipes')" class="w-full min-h-[44px] text-center leading-tight bg-slate-700 hover:bg-slate-600 text-white font-semibold px-4 py-3 rounded-xl transition border border-slate-600 flex items-center justify-center gap-2">Рецепти 📜</button>
+                    <button onclick="switchTab('items')" class="w-full min-h-[44px] text-center leading-tight bg-slate-700 hover:bg-slate-600 text-white font-semibold px-4 py-3 rounded-xl transition border border-slate-600 flex items-center justify-center gap-2">Всі предмети 🎒</button>
+                    <button onclick="switchTab('contracts')" class="w-full min-h-[44px] text-center leading-tight bg-slate-700 hover:bg-slate-600 text-white font-semibold px-4 py-3 rounded-xl transition border border-slate-600 flex items-center justify-center gap-2">Контракти 🏆</button>
+                    <button onclick="switchTab('calculator')" class="w-full min-h-[44px] text-center leading-tight bg-slate-700 hover:bg-slate-600 text-white font-semibold px-4 py-3 rounded-xl transition border border-slate-600 flex items-center justify-center gap-2">Калькулятор крафту ⚙️</button>
                 </div>
             </div>
         </section>
@@ -106,10 +106,10 @@
                 </div>
 
                 <!-- Фільтри -->
-                <div class="flex flex-wrap items-center gap-3 bg-slate-800/60 p-3 rounded-xl border border-slate-700/60">
-                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Фільтри:</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center gap-3 bg-slate-800/60 p-3 rounded-xl border border-slate-700/60">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider col-span-full lg:col-span-1">Фільтри:</span>
                     
-                    <select id="filter-race" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                    <select id="filter-race" class="w-full lg:w-auto bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
                         <option value="all">Усі раси</option>
                         <option value="Люди">Люди</option>
                         <option value="Звірі">Звірі</option>
@@ -123,7 +123,7 @@
                         <option value="Первороджені">Первороджені</option>
                     </select>
 
-                    <select id="filter-tier" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                    <select id="filter-tier" class="w-full lg:w-auto bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
                         <option value="all">Усі Тіри (Зірки)</option>
                         <option value="5">⭐⭐⭐⭐⭐ (Tier 5)</option>
                         <option value="4">⭐⭐⭐⭐ (Tier 4)</option>
@@ -131,7 +131,7 @@
                         <option value="2">⭐⭐ (Tier 2)</option>
                     </select>
 
-                    <select id="filter-source" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                    <select id="filter-source" class="w-full lg:w-auto bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
                         <option value="all">Усі джерела</option>
                         <option value="Біоми">Біоми</option>
                         <option value="Монети полювання">Монети полювання</option>
@@ -139,7 +139,7 @@
                         <option value="Донат">Донат</option>
                     </select>
 
-                    <select id="filter-alliance" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                    <select id="filter-alliance" class="w-full lg:w-auto bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
                         <option value="all">Усі альянси</option>
                         <option value="Боєць">⚔️ Боєць</option>
                         <option value="Жрець">✨ Жрець</option>
@@ -148,7 +148,7 @@
                         <option value="Убивця">🗡️ Убивця</option>
                     </select>
 
-                    <button id="reset-filters" class="ml-auto bg-slate-700 hover:bg-slate-600 text-xs text-slate-200 px-3 py-1.5 rounded-lg transition">Скинути фільтри</button>
+                    <button id="reset-filters" class="col-span-full lg:ml-auto w-full lg:w-auto bg-slate-700 hover:bg-slate-600 text-xs text-slate-200 px-3 py-1.5 rounded-lg transition text-center">Скинути фільтри</button>
                 </div>
 
                 <!-- Блок інформації про раси -->
@@ -192,7 +192,7 @@
                 </div>
                 <div class="flex items-center gap-3">
                     <span id="recipe-count" class="text-xs text-slate-500 font-semibold">142 рецептів</span>
-                    <select id="filter-category" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                    <select id="filter-category" class="w-full sm:w-auto bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
                         <option value="all">Усі категорії</option>
                         <option value="Ресурси">Ресурси</option>
                         <option value="Підсилювачі">Підсилювачі</option>

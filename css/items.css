@@ -30,6 +30,32 @@
     min-width: min(200px, 100%);
 }
 
+@media (max-width: 1023px) {
+    .items-filters {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    @media (min-width: 640px) {
+        .items-filters {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    .items-filters__group,
+    .items-filters__select,
+    .items-filters__input {
+        width: 100% !important;
+        min-width: 0 !important;
+        flex-basis: auto !important;
+    }
+    .items-filters__stats {
+        grid-column: 1 / -1;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
 .items-filters__label {
     font-size: 0.75rem;
     font-weight: 600;
