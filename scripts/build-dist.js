@@ -46,6 +46,7 @@ function getFiles(dir, extList, fileList = []) {
     if (!fs.existsSync(dir)) return fileList;
     fs.readdirSync(dir).forEach(file => {
         const fp = path.join(dir, file);
+        if (file === 'dist' || file === 'backup' || file === 'reports' || file === '.git' || file === 'node_modules') return;
         if (fs.statSync(fp).isDirectory()) {
             getFiles(fp, extList, fileList);
         } else if (extList.some(ext => fp.endsWith(ext))) {

@@ -72,14 +72,35 @@ function renderRecipes(recipesToRender) {
     }).join('');
 }
 
+function plural(n, one, few, many) {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod100 >= 11 && mod100 <= 14) return many;
+    if (mod10 === 1) return one;
+    if (mod10 >= 2 && mod10 <= 4) return few;
+    return many;
+}
+
 function filterRecipes(category) {
     const filtered = category === 'all' 
         ? allRecipesData 
         : allRecipesData.filter(r => r.category === category);
     renderRecipes(filtered);
     
-    // Update counts
-    document.getElementById('recipe-count').textContent = `${filtered.length} з ${allRecipesData.length}`;
+    // Update counts and subtitle
+    const countEl = document.getElementById('recipe-count');
+    const subtitleEl = document.getElementById('recipe-subtitle');
+    
+    if (countEl) {
+        countEl.textContent = category === 'all'
+            ? `${allRecipesData.length} ${plural(allRecipesData.length, 'рецепт', 'рецепти', 'рецептів')}`
+            : `${filtered.length} з ${allRecipesData.length}`;
+    }
+    if (subtitleEl) {
+        subtitleEl.textContent = category === 'all'
+            ? `Офіційна база з ${allRecipesData.length} ${plural(allRecipesData.length, 'рецепт', 'рецепти', 'рецептів')} крафту та сундуків`
+            : `Знайдено ${filtered.length} ${plural(filtered.length, 'рецепт', 'рецепти', 'рецептів')} у категорії "${category}"`;
+    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -87,10 +108,14 @@ document.addEventListener('DOMContentLoaded', () => {
         allRecipesData = RECIPES_DATA;
         renderRecipes(allRecipesData);
         
-        // Update total count
+        // Update total count and subtitle
         const countEl = document.getElementById('recipe-count');
+        const subtitleEl = document.getElementById('recipe-subtitle');
         if (countEl) {
-            countEl.textContent = `${allRecipesData.length} рецептів`;
+            countEl.textContent = `${allRecipesData.length} ${plural(allRecipesData.length, 'рецепт', 'рецепти', 'рецептів')}`;
+        }
+        if (subtitleEl) {
+            subtitleEl.textContent = `Офіційна база з ${allRecipesData.length} ${plural(allRecipesData.length, 'рецепт', 'рецепти', 'рецептів')} крафту та сундуків`;
         }
         
         // Setup filter
