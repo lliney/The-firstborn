@@ -1,6 +1,6 @@
 {
   "id": "vardan_crimson",
-  "name": "Вардан Алый",
+  "name": "Вардан Багряний",
   "img": "img/hero/firstborn-debufer-03.png",
 
   "tier": 3,
@@ -23,7 +23,7 @@
 
     "bonus": [
       {
-        "name": "Алый договор",
+        "name": "Багряний договір",
         "description": "Збільшує отримувані очки в Контрактах на 1%",
         "unlocks": [
           {

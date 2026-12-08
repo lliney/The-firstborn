@@ -1,6 +1,6 @@
 {
   "id": "graston_coppershield",
-  "name": "Грастон Медний Щит",
+  "name": "Грастон Мідний Щит",
   "img": "img/hero/dwarf-killer-01.png",
 
   "tier": 5,
@@ -23,7 +23,7 @@
 
     "bonus": [
       {
-        "name": "Контракт Медного Щита",
+        "name": "Контракт Мідного Щита",
         "description": "Збільшує отримувані очки в Контрактах на 2%",
         "unlocks": [
           {
