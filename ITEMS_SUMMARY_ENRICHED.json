@@ -1153,7 +1153,7 @@
     "description": "Матеріал • Долина демонів"
   },
   {
-    "name": "Необроблений ізумруд",
+    "name": "Необроблений смарагд",
     "image": "img/res/izumrud.png",
     "type": "Матеріал",
     "rarityColor": "#FFFFFF",
@@ -1204,7 +1204,7 @@
     "description": "Матеріал • Долина демонів"
   },
   {
-    "name": "Необроблений янтар",
+    "name": "Необроблений бурштин",
     "image": "img/res/yantar.png",
     "type": "Матеріал",
     "rarityColor": "#FFFFFF",
@@ -1268,7 +1268,7 @@
     "description": "Ресурси"
   },
   {
-    "name": "Оброблена шкура медведя",
+    "name": "Оброблена шкура ведмедя",
     "image": "img/res/processed-bear-skin.png",
     "type": "Ресурси",
     "rarityColor": "#03C20D",
@@ -1576,7 +1576,7 @@
     "description": "Матеріал • Ельфійський ліс"
   },
   {
-    "name": "Разбита кисть",
+    "name": "Розбита кисть",
     "image": "img/res/broken-brush.png",
     "type": "Ресурси",
     "rarityColor": "#03C20D",
@@ -1967,7 +1967,7 @@
     "description": "Інгредієнт"
   },
   {
-    "name": "Сосуд інкубації",
+    "name": "Посудина інкубації",
     "image": "img/res/sosud-inkubatsii.png",
     "type": "Матеріал",
     "rarityColor": "#FFFFFF",
@@ -1999,7 +1999,7 @@
     "description": "Ресурси"
   },
   {
-    "name": "Стабілізоване серце механизма",
+    "name": "Стабілізоване серце механізму",
     "image": "img/res/stabilized-heart-mechanism.png",
     "type": "Ресурси",
     "rarityColor": "#03C20D",
@@ -2432,7 +2432,7 @@
     "description": "Матеріал • Чертоги нежиті"
   },
   {
-    "name": "Чешуя дракона",
+    "name": "Луска дракона",
     "image": "img/res/cheshuya-drakona.png",
     "type": "Матеріал",
     "rarityColor": "#FFFFFF",
@@ -2500,7 +2500,7 @@
     "description": "Матеріал • Звірине лігво"
   },
   {
-    "name": "Шкура медведя",
+    "name": "Шкура ведмедя",
     "image": "img/res/bear-skin.png",
     "type": "Матеріал",
     "rarityColor": "#FFFFFF",

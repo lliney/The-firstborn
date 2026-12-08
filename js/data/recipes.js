@@ -299,12 +299,12 @@ const RECIPES_DATA = [
                 "image": "img/res/kozha-pitona.png"
             },
             {
-                "name": "Шкура медведя",
+                "name": "Шкура ведмедя",
                 "count": "×20",
                 "image": "img/res/bear-skin.png"
             },
             {
-                "name": "Чешуя дракона",
+                "name": "Луска дракона",
                 "count": "×20",
                 "image": "img/res/cheshuya-drakona.png"
             },
@@ -340,12 +340,12 @@ const RECIPES_DATA = [
                 "image": "img/res/kozha-pitona.png"
             },
             {
-                "name": "Шкура медведя",
+                "name": "Шкура ведмедя",
                 "count": "×20",
                 "image": "img/res/bear-skin.png"
             },
             {
-                "name": "Чешуя дракона",
+                "name": "Луска дракона",
                 "count": "×20",
                 "image": "img/res/cheshuya-drakona.png"
             },
@@ -381,7 +381,7 @@ const RECIPES_DATA = [
                 "image": "img/res/kozha-pitona.png"
             },
             {
-                "name": "Шкура медведя",
+                "name": "Шкура ведмедя",
                 "count": "×20",
                 "image": "img/res/bear-skin.png"
             },
@@ -422,7 +422,7 @@ const RECIPES_DATA = [
                 "image": "img/res/kozha-pitona.png"
             },
             {
-                "name": "Чешуя дракона",
+                "name": "Луска дракона",
                 "count": "×20",
                 "image": "img/res/cheshuya-drakona.png"
             },
@@ -458,12 +458,12 @@ const RECIPES_DATA = [
         },
         "ingredients": [
             {
-                "name": "Шкура медведя",
+                "name": "Шкура ведмедя",
                 "count": "×20",
                 "image": "img/res/bear-skin.png"
             },
             {
-                "name": "Чешуя дракона",
+                "name": "Луска дракона",
                 "count": "×20",
                 "image": "img/res/cheshuya-drakona.png"
             },
@@ -709,7 +709,7 @@ const RECIPES_DATA = [
                 "image": "img/res/ametist.png"
             },
             {
-                "name": "Необроблений ізумруд",
+                "name": "Необроблений смарагд",
                 "count": "×20",
                 "image": "img/res/izumrud.png"
             },
@@ -750,7 +750,7 @@ const RECIPES_DATA = [
                 "image": "img/res/ametist.png"
             },
             {
-                "name": "Необроблений ізумруд",
+                "name": "Необроблений смарагд",
                 "count": "×20",
                 "image": "img/res/izumrud.png"
             },
@@ -760,7 +760,7 @@ const RECIPES_DATA = [
                 "image": "img/res/rubin.png"
             },
             {
-                "name": "Необроблений янтар",
+                "name": "Необроблений бурштин",
                 "count": "×20",
                 "image": "img/res/yantar.png"
             },
@@ -791,7 +791,7 @@ const RECIPES_DATA = [
                 "image": "img/res/ametist.png"
             },
             {
-                "name": "Необроблений ізумруд",
+                "name": "Необроблений смарагд",
                 "count": "×20",
                 "image": "img/res/izumrud.png"
             },
@@ -801,7 +801,7 @@ const RECIPES_DATA = [
                 "image": "img/res/sapfir.png"
             },
             {
-                "name": "Необроблений янтар",
+                "name": "Необроблений бурштин",
                 "count": "×20",
                 "image": "img/res/yantar.png"
             },
@@ -842,7 +842,7 @@ const RECIPES_DATA = [
                 "image": "img/res/sapfir.png"
             },
             {
-                "name": "Необроблений янтар",
+                "name": "Необроблений бурштин",
                 "count": "×20",
                 "image": "img/res/yantar.png"
             },
@@ -868,7 +868,7 @@ const RECIPES_DATA = [
         },
         "ingredients": [
             {
-                "name": "Необроблений ізумруд",
+                "name": "Необроблений смарагд",
                 "count": "×20",
                 "image": "img/res/izumrud.png"
             },
@@ -883,7 +883,7 @@ const RECIPES_DATA = [
                 "image": "img/res/sapfir.png"
             },
             {
-                "name": "Необроблений янтар",
+                "name": "Необроблений бурштин",
                 "count": "×20",
                 "image": "img/res/yantar.png"
             },
@@ -2017,7 +2017,7 @@ const RECIPES_DATA = [
                 "image": "img/res/kostyanoy-hvost.png"
             },
             {
-                "name": "Сосуд інкубації",
+                "name": "Посудина інкубації",
                 "count": "×1",
                 "image": "img/res/sosud-inkubatsii.png"
             }
@@ -2256,7 +2256,7 @@ const RECIPES_DATA = [
                 "image": "img/res/sequoia-1.png"
             },
             {
-                "name": "Сосуд інкубації",
+                "name": "Посудина інкубації",
                 "count": "×1",
                 "image": "img/res/sosud-inkubatsii.png"
             },
@@ -2604,11 +2604,11 @@ const RECIPES_DATA = [
     },
     {
         "id": "resource-74",
-        "name": "Стабілізоване серце механизма",
+        "name": "Стабілізоване серце механізму",
         "category": "Ресурси",
         "time": "30 хв",
         "output": {
-            "name": "Стабілізоване серце механизма",
+            "name": "Стабілізоване серце механізму",
             "count": "×1",
             "image": "img/res/stabilized-heart-mechanism.png"
         },
@@ -2780,7 +2780,7 @@ const RECIPES_DATA = [
                 "image": "img/res/kristall-embrion.png"
             },
             {
-                "name": "Сосуд інкубації",
+                "name": "Посудина інкубації",
                 "count": "×3",
                 "image": "img/res/sosud-inkubatsii.png"
             },
@@ -2811,7 +2811,7 @@ const RECIPES_DATA = [
         },
         "ingredients": [
             {
-                "name": "Сосуд інкубації",
+                "name": "Посудина інкубації",
                 "count": "×3",
                 "image": "img/res/sosud-inkubatsii.png"
             },
@@ -3184,7 +3184,7 @@ const RECIPES_DATA = [
         },
         "ingredients": [
             {
-                "name": "Чешуя дракона",
+                "name": "Луска дракона",
                 "count": "×20",
                 "image": "img/res/cheshuya-drakona.png"
             },
@@ -3443,17 +3443,17 @@ const RECIPES_DATA = [
     },
     {
         "id": "resource-57",
-        "name": "Оброблена шкура медведя",
+        "name": "Оброблена шкура ведмедя",
         "category": "Ресурси",
         "time": "30 хв",
         "output": {
-            "name": "Оброблена шкура медведя",
+            "name": "Оброблена шкура ведмедя",
             "count": "×1",
             "image": "img/res/processed-bear-skin.png"
         },
         "ingredients": [
             {
-                "name": "Шкура медведя",
+                "name": "Шкура ведмедя",
                 "count": "×20",
                 "image": "img/res/bear-skin.png"
             },
@@ -3613,7 +3613,7 @@ const RECIPES_DATA = [
         },
         "ingredients": [
             {
-                "name": "Необроблений янтар",
+                "name": "Необроблений бурштин",
                 "count": "×20",
                 "image": "img/res/yantar.png"
             },
@@ -3721,7 +3721,7 @@ const RECIPES_DATA = [
                 "image": "img/res/petal-ampoule.png"
             },
             {
-                "name": "Сосуд інкубації",
+                "name": "Посудина інкубації",
                 "count": "×2",
                 "image": "img/res/sosud-inkubatsii.png"
             },
@@ -3877,11 +3877,11 @@ const RECIPES_DATA = [
     },
     {
         "id": "resource-62",
-        "name": "Разбита кисть",
+        "name": "Розбита кисть",
         "category": "Ресурси",
         "time": "30 хв",
         "output": {
-            "name": "Разбита кисть",
+            "name": "Розбита кисть",
             "count": "×1",
             "image": "img/res/broken-brush.png"
         },
@@ -4017,7 +4017,7 @@ const RECIPES_DATA = [
         },
         "ingredients": [
             {
-                "name": "Необроблений ізумруд",
+                "name": "Необроблений смарагд",
                 "count": "×20",
                 "image": "img/res/izumrud.png"
             },
@@ -4110,7 +4110,7 @@ const RECIPES_DATA = [
                 "image": "img/res/kost.png"
             },
             {
-                "name": "Сосуд інкубації",
+                "name": "Посудина інкубації",
                 "count": "×1",
                 "image": "img/res/sosud-inkubatsii.png"
             },
@@ -4297,7 +4297,7 @@ const RECIPES_DATA = [
         },
         "ingredients": [
             {
-                "name": "Сосуд інкубації",
+                "name": "Посудина інкубації",
                 "count": "×4",
                 "image": "img/res/sosud-inkubatsii.png"
             },
@@ -4574,7 +4574,7 @@ const RECIPES_DATA = [
         },
         "ingredients": [
             {
-                "name": "Сосуд інкубації",
+                "name": "Посудина інкубації",
                 "count": "×4",
                 "image": "img/res/sosud-inkubatsii.png"
             },

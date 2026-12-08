@@ -413,7 +413,7 @@
           "outputCount": "×1",
           "ingredients": [
             {
-              "name": "Необроблений янтар",
+              "name": "Необроблений бурштин",
               "count": "×20",
               "image": "img/res/yantar.png"
             },
@@ -672,7 +672,7 @@
               "image": "img/res/sequoia-1.png"
             },
             {
-              "name": "Сосуд інкубації",
+              "name": "Посудина інкубації",
               "count": "×1",
               "image": "img/res/sosud-inkubatsii.png"
             },
@@ -883,7 +883,7 @@
           "count": "×1"
         },
         {
-          "recipeName": "Оброблена шкура медведя",
+          "recipeName": "Оброблена шкура ведмедя",
           "count": "×1"
         },
         {
@@ -1073,7 +1073,7 @@
           "outputCount": "×1",
           "ingredients": [
             {
-              "name": "Чешуя дракона",
+              "name": "Луска дракона",
               "count": "×20",
               "image": "img/res/cheshuya-drakona.png"
             },
@@ -1297,7 +1297,7 @@
               "image": "img/res/kristall-embrion.png"
             },
             {
-              "name": "Сосуд інкубації",
+              "name": "Посудина інкубації",
               "count": "×3",
               "image": "img/res/sosud-inkubatsii.png"
             },
@@ -1360,7 +1360,7 @@
           "count": "×1"
         },
         {
-          "recipeName": "Стабілізоване серце механизма",
+          "recipeName": "Стабілізоване серце механізму",
           "count": "×1"
         },
         {
@@ -1956,7 +1956,7 @@
           "count": "×20"
         },
         {
-          "recipeName": "Разбита кисть",
+          "recipeName": "Розбита кисть",
           "count": "×20"
         }
       ]
@@ -2236,7 +2236,7 @@
           "count": "×1"
         },
         {
-          "recipeName": "Разбита кисть",
+          "recipeName": "Розбита кисть",
           "count": "×1"
         },
         {
@@ -2345,7 +2345,7 @@
               "image": "img/res/petal-ampoule.png"
             },
             {
-              "name": "Сосуд інкубації",
+              "name": "Посудина інкубації",
               "count": "×2",
               "image": "img/res/sosud-inkubatsii.png"
             },
@@ -3188,12 +3188,12 @@
               "image": "img/res/kozha-pitona.png"
             },
             {
-              "name": "Шкура медведя",
+              "name": "Шкура ведмедя",
               "count": "×20",
               "image": "img/res/bear-skin.png"
             },
             {
-              "name": "Чешуя дракона",
+              "name": "Луска дракона",
               "count": "×20",
               "image": "img/res/cheshuya-drakona.png"
             },
@@ -3221,12 +3221,12 @@
               "image": "img/res/kozha-pitona.png"
             },
             {
-              "name": "Шкура медведя",
+              "name": "Шкура ведмедя",
               "count": "×20",
               "image": "img/res/bear-skin.png"
             },
             {
-              "name": "Чешуя дракона",
+              "name": "Луска дракона",
               "count": "×20",
               "image": "img/res/cheshuya-drakona.png"
             },
@@ -3254,7 +3254,7 @@
               "image": "img/res/kozha-pitona.png"
             },
             {
-              "name": "Шкура медведя",
+              "name": "Шкура ведмедя",
               "count": "×20",
               "image": "img/res/bear-skin.png"
             },
@@ -3287,7 +3287,7 @@
               "image": "img/res/kozha-pitona.png"
             },
             {
-              "name": "Чешуя дракона",
+              "name": "Луска дракона",
               "count": "×20",
               "image": "img/res/cheshuya-drakona.png"
             },
@@ -3315,12 +3315,12 @@
           "outputCount": "×1",
           "ingredients": [
             {
-              "name": "Шкура медведя",
+              "name": "Шкура ведмедя",
               "count": "×20",
               "image": "img/res/bear-skin.png"
             },
             {
-              "name": "Чешуя дракона",
+              "name": "Луска дракона",
               "count": "×20",
               "image": "img/res/cheshuya-drakona.png"
             },
@@ -3518,7 +3518,7 @@
               "image": "img/res/ametist.png"
             },
             {
-              "name": "Необроблений ізумруд",
+              "name": "Необроблений смарагд",
               "count": "×20",
               "image": "img/res/izumrud.png"
             },
@@ -3551,7 +3551,7 @@
               "image": "img/res/ametist.png"
             },
             {
-              "name": "Необроблений ізумруд",
+              "name": "Необроблений смарагд",
               "count": "×20",
               "image": "img/res/izumrud.png"
             },
@@ -3561,7 +3561,7 @@
               "image": "img/res/rubin.png"
             },
             {
-              "name": "Необроблений янтар",
+              "name": "Необроблений бурштин",
               "count": "×20",
               "image": "img/res/yantar.png"
             },
@@ -3584,7 +3584,7 @@
               "image": "img/res/ametist.png"
             },
             {
-              "name": "Необроблений ізумруд",
+              "name": "Необроблений смарагд",
               "count": "×20",
               "image": "img/res/izumrud.png"
             },
@@ -3594,7 +3594,7 @@
               "image": "img/res/sapfir.png"
             },
             {
-              "name": "Необроблений янтар",
+              "name": "Необроблений бурштин",
               "count": "×20",
               "image": "img/res/yantar.png"
             },
@@ -3627,7 +3627,7 @@
               "image": "img/res/sapfir.png"
             },
             {
-              "name": "Необроблений янтар",
+              "name": "Необроблений бурштин",
               "count": "×20",
               "image": "img/res/yantar.png"
             },
@@ -3645,7 +3645,7 @@
           "outputCount": "×1",
           "ingredients": [
             {
-              "name": "Необроблений ізумруд",
+              "name": "Необроблений смарагд",
               "count": "×20",
               "image": "img/res/izumrud.png"
             },
@@ -3660,7 +3660,7 @@
               "image": "img/res/sapfir.png"
             },
             {
-              "name": "Необроблений янтар",
+              "name": "Необроблений бурштин",
               "count": "×20",
               "image": "img/res/yantar.png"
             },
@@ -4579,7 +4579,7 @@
     }
   },
   {
-    "name": "Необроблений ізумруд",
+    "name": "Необроблений смарагд",
     "image": "img/res/izumrud.png",
     "type": "Матеріал",
     "rarityColor": "#FFFFFF",
@@ -4693,7 +4693,7 @@
     }
   },
   {
-    "name": "Необроблений янтар",
+    "name": "Необроблений бурштин",
     "image": "img/res/yantar.png",
     "type": "Матеріал",
     "rarityColor": "#FFFFFF",
@@ -4854,7 +4854,7 @@
     }
   },
   {
-    "name": "Оброблена шкура медведя",
+    "name": "Оброблена шкура ведмедя",
     "image": "img/res/processed-bear-skin.png",
     "type": "Ресурси",
     "rarityColor": "#03C20D",
@@ -4863,13 +4863,13 @@
       "droppedInBiomes": [],
       "craftedInRecipes": [
         {
-          "recipeName": "Оброблена шкура медведя",
+          "recipeName": "Оброблена шкура ведмедя",
           "chance": "80%",
           "time": "30 хв",
           "outputCount": "×1",
           "ingredients": [
             {
-              "name": "Шкура медведя",
+              "name": "Шкура ведмедя",
               "count": "×20",
               "image": "img/res/bear-skin.png"
             },
@@ -5137,7 +5137,7 @@
           "outputCount": "×1",
           "ingredients": [
             {
-              "name": "Сосуд інкубації",
+              "name": "Посудина інкубації",
               "count": "×4",
               "image": "img/res/sosud-inkubatsii.png"
             },
@@ -5649,7 +5649,7 @@
     }
   },
   {
-    "name": "Разбита кисть",
+    "name": "Розбита кисть",
     "image": "img/res/broken-brush.png",
     "type": "Ресурси",
     "rarityColor": "#03C20D",
@@ -5658,7 +5658,7 @@
       "droppedInBiomes": [],
       "craftedInRecipes": [
         {
-          "recipeName": "Разбита кисть",
+          "recipeName": "Розбита кисть",
           "chance": "80%",
           "time": "30 хв",
           "outputCount": "×1",
@@ -5907,7 +5907,7 @@
           "count": "×20"
         },
         {
-          "recipeName": "Стабілізоване серце механизма",
+          "recipeName": "Стабілізоване серце механізму",
           "count": "×20"
         }
       ]
@@ -5973,7 +5973,7 @@
           "outputCount": "×1",
           "ingredients": [
             {
-              "name": "Сосуд інкубації",
+              "name": "Посудина інкубації",
               "count": "×3",
               "image": "img/res/sosud-inkubatsii.png"
             },
@@ -6292,7 +6292,7 @@
           "outputCount": "×1",
           "ingredients": [
             {
-              "name": "Необроблений ізумруд",
+              "name": "Необроблений смарагд",
               "count": "×20",
               "image": "img/res/izumrud.png"
             },
@@ -6353,7 +6353,7 @@
     }
   },
   {
-    "name": "Сосуд інкубації",
+    "name": "Посудина інкубації",
     "image": "img/res/sosud-inkubatsii.png",
     "type": "Матеріал",
     "rarityColor": "#FFFFFF",
@@ -6447,7 +6447,7 @@
     }
   },
   {
-    "name": "Стабілізоване серце механизма",
+    "name": "Стабілізоване серце механізму",
     "image": "img/res/stabilized-heart-mechanism.png",
     "type": "Ресурси",
     "rarityColor": "#03C20D",
@@ -6456,7 +6456,7 @@
       "droppedInBiomes": [],
       "craftedInRecipes": [
         {
-          "recipeName": "Стабілізоване серце механизма",
+          "recipeName": "Стабілізоване серце механізму",
           "chance": "80%",
           "time": "30 хв",
           "outputCount": "×1",
@@ -6548,7 +6548,7 @@
               "image": "img/res/kost.png"
             },
             {
-              "name": "Сосуд інкубації",
+              "name": "Посудина інкубації",
               "count": "×1",
               "image": "img/res/sosud-inkubatsii.png"
             },
@@ -6975,7 +6975,7 @@
               "image": "img/res/kostyanoy-hvost.png"
             },
             {
-              "name": "Сосуд інкубації",
+              "name": "Посудина інкубації",
               "count": "×1",
               "image": "img/res/sosud-inkubatsii.png"
             }
@@ -7572,7 +7572,7 @@
           "outputCount": "×1",
           "ingredients": [
             {
-              "name": "Сосуд інкубації",
+              "name": "Посудина інкубації",
               "count": "×4",
               "image": "img/res/sosud-inkubatsii.png"
             },
@@ -7805,7 +7805,7 @@
     }
   },
   {
-    "name": "Чешуя дракона",
+    "name": "Луска дракона",
     "image": "img/res/cheshuya-drakona.png",
     "type": "Матеріал",
     "rarityColor": "#FFFFFF",
@@ -7957,7 +7957,7 @@
     }
   },
   {
-    "name": "Шкура медведя",
+    "name": "Шкура ведмедя",
     "image": "img/res/bear-skin.png",
     "type": "Матеріал",
     "rarityColor": "#FFFFFF",
@@ -7988,7 +7988,7 @@
           "count": "×20"
         },
         {
-          "recipeName": "Оброблена шкура медведя",
+          "recipeName": "Оброблена шкура ведмедя",
           "count": "×20"
         }
       ]

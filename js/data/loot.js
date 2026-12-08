@@ -117,14 +117,14 @@ const LOOT_DATA = [
                 "image": "img/res/pero-zimorodka.png"
             },
             {
-                "name": "Чешуя дракона",
+                "name": "Луска дракона",
                 "type": "Матеріал",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/cheshuya-drakona.png"
             },
             {
-                "name": "Шкура медведя",
+                "name": "Шкура ведмедя",
                 "type": "Матеріал",
                 "dropRate": "33%",
                 "description": "",
@@ -243,7 +243,7 @@ const LOOT_DATA = [
                 "image": "img/res/sunduk-1.jpg"
             },
             {
-                "name": "Необроблений янтар",
+                "name": "Необроблений бурштин",
                 "type": "Матеріал",
                 "dropRate": "33%",
                 "description": "",
@@ -264,7 +264,7 @@ const LOOT_DATA = [
                 "image": "img/res/rubin.png"
             },
             {
-                "name": "Необроблений ізумруд",
+                "name": "Необроблений смарагд",
                 "type": "Матеріал",
                 "dropRate": "33%",
                 "description": "",
@@ -677,7 +677,7 @@ const LOOT_DATA = [
                 "image": "img/res/mantiya-probuzhdeniya.png"
             },
             {
-                "name": "Сосуд інкубації",
+                "name": "Посудина інкубації",
                 "type": "Матеріал",
                 "dropRate": "33%",
                 "description": "",
