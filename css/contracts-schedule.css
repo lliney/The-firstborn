@@ -1,0 +1,166 @@
+/**
+ * Вкладка «Розклад контрактів». Усі правила під #cr-root з префіксом cs-.
+ * Змінні (--cr-*), кнопки (.cr-btn), поля (.cr-select), чекбокси (.cr-check) беруться з css/contracts-rewards.css,
+ * тому підключати ПІСЛЯ нього. Розміри в rem, мінімум тексту 12px, зони дотику не менше 44px.
+ */
+#cr-root {
+  --cs-n2: rgba(251, 191, 36, 0.16);   /* amber */
+  --cs-n3: rgba(251, 146, 60, 0.26);   /* orange */
+  --cs-n4: rgba(244, 63, 94, 0.30);    /* rose */
+  --cs-n5: rgba(250, 204, 21, 0.42);   /* gold */
+  --cs-b2: #fbbf24;
+  --cs-b3: #fb923c;
+  --cs-b4: #fb7185;
+  --cs-b5: #fde047;
+}
+
+/* ---------- Керування ---------- */
+#cr-root .cs-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 0.75rem 1rem;
+  align-items: end;
+  margin-bottom: 0.75rem;
+}
+#cr-root .cs-field { min-width: 0; }
+#cr-root .cs-field .cr-select { max-width: 100%; }
+#cr-root .cs-only { padding-bottom: 0.125rem; }
+#cr-root .cs-info { margin: 0 0 1rem; font-style: normal; }
+
+#cr-root .cs-weekbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 1.5rem 0 0.75rem;
+}
+@media (min-width: 768px) {
+  #cr-root .cs-weekbar { grid-template-columns: auto minmax(0, 1fr); align-items: end; }
+}
+#cr-root .cs-weeknav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+#cr-root .cs-weeknav .cr-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ---------- «Зараз» ---------- */
+#cr-root .cs-block { margin-bottom: 0.5rem; }
+#cr-root .cs-now-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11.5rem, 100%), 1fr));
+  gap: 0.75rem;
+}
+#cr-root .cs-now-item {
+  min-width: 0;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--cr-border);
+  border-radius: 0.625rem;
+  background: var(--cr-surface);
+}
+#cr-root .cs-now-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--cr-muted); }
+#cr-root .cs-now-faction { margin: 0.25rem 0 0.375rem; font-size: 1.0625rem; font-weight: 700; color: #fff; overflow-wrap: anywhere; }
+#cr-root .cs-now-next { font-size: 0.8125rem; color: var(--cr-muted); line-height: 1.4; }
+
+/* ---------- Найближчі збіги ---------- */
+#cr-root .cs-up-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+#cr-root .cs-up-item {
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--cr-border);
+  border-left-width: 4px;
+  border-radius: 0.5rem;
+  background: var(--cr-surface);
+}
+#cr-root .cs-up-what { font-weight: 600; color: #fff; overflow-wrap: anywhere; }
+#cr-root .cs-up-when { margin-top: 0.125rem; font-size: 0.8125rem; color: var(--cr-muted); }
+#cr-root .cs-up-item.cs-n2 { border-left-color: var(--cs-b2); }
+#cr-root .cs-up-item.cs-n3 { border-left-color: var(--cs-b3); }
+#cr-root .cs-up-item.cs-n4 { border-left-color: var(--cs-b4); }
+#cr-root .cs-up-item.cs-n5 { border-left-color: var(--cs-b5); background: var(--cs-n5); }
+
+/* ---------- Підсумок і легенда ---------- */
+#cr-root .cs-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 0.75rem; font-size: 0.8125rem; color: var(--cr-muted); }
+#cr-root .cs-sum-title { font-weight: 700; color: var(--cr-text); }
+#cr-root .cs-chip { padding: 0.25rem 0.625rem; border: 1px solid var(--cr-border); border-radius: 999px; background: var(--cr-surface); }
+#cr-root .cs-chip b { color: var(--cr-gold); }
+#cr-root .cs-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 1rem; font-size: 0.8125rem; color: var(--cr-muted); }
+#cr-root .cs-legend-title { font-weight: 700; color: var(--cr-text); }
+#cr-root .cs-legend-note { flex-basis: 100%; }
+#cr-root .cs-star { color: var(--cs-b5); }
+
+/* ---------- Мітки збігів ---------- */
+#cr-root .cs-tag,
+#cr-root .cs-badge {
+  display: inline-block;
+  padding: 0.0625rem 0.4375rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f172a;
+  white-space: nowrap;
+}
+#cr-root .cs-badge { margin-left: 0.375rem; }
+#cr-root .cs-tag.cs-n2, #cr-root .cs-hit.cs-n2 .cs-badge { background: var(--cs-b2); }
+#cr-root .cs-tag.cs-n3, #cr-root .cs-hit.cs-n3 .cs-badge { background: var(--cs-b3); }
+#cr-root .cs-tag.cs-n4, #cr-root .cs-hit.cs-n4 .cs-badge { background: var(--cs-b4); }
+#cr-root .cs-tag.cs-n5, #cr-root .cs-hit.cs-n5 .cs-badge { background: var(--cs-b5); }
+
+/* ---------- Дні й таблиці ---------- */
+#cr-root .cs-day { margin-bottom: 1.25rem; }
+#cr-root .cs-day-title { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 700; color: var(--cr-accent); }
+#cr-root .cs-table { width: 100%; border-collapse: collapse; background: var(--cr-surface); border: 1px solid var(--cr-border); }
+#cr-root .cs-table th,
+#cr-root .cs-table td {
+  padding: 0.5rem 0.625rem;
+  border-bottom: 1px solid var(--cr-border);
+  font-size: 0.875rem;
+  text-align: left;
+  vertical-align: middle;
+}
+#cr-root .cs-table thead th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--cr-muted); font-weight: 600; background: var(--cr-surface-2); }
+#cr-root .cs-slot { white-space: nowrap; font-weight: 700; color: #fff; background: var(--cr-surface-2); }
+#cr-root .cs-time { font-variant-numeric: tabular-nums; }
+#cr-root .cs-nowtag {
+  margin-left: 0.375rem; padding: 0.0625rem 0.4375rem; border-radius: 999px;
+  background: var(--cr-accent); color: #0f172a; font-size: 0.75rem; font-weight: 700;
+}
+#cr-root .cs-slot .cs-tag { margin-left: 0.375rem; }
+#cr-root .cs-row.cs-now .cs-slot { box-shadow: inset 4px 0 0 var(--cr-accent); }
+#cr-root .cs-cell.cs-hit.cs-n2 { background: var(--cs-n2); }
+#cr-root .cs-cell.cs-hit.cs-n3 { background: var(--cs-n3); }
+#cr-root .cs-cell.cs-hit.cs-n4 { background: var(--cs-n4); }
+#cr-root .cs-cell.cs-hit.cs-n5 { background: var(--cs-n5); font-weight: 700; }
+#cr-root .cs-cell.cs-hit { box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.06); }
+#cr-root .cs-cell.cs-has7 { font-weight: 700; color: #fff; }
+#cr-root .cs-now-item.cs-hit.cs-n2 { border-color: var(--cs-b2); background: var(--cs-n2); }
+#cr-root .cs-now-item.cs-hit.cs-n3 { border-color: var(--cs-b3); background: var(--cs-n3); }
+#cr-root .cs-now-item.cs-hit.cs-n4 { border-color: var(--cs-b4); background: var(--cs-n4); }
+#cr-root .cs-now-item.cs-hit.cs-n5 { border-color: var(--cs-b5); background: var(--cs-n5); }
+
+@media (hover: hover) {
+  #cr-root .cs-row:hover td { filter: brightness(1.15); }
+}
+
+/* ---------- Телефон: рядки таблиці стають картками ---------- */
+@media (max-width: 640px) {
+  #cr-root .cs-table,
+  #cr-root .cs-table tbody,
+  #cr-root .cs-table tr,
+  #cr-root .cs-table th,
+  #cr-root .cs-table td { display: block; }
+  #cr-root .cs-table { border: none; background: none; }
+  #cr-root .cs-table thead { display: none; }
+  #cr-root .cs-table tr {
+    margin-bottom: 0.625rem;
+    border: 1px solid var(--cr-border);
+    border-radius: 0.625rem;
+    overflow: hidden;
+    background: var(--cr-surface);
+  }
+  #cr-root .cs-table .cs-slot { border-bottom: 1px solid var(--cr-border); padding: 0.5rem 0.75rem; }
+  #cr-root .cs-table td { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.375rem 0.75rem; border-bottom: none; }
+  #cr-root .cs-table td::before { content: attr(data-label); flex-shrink: 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--cr-muted); }
+  #cr-root .cs-table .cs-val { text-align: right; }
+  #cr-root .cs-table .cs-badge { margin-left: 0.5rem; }
+  #cr-root .cs-weeknav .cr-btn { flex: 1 1 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cr-root .cs-row:hover td { filter: none; }
+}

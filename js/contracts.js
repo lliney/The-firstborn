@@ -25,7 +25,7 @@
 
   // Усі тексти інтерфейсу в одному місці (основа для майбутнього i18n, крок 8).
   const TEXT = {
-    subnav: { personal: 'Особисті контракти', clan: 'Кланові контракти', calc: 'Калькулятор нагород' },
+    subnav: { personal: 'Особисті контракти', clan: 'Кланові контракти', calc: 'Калькулятор нагород', schedule: 'Розклад контрактів' },
     subnavLabel: 'Розділи нагород контрактів',
     durationLabel: 'Тривалість контракту',
     planksTitle: 'Планки',
@@ -357,13 +357,25 @@
       return h('span', null, [icon(k), LABEL[k]]);
     }));
 
-    const names = ['personal', 'clan', 'calc'];
+    // Четверта вкладка (розклад) підключається, лише якщо завантажено js/contracts-schedule.js.
+    const schedule = root.FBSchedule || null;
+    const names = ['personal', 'clan', 'calc'].concat(schedule ? ['schedule'] : []);
     const buttons = names.map(function (n) {
       return h('button', { type: 'button', class: 'cr-btn', 'aria-pressed': 'false', text: TEXT.subnav[n] });
     });
     const subnav = h('div', { class: 'cr-subnav', role: 'group', 'aria-label': TEXT.subnavLabel }, buttons);
     const panels = [durationSection('personal'), durationSection('clan'), calcSection()];
-    toggleGroup(buttons, panels);
+    let schedulePanel = null;
+    if (schedule) {
+      schedulePanel = h('div', { class: 'cr-panel cs-panel' });
+      panels.push(schedulePanel);
+    }
+    toggleGroup(buttons, panels, function (i) {
+      const isSchedule = names[i] === 'schedule';
+      legend.hidden = isSchedule; // легенда іконок нагород не потрібна на розкладі
+      if (!schedule) return;
+      if (isSchedule) { schedule.mount(schedulePanel); schedule.show(); } else { schedule.hide(); }
+    });
 
     mount.replaceChildren.apply(mount, [legend, subnav].concat(panels));
   }
