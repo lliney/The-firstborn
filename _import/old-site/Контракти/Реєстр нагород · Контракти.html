@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Реєстр нагород · Контракти</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Spectral:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141824;
+    --bg-deep:#0d101a;
+    --panel:#1b2132;
+    --panel-2:#212840;
+    --line:#33405f;
+    --line-soft:#262e46;
+    --gold:#d8b968;
+    --gold-bright:#f0d68a;
+    --gold-dim:#9c8548;
+    --ink:#e9e6da;
+    --ink-dim:#a6accb;
+    --ink-faint:#6b7291;
+    --clan-blue:#5fa8d3;
+    --clan-blue-dim:#2c4258;
+    --personal-green:#7fbf6a;
+    --personal-green-dim:#2c4a2c;
+    --shard:#c46bd6;
+    --sphere:#e2483f;
+    --chest:#5cc98a;
+    --coin:#e8b13a;
+    --silver:#c7cbd8;
+    --heroshard:#e0a63a;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 1200px 600px at 50% -10%, #212a42 0%, transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Spectral', Georgia, serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{background:var(--gold-dim); color:#111;}
+
+  /* ---------- Header ---------- */
+  header.hero{
+    position:relative;
+    padding:64px 24px 40px;
+    text-align:center;
+    border-bottom:1px solid var(--line-soft);
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(135deg, transparent 0 40px, rgba(216,185,104,0.025) 40px 41px),
+      repeating-linear-gradient(45deg, transparent 0 40px, rgba(216,185,104,0.025) 40px 41px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    position:relative;
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--gold-dim);
+    margin:0 0 18px;
+  }
+  .eyebrow::before, .eyebrow::after{
+    content:"◆";
+    color:var(--gold-dim);
+    margin:0 12px;
+    font-size:8px;
+    vertical-align:middle;
+  }
+  h1.title{
+    position:relative;
+    font-family:'Cinzel', serif;
+    font-weight:900;
+    font-size:clamp(32px, 6vw, 58px);
+    letter-spacing:.02em;
+    margin:0 0 14px;
+    background:linear-gradient(180deg, var(--gold-bright) 10%, var(--gold) 55%, var(--gold-dim) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 2px 24px rgba(216,185,104,0.15);
+  }
+  .subtitle{
+    position:relative;
+    color:var(--ink-dim);
+    font-size:16px;
+    max-width:520px;
+    margin:0 auto;
+    line-height:1.6;
+  }
+  .rule{
+    position:relative;
+    width:120px; height:1px;
+    margin:26px auto 0;
+    background:linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  }
+
+  /* ---------- Legend strip ---------- */
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px 22px;
+    padding:22px 20px;
+    max-width:900px;
+    margin:0 auto;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--ink-faint);
+  }
+  .legend span{display:inline-flex; align-items:center; gap:8px; white-space:nowrap;}
+  .legend .icon{width:26px; height:26px;}
+  .icon{
+    width:22px; height:22px;
+    object-fit:contain;
+    display:inline-block;
+    vertical-align:middle;
+    filter:drop-shadow(0 1px 3px rgba(0,0,0,0.5));
+    flex-shrink:0;
+  }
+
+  /* ---------- Nav: Personal / Clan ---------- */
+  .track-nav{
+    position:sticky; top:0; z-index:30;
+    display:flex; justify-content:center; gap:2px;
+    padding:14px 16px;
+    background:rgba(13,16,26,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .track-btn{
+    font-family:'Cinzel', serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:10px 26px;
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--ink-dim);
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .track-btn:first-child{border-radius:3px 0 0 3px;}
+  .track-btn:last-child{border-radius:0 3px 3px 0;}
+  .track-btn.active[data-track="personal"]{
+    background:linear-gradient(180deg, var(--personal-green-dim), #1b2b1b);
+    border-color:var(--personal-green);
+    color:var(--personal-green);
+  }
+  .track-btn.active[data-track="clan"]{
+    background:linear-gradient(180deg, var(--clan-blue-dim), #182635);
+    border-color:var(--clan-blue);
+    color:var(--clan-blue);
+  }
+  .track-btn.active[data-track="calculator"]{
+    background:linear-gradient(180deg, #3a3120, #221d13);
+    border-color:var(--gold);
+    color:var(--gold-bright);
+  }
+
+  main{max-width:1080px; margin:0 auto; padding:36px 20px 90px;}
+  .track-panel{display:none;}
+  .track-panel.active{display:block; animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+  /* ---------- Duration tabs ---------- */
+  .dur-tabs{
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin-bottom:28px;
+  }
+  .dur-tab{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; font-weight:500;
+    padding:9px 16px;
+    background:var(--panel);
+    border:1px solid var(--line-soft);
+    border-radius:20px;
+    color:var(--ink-faint);
+    cursor:pointer;
+    transition:all .18s ease;
+  }
+  .dur-tab:hover{border-color:var(--gold-dim); color:var(--ink);}
+  .personal .dur-tab.active{background:var(--personal-green-dim); border-color:var(--personal-green); color:#c9e8bd;}
+  .clan .dur-tab.active{background:var(--clan-blue-dim); border-color:var(--clan-blue); color:#bfe0f5;}
+
+  .dur-panel{display:none;}
+  .dur-panel.active{display:block; animation:fade .3s ease;}
+
+  /* ---------- Section card ---------- */
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line-soft);
+    border-radius:8px;
+    padding:26px 24px 22px;
+    margin-bottom:22px;
+    position:relative;
+  }
+  .card::before{
+    content:"";
+    position:absolute; left:0; top:16px; bottom:16px; width:3px;
+    border-radius:2px;
+  }
+  .card.planks::before{background:linear-gradient(var(--gold-dim), var(--gold));}
+  .card.rating::before{background:linear-gradient(var(--gold), var(--gold-bright));}
+
+  .card-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    flex-wrap:wrap; gap:8px 16px;
+    margin-bottom:16px;
+  }
+  .card-head h2{
+    font-family:'Cinzel', serif;
+    font-size:18px; font-weight:700;
+    letter-spacing:.03em;
+    color:var(--ink);
+    margin:0;
+  }
+  .card-head .meta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--gold-dim);
+    letter-spacing:.04em;
+  }
+
+  /* ---------- Table ---------- */
+  .tbl-wrap{overflow-x:auto; border-radius:6px;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13.5px;
+    min-width:480px;
+  }
+  thead th{
+    text-align:left;
+    font-weight:500;
+    font-size:11px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    padding:8px 12px;
+    border-bottom:1px solid var(--line);
+    white-space:nowrap;
+    vertical-align:bottom;
+  }
+  thead th.num, tbody td.num{text-align:right;}
+  tbody td{
+    padding:9px 12px;
+    border-bottom:1px solid var(--line-soft);
+    color:var(--ink-dim);
+    white-space:nowrap;
+  }
+  tbody td.rank{color:var(--ink); font-weight:600;}
+  tbody tr:hover td{background:rgba(216,185,104,0.04); color:var(--ink);}
+  tbody tr.sum td{
+    border-top:1px solid var(--gold-dim);
+    border-bottom:none;
+    color:var(--gold-bright);
+    font-weight:700;
+    background:rgba(216,185,104,0.05);
+  }
+  tbody tr.total-row td{
+    border-top:1px solid var(--gold-dim);
+    color:var(--gold-bright);
+    font-weight:700;
+    background:rgba(216,185,104,0.05);
+  }
+  td.icon-cell{display:flex; align-items:center; gap:7px;}
+  th.icon-cell{text-align:right; vertical-align:bottom; padding-bottom:12px;}
+  .th-inner{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:5px;
+  }
+  .th-inner .icon{width:24px; height:24px;}
+  .th-inner small{
+    font-size:10.5px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    white-space:nowrap;
+  }
+
+  /* ---------- Note ---------- */
+  .note{
+    font-size:12.5px;
+    color:var(--ink-faint);
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px dashed var(--line-soft);
+    line-height:1.55;
+  }
+  .note b{color:var(--ink-dim); font-weight:600;}
+
+  /* ---------- Summary ---------- */
+  .assumption{
+    background:var(--panel-2);
+    border:1px solid var(--gold-dim);
+    border-radius:8px;
+    padding:16px 20px;
+    margin-bottom:24px;
+    font-size:14px;
+    color:var(--ink-dim);
+    line-height:1.6;
+  }
+  .assumption b{color:var(--gold-bright);}
+
+  .grand-total{
+    background:linear-gradient(155deg, #241c10, #1a1710);
+    border:1px solid var(--gold);
+    border-radius:10px;
+    padding:26px 24px;
+    margin-top:8px;
+  }
+  .grand-total h2{
+    font-family:'Cinzel', serif;
+    color:var(--gold-bright);
+    font-size:20px;
+    margin:0 0 18px;
+    letter-spacing:.03em;
+  }
+  .gt-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
+    gap:14px;
+  }
+  .gt-item{
+    background:rgba(0,0,0,0.25);
+    border:1px solid var(--line-soft);
+    border-radius:6px;
+    padding:14px 14px 12px;
+  }
+  .gt-item .lbl{
+    display:flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; text-transform:uppercase; letter-spacing:.04em;
+    color:var(--ink-faint);
+    margin-bottom:6px;
+  }
+  .gt-item .lbl .icon{width:22px; height:22px;}
+  .gt-item .val{
+    font-family:'Cinzel', serif;
+    font-size:24px; font-weight:700;
+    color:var(--gold-bright);
+  }
+
+  .calc-toolbar{display:flex; justify-content:flex-end; margin-bottom:6px;}
+  .calc-reset-btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--ink-dim);
+    background:var(--panel);
+    border:1px solid var(--line-soft);
+    border-radius:20px;
+    padding:8px 16px;
+    cursor:pointer;
+    transition:all .18s ease;
+  }
+  .calc-reset-btn:hover{border-color:var(--gold-dim); color:var(--gold-bright);}
+
+  .calc-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:14px;
+    margin-bottom:8px;
+  }
+  .calc-card{
+    background:var(--panel);
+    border:1px solid var(--line-soft);
+    border-radius:8px;
+    padding:16px 18px 18px;
+  }
+  .calc-card .ph{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:12px;
+  }
+  .calc-card .ph .name{font-family:'Cinzel', serif; font-weight:700; color:var(--ink); font-size:14.5px;}
+  .calc-card .ph .cycles{font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--gold-dim);}
+
+  .calc-field{margin-bottom:12px;}
+  .calc-field:last-child{margin-bottom:0;}
+  .calc-field label.field-lbl{
+    display:block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--ink-faint);
+    margin-bottom:6px;
+  }
+  .calc-field select{
+    width:100%;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    color:var(--ink);
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    padding:8px 10px;
+    border-radius:5px;
+    cursor:pointer;
+  }
+  .calc-field select:focus{outline:1px solid var(--gold-dim);}
+  .calc-checkbox{
+    display:flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-dim);
+    cursor:pointer;
+    user-select:none;
+  }
+  .calc-checkbox input{
+    width:15px; height:15px;
+    accent-color:var(--gold);
+    cursor:pointer;
+  }
+  .calc-card-preview{
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px dashed var(--line-soft);
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 14px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-faint);
+  }
+  .calc-card-preview span{display:inline-flex; align-items:center; gap:5px;}
+  .calc-card-preview .icon{width:15px; height:15px;}
+  .calc-card-preview b{color:var(--ink);}
+
+  h3.sub-h{
+    font-family:'Cinzel', serif;
+    font-size:15px;
+    color:var(--gold);
+    letter-spacing:.03em;
+    margin:34px 0 14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  h3.sub-h::after{content:""; flex:1; height:1px; background:var(--line-soft);}
+
+  .period-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:14px;
+    margin-bottom:6px;
+  }
+  .period-card{
+    background:var(--panel);
+    border:1px solid var(--line-soft);
+    border-radius:8px;
+    padding:16px 18px;
+  }
+  .period-card .ph{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:10px;
+  }
+  .period-card .ph .name{font-family:'Cinzel', serif; font-weight:700; color:var(--ink); font-size:14.5px;}
+  .period-card .ph .cycles{font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--gold-dim);}
+  .period-card dl{margin:0; font-family:'JetBrains Mono', monospace; font-size:12.5px;}
+  .period-card dl div{display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid var(--line-soft);}
+  .period-card dl div:last-child{border-bottom:none;}
+  .period-card dl dt{color:var(--ink-faint);}
+  .period-card dl dd{margin:0; color:var(--ink); font-weight:600;}
+
+  footer{
+    text-align:center;
+    padding:30px 20px 50px;
+    color:var(--ink-faint);
+    font-size:12px;
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:.03em;
+  }
+
+  @media (max-width:600px){
+    header.hero{padding:48px 16px 32px;}
+    .legend{font-size:11px; gap:8px 14px;}
+    .track-btn{padding:9px 16px; font-size:12px;}
+    .card{padding:20px 16px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">Режим «Контракти»</p>
+  <h1 class="title">Реєстр нагород</h1>
+  <p class="subtitle">Повний перелік нагород за планки й рейтингові місця — особисті та кланові контракти, усі періоди.</p>
+  <div class="rule"></div>
+</header>
+
+<div class="legend">
+  <span><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy">Монета контрактів</span>
+  <span><img class="icon shard" src="https://firstborn-wiki.ru/uploads/res/Universalnye_oskolki.png" alt="Універсальний осколок" loading="lazy">Універсальний осколок</span>
+  <span><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy">Монета срібла</span>
+  <span><img class="icon heroshard" src="https://firstborn-wiki.ru/uploads/res/game-item-191.png" alt="Осколки героя" loading="lazy">Осколки героя</span>
+  <span><img class="icon chest" src="https://firstborn-wiki.ru/uploads/res/game-item-429.png" alt="Ящик розвитку" loading="lazy">Ящик розвитку</span>
+  <span><img class="icon sphere" src="https://lh3.googleusercontent.com/d/1Poetb-VHx8FQgm0vZi1bJacFT89BAJVk" alt="Сфера перших" loading="lazy">Сфера перших</span>
+</div>
+
+<nav class="track-nav">
+  <button class="track-btn active" data-track="personal">Особисті</button>
+  <button class="track-btn" data-track="clan">Кланові</button>
+  <button class="track-btn" data-track="calculator">Калькулятор нагород</button>
+</nav>
+
+<main>
+
+  <!-- ===================== PERSONAL ===================== -->
+  <section class="track-panel active personal" id="track-personal">
+    <div class="dur-tabs">
+      <button class="dur-tab active" data-dur="p4">4 години</button>
+      <button class="dur-tab" data-dur="p8">8 годин</button>
+      <button class="dur-tab" data-dur="p12">12 годин</button>
+      <button class="dur-tab" data-dur="p24">24 години</button>
+      <button class="dur-tab" data-dur="p7d">7 днів</button>
+    </div>
+
+    <!-- 4h -->
+    <div class="dur-panel active" id="p4">
+      <div class="card planks">
+        <div class="card-head"><h2>Планки</h2><span class="meta">поріг рейтингу — 2K очок</span></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Планка</th><th class="num icon-cell"><span class="th-inner"><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy"><small>Контракти</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon shard" src="https://firstborn-wiki.ru/uploads/res/Universalnye_oskolki.png" alt="Універсальний осколок" loading="lazy"><small>Осколок</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy"><small>Срібло</small></span></th></tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td class="num">3</td><td class="num">3</td><td class="num">50</td></tr>
+            <tr><td class="rank">2</td><td class="num">2</td><td class="num">2</td><td class="num">40</td></tr>
+            <tr><td class="rank">3</td><td class="num">2</td><td class="num">1</td><td class="num">30</td></tr>
+            <tr><td class="rank">4</td><td class="num">2</td><td class="num">—</td><td class="num">20</td></tr>
+            <tr><td class="rank">5</td><td class="num">1</td><td class="num">—</td><td class="num">10</td></tr>
+            <tr class="sum"><td>Сума</td><td class="num">10</td><td class="num">6</td><td class="num">150</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card rating">
+        <div class="card-head"><h2>Рейтинг за місце</h2></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Місце</th><th class="num icon-cell"><span class="th-inner"><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy"><small>Контракти</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy"><small>Срібло</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon heroshard" src="https://firstborn-wiki.ru/uploads/res/game-item-191.png" alt="Осколки героя" loading="lazy"><small>Осколки героя</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon chest" src="https://firstborn-wiki.ru/uploads/res/game-item-429.png" alt="Ящик розвитку" loading="lazy"><small>Ящик</small></span></th></tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td class="num">90</td><td class="num">4K</td><td class="num">90</td><td class="num">20</td></tr>
+            <tr><td class="rank">2</td><td class="num">80</td><td class="num">3K</td><td class="num">80</td><td class="num">15</td></tr>
+            <tr><td class="rank">3</td><td class="num">75</td><td class="num">2,5K</td><td class="num">75</td><td class="num">10</td></tr>
+            <tr><td class="rank">4–5</td><td class="num">65</td><td class="num">2K</td><td class="num">65</td><td class="num">9</td></tr>
+            <tr><td class="rank">6–10</td><td class="num">50</td><td class="num">1,5K</td><td class="num">50</td><td class="num">7</td></tr>
+            <tr><td class="rank">11–25</td><td class="num">45</td><td class="num">1K</td><td class="num">45</td><td class="num">5</td></tr>
+            <tr><td class="rank">26–50</td><td class="num">40</td><td class="num">500</td><td class="num">40</td><td class="num">4</td></tr>
+            <tr><td class="rank">51–75</td><td class="num">30</td><td class="num">400</td><td class="num">30</td><td class="num">3</td></tr>
+            <tr><td class="rank">76–100</td><td class="num">25</td><td class="num">350</td><td class="num">25</td><td class="num">2</td></tr>
+            <tr><td class="rank">101–150</td><td class="num">20</td><td class="num">300</td><td class="num">20</td><td class="num">2</td></tr>
+            <tr><td class="rank">151–200</td><td class="num">18</td><td class="num">250</td><td class="num">18</td><td class="num">1</td></tr>
+            <tr><td class="rank">201–300</td><td class="num">15</td><td class="num">200</td><td class="num">15</td><td class="num">1</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- 8h -->
+    <div class="dur-panel" id="p8">
+      <div class="card planks">
+        <div class="card-head"><h2>Планки</h2><span class="meta">поріг рейтингу — 4K очок</span></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Планка</th><th class="num icon-cell"><span class="th-inner"><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy"><small>Контракти</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon shard" src="https://firstborn-wiki.ru/uploads/res/Universalnye_oskolki.png" alt="Універсальний осколок" loading="lazy"><small>Осколок</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy"><small>Срібло</small></span></th></tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td class="num">6</td><td class="num">4</td><td class="num">100</td></tr>
+            <tr><td class="rank">2</td><td class="num">5</td><td class="num">3</td><td class="num">80</td></tr>
+            <tr><td class="rank">3</td><td class="num">4</td><td class="num">2</td><td class="num">60</td></tr>
+            <tr><td class="rank">4</td><td class="num">3</td><td class="num">1</td><td class="num">40</td></tr>
+            <tr><td class="rank">5</td><td class="num">2</td><td class="num">—</td><td class="num">20</td></tr>
+            <tr class="sum"><td>Сума</td><td class="num">20</td><td class="num">10</td><td class="num">300</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card rating">
+        <div class="card-head"><h2>Рейтинг за місце</h2></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Місце</th><th class="num icon-cell"><span class="th-inner"><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy"><small>Контракти</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy"><small>Срібло</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon heroshard" src="https://firstborn-wiki.ru/uploads/res/game-item-191.png" alt="Осколки героя" loading="lazy"><small>Осколки героя</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon chest" src="https://firstborn-wiki.ru/uploads/res/game-item-429.png" alt="Ящик розвитку" loading="lazy"><small>Ящик</small></span></th></tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td class="num">175</td><td class="num">8K</td><td class="num">175</td><td class="num">35</td></tr>
+            <tr><td class="rank">2</td><td class="num">150</td><td class="num">6K</td><td class="num">150</td><td class="num">25</td></tr>
+            <tr><td class="rank">3</td><td class="num">125</td><td class="num">5K</td><td class="num">125</td><td class="num">20</td></tr>
+            <tr><td class="rank">4–5</td><td class="num">100</td><td class="num">4K</td><td class="num">100</td><td class="num">18</td></tr>
+            <tr><td class="rank">6–10</td><td class="num">90</td><td class="num">3K</td><td class="num">90</td><td class="num">15</td></tr>
+            <tr><td class="rank">11–25</td><td class="num">75</td><td class="num">2K</td><td class="num">75</td><td class="num">10</td></tr>
+            <tr><td class="rank">26–50</td><td class="num">60</td><td class="num">1K</td><td class="num">60</td><td class="num">8</td></tr>
+            <tr><td class="rank">51–75</td><td class="num">50</td><td class="num">800</td><td class="num">50</td><td class="num">6</td></tr>
+            <tr><td class="rank">76–100</td><td class="num">45</td><td class="num">700</td><td class="num">45</td><td class="num">5</td></tr>
+            <tr><td class="rank">101–150</td><td class="num">40</td><td class="num">600</td><td class="num">40</td><td class="num">4</td></tr>
+            <tr><td class="rank">151–200</td><td class="num">30</td><td class="num">500</td><td class="num">30</td><td class="num">3</td></tr>
+            <tr><td class="rank">201–300</td><td class="num">25</td><td class="num">400</td><td class="num">25</td><td class="num">2</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- 12h -->
+    <div class="dur-panel" id="p12">
+      <div class="card planks">
+        <div class="card-head"><h2>Планки</h2><span class="meta">поріг рейтингу — 6K очок</span></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Планка</th><th class="num icon-cell"><span class="th-inner"><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy"><small>Контракти</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon shard" src="https://firstborn-wiki.ru/uploads/res/Universalnye_oskolki.png" alt="Універсальний осколок" loading="lazy"><small>Осколок</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy"><small>Срібло</small></span></th></tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td class="num">7</td><td class="num">5</td><td class="num">150</td></tr>
+            <tr><td class="rank">2</td><td class="num">7</td><td class="num">4</td><td class="num">120</td></tr>
+            <tr><td class="rank">3</td><td class="num">6</td><td class="num">3</td><td class="num">90</td></tr>
+            <tr><td class="rank">4</td><td class="num">5</td><td class="num">2</td><td class="num">60</td></tr>
+            <tr><td class="rank">5</td><td class="num">5</td><td class="num">1</td><td class="num">30</td></tr>
+            <tr class="sum"><td>Сума</td><td class="num">30</td><td class="num">15</td><td class="num">450</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card rating">
+        <div class="card-head"><h2>Рейтинг за місце</h2></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Місце</th><th class="num icon-cell"><span class="th-inner"><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy"><small>Контракти</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy"><small>Срібло</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon heroshard" src="https://firstborn-wiki.ru/uploads/res/game-item-191.png" alt="Осколки героя" loading="lazy"><small>Осколки героя</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon chest" src="https://firstborn-wiki.ru/uploads/res/game-item-429.png" alt="Ящик розвитку" loading="lazy"><small>Ящик</small></span></th></tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td class="num">250</td><td class="num">12K</td><td class="num">250</td><td class="num">50</td></tr>
+            <tr><td class="rank">2</td><td class="num">225</td><td class="num">9K</td><td class="num">225</td><td class="num">35</td></tr>
+            <tr><td class="rank">3</td><td class="num">200</td><td class="num">7,5K</td><td class="num">200</td><td class="num">30</td></tr>
+            <tr><td class="rank">4–5</td><td class="num">175</td><td class="num">6K</td><td class="num">175</td><td class="num">25</td></tr>
+            <tr><td class="rank">6–10</td><td class="num">150</td><td class="num">4,5K</td><td class="num">150</td><td class="num">20</td></tr>
+            <tr><td class="rank">11–25</td><td class="num">125</td><td class="num">3K</td><td class="num">125</td><td class="num">15</td></tr>
+            <tr><td class="rank">26–50</td><td class="num">100</td><td class="num">1,5K</td><td class="num">100</td><td class="num">10</td></tr>
+            <tr><td class="rank">51–75</td><td class="num">90</td><td class="num">1,2K</td><td class="num">90</td><td class="num">9</td></tr>
+            <tr><td class="rank">76–100</td><td class="num">75</td><td class="num">1K</td><td class="num">75</td><td class="num">7</td></tr>
+            <tr><td class="rank">101–150</td><td class="num">60</td><td class="num">900</td><td class="num">60</td><td class="num">6</td></tr>
+            <tr><td class="rank">151–200</td><td class="num">50</td><td class="num">750</td><td class="num">50</td><td class="num">5</td></tr>
+            <tr><td class="rank">201–300</td><td class="num">40</td><td class="num">600</td><td class="num">40</td><td class="num">4</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- 24h -->
+    <div class="dur-panel" id="p24">
+      <div class="card planks">
+        <div class="card-head"><h2>Планки</h2><span class="meta">поріг рейтингу — 12K очок</span></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Планка</th><th class="num icon-cell"><span class="th-inner"><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy"><small>Контракти</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon shard" src="https://firstborn-wiki.ru/uploads/res/Universalnye_oskolki.png" alt="Універсальний осколок" loading="lazy"><small>Осколок</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy"><small>Срібло</small></span></th></tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td class="num">14</td><td class="num">6</td><td class="num">300</td></tr>
+            <tr><td class="rank">2</td><td class="num">14</td><td class="num">5</td><td class="num">240</td></tr>
+            <tr><td class="rank">3</td><td class="num">12</td><td class="num">4</td><td class="num">180</td></tr>
+            <tr><td class="rank">4</td><td class="num">10</td><td class="num">3</td><td class="num">120</td></tr>
+            <tr><td class="rank">5</td><td class="num">10</td><td class="num">2</td><td class="num">60</td></tr>
+            <tr class="sum"><td>Сума</td><td class="num">60</td><td class="num">20</td><td class="num">900</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card rating">
+        <div class="card-head"><h2>Рейтинг за місце</h2></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Місце</th><th class="num icon-cell"><span class="th-inner"><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy"><small>Контракти</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy"><small>Срібло</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon heroshard" src="https://firstborn-wiki.ru/uploads/res/game-item-191.png" alt="Осколки героя" loading="lazy"><small>Осколки героя</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon chest" src="https://firstborn-wiki.ru/uploads/res/game-item-429.png" alt="Ящик розвитку" loading="lazy"><small>Ящик</small></span></th></tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td class="num">500</td><td class="num">25K</td><td class="num">500</td><td class="num">100</td></tr>
+            <tr><td class="rank">2</td><td class="num">450</td><td class="num">18K</td><td class="num">450</td><td class="num">70</td></tr>
+            <tr><td class="rank">3</td><td class="num">400</td><td class="num">15K</td><td class="num">400</td><td class="num">55</td></tr>
+            <tr><td class="rank">4–5</td><td class="num">350</td><td class="num">12K</td><td class="num">350</td><td class="num">45</td></tr>
+            <tr><td class="rank">6–10</td><td class="num">300</td><td class="num">9,5K</td><td class="num">300</td><td class="num">35</td></tr>
+            <tr><td class="rank">11–25</td><td class="num">250</td><td class="num">6,5K</td><td class="num">250</td><td class="num">30</td></tr>
+            <tr><td class="rank">26–50</td><td class="num">200</td><td class="num">3,5K</td><td class="num">200</td><td class="num">20</td></tr>
+            <tr><td class="rank">51–75</td><td class="num">175</td><td class="num">3K</td><td class="num">175</td><td class="num">18</td></tr>
+            <tr><td class="rank">76–100</td><td class="num">150</td><td class="num">2K</td><td class="num">150</td><td class="num">15</td></tr>
+            <tr><td class="rank">101–150</td><td class="num">125</td><td class="num">1,8K</td><td class="num">125</td><td class="num">12</td></tr>
+            <tr><td class="rank">151–200</td><td class="num">100</td><td class="num">1,5K</td><td class="num">100</td><td class="num">10</td></tr>
+            <tr><td class="rank">201–300</td><td class="num">90</td><td class="num">1,2K</td><td class="num">90</td><td class="num">7</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- 7d -->
+    <div class="dur-panel" id="p7d">
+      <div class="card planks">
+        <div class="card-head"><h2>Планки</h2><span class="meta">поріг рейтингу — 84K очок</span></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Планка</th><th class="num icon-cell"><span class="th-inner"><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy"><small>Контракти</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon shard" src="https://firstborn-wiki.ru/uploads/res/Universalnye_oskolki.png" alt="Універсальний осколок" loading="lazy"><small>Осколок</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy"><small>Срібло</small></span></th></tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td class="num">200</td><td class="num">15</td><td class="num">2,1K</td></tr>
+            <tr><td class="rank">2</td><td class="num">150</td><td class="num">10</td><td class="num">1,7K</td></tr>
+            <tr><td class="rank">3</td><td class="num">75</td><td class="num">7</td><td class="num">1,2K</td></tr>
+            <tr><td class="rank">4</td><td class="num">50</td><td class="num">5</td><td class="num">900</td></tr>
+            <tr><td class="rank">5</td><td class="num">25</td><td class="num">3</td><td class="num">400</td></tr>
+            <tr class="sum"><td>Сума</td><td class="num">500</td><td class="num">40</td><td class="num">6,3K</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card rating">
+        <div class="card-head"><h2>Рейтинг за місце</h2><span class="meta">єдиний блок з нагородою «Сфера перших»</span></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr>
+            <th>Місце</th>
+            <th class="num icon-cell"><span class="th-inner"><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy"><small>Контракти</small></span></th>
+            <th class="num icon-cell"><span class="th-inner"><img class="icon shard" src="https://firstborn-wiki.ru/uploads/res/Universalnye_oskolki.png" alt="Універсальний осколок" loading="lazy"><small>Осколок</small></span></th>
+            <th class="num icon-cell"><span class="th-inner"><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy"><small>Срібло</small></span></th>
+            <th class="num icon-cell"><span class="th-inner"><img class="icon heroshard" src="https://firstborn-wiki.ru/uploads/res/game-item-191.png" alt="Осколки героя" loading="lazy"><small>Осколки героя</small></span></th>
+            <th class="num icon-cell"><span class="th-inner"><img class="icon chest" src="https://firstborn-wiki.ru/uploads/res/game-item-429.png" alt="Ящик розвитку" loading="lazy"><small>Ящик</small></span></th>
+            <th class="num icon-cell"><span class="th-inner"><img class="icon sphere" src="https://lh3.googleusercontent.com/d/1Poetb-VHx8FQgm0vZi1bJacFT89BAJVk" alt="Сфера перших" loading="lazy"><small>Сфера</small></span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td class="num">3,5K</td><td class="num">200</td><td class="num">170K</td><td class="num">3,5K</td><td class="num">700</td><td class="num">900</td></tr>
+            <tr><td class="rank">2</td><td class="num">3,3K</td><td class="num">175</td><td class="num">130K</td><td class="num">3,3K</td><td class="num">500</td><td class="num">750</td></tr>
+            <tr><td class="rank">3</td><td class="num">3K</td><td class="num">150</td><td class="num">100K</td><td class="num">3K</td><td class="num">400</td><td class="num">650</td></tr>
+            <tr><td class="rank">4–5</td><td class="num">2,5K</td><td class="num">140</td><td class="num">85K</td><td class="num">2,5K</td><td class="num">300</td><td class="num">550</td></tr>
+            <tr><td class="rank">6–10</td><td class="num">2K</td><td class="num">130</td><td class="num">65K</td><td class="num">2K</td><td class="num">250</td><td class="num">450</td></tr>
+            <tr><td class="rank">11–25</td><td class="num">1,8K</td><td class="num">100</td><td class="num">45K</td><td class="num">1,8K</td><td class="num">200</td><td class="num">350</td></tr>
+            <tr><td class="rank">26–50</td><td class="num">1,5K</td><td class="num">75</td><td class="num">25K</td><td class="num">1,5K</td><td class="num">150</td><td class="num">250</td></tr>
+            <tr><td class="rank">51–75</td><td class="num">1,3K</td><td class="num">50</td><td class="num">20K</td><td class="num">1,3K</td><td class="num">125</td><td class="num">200</td></tr>
+            <tr><td class="rank">76–100</td><td class="num">1,2K</td><td class="num">40</td><td class="num">15K</td><td class="num">1,2K</td><td class="num">100</td><td class="num">150</td></tr>
+            <tr><td class="rank">101–150</td><td class="num">1K</td><td class="num">30</td><td class="num">13K</td><td class="num">1K</td><td class="num">80</td><td class="num">100</td></tr>
+            <tr><td class="rank">151–200</td><td class="num">900</td><td class="num">25</td><td class="num">10K</td><td class="num">900</td><td class="num">60</td><td class="num">80</td></tr>
+            <tr><td class="rank">201–300</td><td class="num">800</td><td class="num">22</td><td class="num">8K</td><td class="num">800</td><td class="num">50</td><td class="num">50</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CLAN ===================== -->
+  <section class="track-panel clan" id="track-clan">
+    <div class="dur-tabs">
+      <button class="dur-tab active" data-dur="c24">24 години</button>
+      <button class="dur-tab" data-dur="c7d">7 днів</button>
+    </div>
+
+    <!-- clan 24h -->
+    <div class="dur-panel active" id="c24">
+      <div class="card planks">
+        <div class="card-head"><h2>Планки</h2><span class="meta">поріг рейтингу — 600K очок</span></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Планка</th><th class="num icon-cell"><span class="th-inner"><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy"><small>Контракти</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon shard" src="https://firstborn-wiki.ru/uploads/res/Universalnye_oskolki.png" alt="Універсальний осколок" loading="lazy"><small>Осколок</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy"><small>Срібло</small></span></th></tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td class="num">3</td><td class="num">3</td><td class="num">50</td></tr>
+            <tr><td class="rank">2</td><td class="num">2</td><td class="num">2</td><td class="num">40</td></tr>
+            <tr><td class="rank">3</td><td class="num">2</td><td class="num">1</td><td class="num">30</td></tr>
+            <tr><td class="rank">4</td><td class="num">2</td><td class="num">—</td><td class="num">20</td></tr>
+            <tr><td class="rank">5</td><td class="num">1</td><td class="num">—</td><td class="num">10</td></tr>
+            <tr class="sum"><td>Сума</td><td class="num">10</td><td class="num">6</td><td class="num">150</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card rating">
+        <div class="card-head"><h2>Рейтинг за місце</h2><span class="meta">без «Осколків героя»</span></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Місце</th><th class="num icon-cell"><span class="th-inner"><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy"><small>Контракти</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy"><small>Срібло</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon chest" src="https://firstborn-wiki.ru/uploads/res/game-item-429.png" alt="Ящик розвитку" loading="lazy"><small>Ящик</small></span></th></tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td class="num">90</td><td class="num">4K</td><td class="num">20</td></tr>
+            <tr><td class="rank">2</td><td class="num">80</td><td class="num">3K</td><td class="num">15</td></tr>
+            <tr><td class="rank">3</td><td class="num">75</td><td class="num">2,5K</td><td class="num">10</td></tr>
+            <tr><td class="rank">4–5</td><td class="num">65</td><td class="num">2K</td><td class="num">9</td></tr>
+            <tr><td class="rank">6–10</td><td class="num">50</td><td class="num">1,5K</td><td class="num">7</td></tr>
+            <tr><td class="rank">11–25</td><td class="num">45</td><td class="num">1K</td><td class="num">5</td></tr>
+            <tr><td class="rank">26–50</td><td class="num">40</td><td class="num">500</td><td class="num">4</td></tr>
+            <tr><td class="rank">51–75</td><td class="num">30</td><td class="num">400</td><td class="num">3</td></tr>
+            <tr><td class="rank">76–100</td><td class="num">25</td><td class="num">350</td><td class="num">2</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- clan 7d -->
+    <div class="dur-panel" id="c7d">
+      <div class="card planks">
+        <div class="card-head"><h2>Планки</h2><span class="meta">поріг рейтингу — 6M очок</span></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Планка</th><th class="num icon-cell"><span class="th-inner"><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy"><small>Контракти</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon shard" src="https://firstborn-wiki.ru/uploads/res/Universalnye_oskolki.png" alt="Універсальний осколок" loading="lazy"><small>Осколок</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy"><small>Срібло</small></span></th></tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td class="num">14</td><td class="num">6</td><td class="num">300</td></tr>
+            <tr><td class="rank">2</td><td class="num">14</td><td class="num">5</td><td class="num">240</td></tr>
+            <tr><td class="rank">3</td><td class="num">12</td><td class="num">4</td><td class="num">180</td></tr>
+            <tr><td class="rank">4</td><td class="num">10</td><td class="num">3</td><td class="num">120</td></tr>
+            <tr><td class="rank">5</td><td class="num">10</td><td class="num">2</td><td class="num">60</td></tr>
+            <tr class="sum"><td>Сума</td><td class="num">60</td><td class="num">20</td><td class="num">900</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card rating">
+        <div class="card-head"><h2>Рейтинг за місце</h2></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Місце</th><th class="num icon-cell"><span class="th-inner"><img class="icon contracts" src="https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png" alt="Монета контрактів" loading="lazy"><small>Контракти</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon shard" src="https://firstborn-wiki.ru/uploads/res/Universalnye_oskolki.png" alt="Універсальний осколок" loading="lazy"><small>Осколок</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon silver" src="https://firstborn-wiki.ru/uploads/res/Serebro.png" alt="Монета срібла" loading="lazy"><small>Срібло</small></span></th><th class="num icon-cell"><span class="th-inner"><img class="icon chest" src="https://firstborn-wiki.ru/uploads/res/game-item-429.png" alt="Ящик розвитку" loading="lazy"><small>Ящик</small></span></th></tr></thead>
+          <tbody>
+            <tr><td class="rank">1</td><td class="num">500</td><td class="num">30</td><td class="num">25K</td><td class="num">100</td></tr>
+            <tr><td class="rank">2</td><td class="num">450</td><td class="num">25</td><td class="num">18K</td><td class="num">70</td></tr>
+            <tr><td class="rank">3</td><td class="num">400</td><td class="num">22</td><td class="num">15K</td><td class="num">55</td></tr>
+            <tr><td class="rank">4–5</td><td class="num">350</td><td class="num">20</td><td class="num">12K</td><td class="num">45</td></tr>
+            <tr><td class="rank">6–10</td><td class="num">300</td><td class="num">18</td><td class="num">9,5K</td><td class="num">35</td></tr>
+            <tr><td class="rank">11–25</td><td class="num">250</td><td class="num">15</td><td class="num">6,5K</td><td class="num">30</td></tr>
+            <tr><td class="rank">26–50</td><td class="num">200</td><td class="num">13</td><td class="num">3,5K</td><td class="num">20</td></tr>
+            <tr><td class="rank">51–75</td><td class="num">175</td><td class="num">8</td><td class="num">3K</td><td class="num">18</td></tr>
+            <tr><td class="rank">76–100</td><td class="num">150</td><td class="num">5</td><td class="num">2K</td><td class="num">15</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SUMMARY ===================== -->
+  <section class="track-panel" id="track-calculator">
+    <div class="assumption">
+      Обери своє <b>зайняте місце</b> в рейтингу для кожного контракту та познач, чи закриті <b>всі планки</b>. Розрахунок за добу й за тиждень оновлюється одразу.
+    </div>
+
+    <div class="calc-toolbar">
+      <button type="button" id="calc-reset" class="calc-reset-btn">↺ Скинути (не брав участь)</button>
+    </div>
+
+    <h3 class="sub-h">Особисті контракти</h3>
+    <div class="calc-grid" id="calc-personal"></div>
+
+    <h3 class="sub-h">Кланові контракти</h3>
+    <div class="calc-grid" id="calc-clan"></div>
+
+    <div class="grand-total" style="margin-top:28px;">
+      <h2>Разом за добу</h2>
+      <div class="gt-grid" id="calc-day-totals"></div>
+      <p class="note" style="margin-top:16px; border-top:none; padding-top:0;">7‑денні контракти не входять у добовий підсумок — їх не можна завершити швидше ніж за тиждень.</p>
+    </div>
+
+    <div class="grand-total" style="margin-top:20px;">
+      <h2>🏆 Разом за тиждень</h2>
+      <div class="gt-grid" id="calc-week-totals"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Реєстр нагород · Контракти — складено на основі ігрових скріншотів</footer>
+
+<script>
+  const trackBtns = document.querySelectorAll('.track-btn');
+  const trackPanels = {
+    personal: document.getElementById('track-personal'),
+    clan: document.getElementById('track-clan'),
+    calculator: document.getElementById('track-calculator'),
+  };
+  trackBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      trackBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      Object.values(trackPanels).forEach(p=>p.classList.remove('active'));
+      trackPanels[btn.dataset.track].classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+
+  document.querySelectorAll('.track-panel').forEach(panel=>{
+    const durTabs = panel.querySelectorAll('.dur-tab');
+    if(!durTabs.length) return;
+    durTabs.forEach(tab=>{
+      tab.addEventListener('click', ()=>{
+        durTabs.forEach(t=>t.classList.remove('active'));
+        tab.classList.add('active');
+        panel.querySelectorAll('.dur-panel').forEach(p=>p.classList.remove('active'));
+        document.getElementById(tab.dataset.dur).classList.add('active');
+      });
+    });
+  });
+
+  // ===================== REWARD CALCULATOR =====================
+  const ICONS = {
+    contracts:  'https://firstborn-wiki.ru/uploads/res/Moneta_kontraktov.png',
+    shard:      'https://firstborn-wiki.ru/uploads/res/Universalnye_oskolki.png',
+    silver:     'https://firstborn-wiki.ru/uploads/res/Serebro.png',
+    heroshard:  'https://firstborn-wiki.ru/uploads/res/game-item-191.png',
+    chest:      'https://firstborn-wiki.ru/uploads/res/game-item-429.png',
+    sphere:     'https://lh3.googleusercontent.com/d/1Poetb-VHx8FQgm0vZi1bJacFT89BAJVk',
+  };
+  const REWARD_ORDER = ['contracts','shard','silver','heroshard','chest','sphere'];
+  const REWARD_LABEL = {
+    contracts:'Монета контрактів', shard:'Універсальний осколок', silver:'Монета срібла',
+    heroshard:'Осколки героя', chest:'Ящик розвитку', sphere:'Сфера перших',
+  };
+
+  const PLACES_STD = ['1','2','3','4-5','6-10','11-25','26-50','51-75','76-100','101-150','151-200','201-300'];
+  const PLACES_CLAN24 = ['1','2','3','4-5','6-10','11-25','26-50','51-75','76-100'];
+  const PLACE_LABEL = p => p==='1'?'1-е місце':p==='2'?'2-е місце':p==='3'?'3-є місце':`${p}-і місця`;
+
+  const CONTRACTS = [
+    {
+      id:'p4', group:'personal', name:'Особисті · 4 години', cyclesDay:6, cyclesWeek:42,
+      planks:{contracts:10, shard:6, silver:150},
+      places: PLACES_STD,
+      rating:{
+        '1':{contracts:90, silver:4000, heroshard:90, chest:20},
+        '2':{contracts:80, silver:3000, heroshard:80, chest:15},
+        '3':{contracts:75, silver:2500, heroshard:75, chest:10},
+        '4-5':{contracts:65, silver:2000, heroshard:65, chest:9},
+        '6-10':{contracts:50, silver:1500, heroshard:50, chest:7},
+        '11-25':{contracts:45, silver:1000, heroshard:45, chest:5},
+        '26-50':{contracts:40, silver:500, heroshard:40, chest:4},
+        '51-75':{contracts:30, silver:400, heroshard:30, chest:3},
+        '76-100':{contracts:25, silver:350, heroshard:25, chest:2},
+        '101-150':{contracts:20, silver:300, heroshard:20, chest:2},
+        '151-200':{contracts:18, silver:250, heroshard:18, chest:1},
+        '201-300':{contracts:15, silver:200, heroshard:15, chest:1},
+      }
+    },
+    {
+      id:'p8', group:'personal', name:'Особисті · 8 годин', cyclesDay:3, cyclesWeek:21,
+      planks:{contracts:20, shard:10, silver:300},
+      places: PLACES_STD,
+      rating:{
+        '1':{contracts:175, silver:8000, heroshard:175, chest:35},
+        '2':{contracts:150, silver:6000, heroshard:150, chest:25},
+        '3':{contracts:125, silver:5000, heroshard:125, chest:20},
+        '4-5':{contracts:100, silver:4000, heroshard:100, chest:18},
+        '6-10':{contracts:90, silver:3000, heroshard:90, chest:15},
+        '11-25':{contracts:75, silver:2000, heroshard:75, chest:10},
+        '26-50':{contracts:60, silver:1000, heroshard:60, chest:8},
+        '51-75':{contracts:50, silver:800, heroshard:50, chest:6},
+        '76-100':{contracts:45, silver:700, heroshard:45, chest:5},
+        '101-150':{contracts:40, silver:600, heroshard:40, chest:4},
+        '151-200':{contracts:30, silver:500, heroshard:30, chest:3},
+        '201-300':{contracts:25, silver:400, heroshard:25, chest:2},
+      }
+    },
+    {
+      id:'p12', group:'personal', name:'Особисті · 12 годин', cyclesDay:2, cyclesWeek:14,
+      planks:{contracts:30, shard:15, silver:450},
+      places: PLACES_STD,
+      rating:{
+        '1':{contracts:250, silver:12000, heroshard:250, chest:50},
+        '2':{contracts:225, silver:9000, heroshard:225, chest:35},
+        '3':{contracts:200, silver:7500, heroshard:200, chest:30},
+        '4-5':{contracts:175, silver:6000, heroshard:175, chest:25},
+        '6-10':{contracts:150, silver:4500, heroshard:150, chest:20},
+        '11-25':{contracts:125, silver:3000, heroshard:125, chest:15},
+        '26-50':{contracts:100, silver:1500, heroshard:100, chest:10},
+        '51-75':{contracts:90, silver:1200, heroshard:90, chest:9},
+        '76-100':{contracts:75, silver:1000, heroshard:75, chest:7},
+        '101-150':{contracts:60, silver:900, heroshard:60, chest:6},
+        '151-200':{contracts:50, silver:750, heroshard:50, chest:5},
+        '201-300':{contracts:40, silver:600, heroshard:40, chest:4},
+      }
+    },
+    {
+      id:'p24', group:'personal', name:'Особисті · 24 години', cyclesDay:1, cyclesWeek:7,
+      planks:{contracts:60, shard:20, silver:900},
+      places: PLACES_STD,
+      rating:{
+        '1':{contracts:500, silver:25000, heroshard:500, chest:100},
+        '2':{contracts:450, silver:18000, heroshard:450, chest:70},
+        '3':{contracts:400, silver:15000, heroshard:400, chest:55},
+        '4-5':{contracts:350, silver:12000, heroshard:350, chest:45},
+        '6-10':{contracts:300, silver:9500, heroshard:300, chest:35},
+        '11-25':{contracts:250, silver:6500, heroshard:250, chest:30},
+        '26-50':{contracts:200, silver:3500, heroshard:200, chest:20},
+        '51-75':{contracts:175, silver:3000, heroshard:175, chest:18},
+        '76-100':{contracts:150, silver:2000, heroshard:150, chest:15},
+        '101-150':{contracts:125, silver:1800, heroshard:125, chest:12},
+        '151-200':{contracts:100, silver:1500, heroshard:100, chest:10},
+        '201-300':{contracts:90, silver:1200, heroshard:90, chest:7},
+      }
+    },
+    {
+      id:'p7d', group:'personal', name:'Особисті · 7 днів', cyclesDay:0, cyclesWeek:1,
+      planks:{contracts:500, shard:40, silver:6300},
+      places: PLACES_STD,
+      rating:{
+        '1':{contracts:3500, shard:200, silver:170000, heroshard:3500, chest:700, sphere:900},
+        '2':{contracts:3300, shard:175, silver:130000, heroshard:3300, chest:500, sphere:750},
+        '3':{contracts:3000, shard:150, silver:100000, heroshard:3000, chest:400, sphere:650},
+        '4-5':{contracts:2500, shard:140, silver:85000, heroshard:2500, chest:300, sphere:550},
+        '6-10':{contracts:2000, shard:130, silver:65000, heroshard:2000, chest:250, sphere:450},
+        '11-25':{contracts:1800, shard:100, silver:45000, heroshard:1800, chest:200, sphere:350},
+        '26-50':{contracts:1500, shard:75, silver:25000, heroshard:1500, chest:150, sphere:250},
+        '51-75':{contracts:1300, shard:50, silver:20000, heroshard:1300, chest:125, sphere:200},
+        '76-100':{contracts:1200, shard:40, silver:15000, heroshard:1200, chest:100, sphere:150},
+        '101-150':{contracts:1000, shard:30, silver:13000, heroshard:1000, chest:80, sphere:100},
+        '151-200':{contracts:900, shard:25, silver:10000, heroshard:900, chest:60, sphere:80},
+        '201-300':{contracts:800, shard:22, silver:8000, heroshard:800, chest:50, sphere:50},
+      }
+    },
+    {
+      id:'c24', group:'clan', name:'Кланові · 24 години', cyclesDay:1, cyclesWeek:7,
+      planks:{contracts:10, shard:6, silver:150},
+      places: PLACES_CLAN24,
+      rating:{
+        '1':{contracts:90, silver:4000, chest:20},
+        '2':{contracts:80, silver:3000, chest:15},
+        '3':{contracts:75, silver:2500, chest:10},
+        '4-5':{contracts:65, silver:2000, chest:9},
+        '6-10':{contracts:50, silver:1500, chest:7},
+        '11-25':{contracts:45, silver:1000, chest:5},
+        '26-50':{contracts:40, silver:500, chest:4},
+        '51-75':{contracts:30, silver:400, chest:3},
+        '76-100':{contracts:25, silver:350, chest:2},
+      }
+    },
+    {
+      id:'c7d', group:'clan', name:'Кланові · 7 днів', cyclesDay:0, cyclesWeek:1,
+      planks:{contracts:60, shard:20, silver:900},
+      places: PLACES_CLAN24,
+      rating:{
+        '1':{contracts:500, shard:30, silver:25000, chest:100},
+        '2':{contracts:450, shard:25, silver:18000, chest:70},
+        '3':{contracts:400, shard:22, silver:15000, chest:55},
+        '4-5':{contracts:350, shard:20, silver:12000, chest:45},
+        '6-10':{contracts:300, shard:18, silver:9500, chest:35},
+        '11-25':{contracts:250, shard:15, silver:6500, chest:30},
+        '26-50':{contracts:200, shard:13, silver:3500, chest:20},
+        '51-75':{contracts:175, shard:8, silver:3000, chest:18},
+        '76-100':{contracts:150, shard:5, silver:2000, chest:15},
+      }
+    },
+  ];
+
+  function fmt(n){
+    if(!n) return '0';
+    return n.toLocaleString('uk-UA');
+  }
+
+  function buildCalcCard(c){
+    const wrap = document.createElement('div');
+    wrap.className = 'calc-card';
+    wrap.dataset.id = c.id;
+
+    const cyclesLabel = c.cyclesDay > 0
+      ? `${c.cyclesDay}×/добу · ${c.cyclesWeek}×/тиждень`
+      : `1×/тиждень`;
+
+    const placeOptions = ['<option value="none">— не брав участь —</option>']
+      .concat(c.places.map(p => `<option value="${p}">${PLACE_LABEL(p)}</option>`))
+      .join('');
+
+    wrap.innerHTML = `
+      <div class="ph"><span class="name">${c.name}</span><span class="cycles">${cyclesLabel}</span></div>
+      <div class="calc-field">
+        <label class="calc-checkbox">
+          <input type="checkbox" class="calc-planks">
+          Усі планки закриті
+        </label>
+      </div>
+      <div class="calc-field">
+        <label class="field-lbl">Зайняте місце в рейтингу</label>
+        <select class="calc-place">${placeOptions}</select>
+      </div>
+      <div class="calc-card-preview"></div>
+    `;
+    wrap.querySelector('.calc-place').value = 'none';
+    return wrap;
+  }
+
+  const personalMount = document.getElementById('calc-personal');
+  const clanMount = document.getElementById('calc-clan');
+  CONTRACTS.forEach(c=>{
+    const card = buildCalcCard(c);
+    (c.group === 'personal' ? personalMount : clanMount).appendChild(card);
+    card.querySelector('.calc-planks').addEventListener('change', runCalculator);
+    card.querySelector('.calc-place').addEventListener('change', runCalculator);
+  });
+
+  document.getElementById('calc-reset').addEventListener('click', ()=>{
+    document.querySelectorAll('.calc-card').forEach(card=>{
+      card.querySelector('.calc-planks').checked = false;
+      card.querySelector('.calc-place').value = 'none';
+    });
+    runCalculator();
+  });
+
+  function emptyTotals(){
+    const t = {};
+    REWARD_ORDER.forEach(k=>t[k]=0);
+    return t;
+  }
+  function addInto(target, source, mult){
+    REWARD_ORDER.forEach(k=>{ if(source[k]) target[k] += source[k]*mult; });
+  }
+
+  function renderTotals(mountId, totals){
+    const mount = document.getElementById(mountId);
+    mount.innerHTML = REWARD_ORDER.map(k=>`
+      <div class="gt-item">
+        <div class="lbl"><img class="icon" src="${ICONS[k]}" alt="${REWARD_LABEL[k]}" loading="lazy">${REWARD_LABEL[k]}</div>
+        <div class="val">${fmt(totals[k])}</div>
+      </div>
+    `).join('');
+  }
+
+  function runCalculator(){
+    const dayTotals = emptyTotals();
+    const weekTotals = emptyTotals();
+
+    CONTRACTS.forEach(c=>{
+      const card = document.querySelector(`.calc-card[data-id="${c.id}"]`);
+      if(!card) return;
+      const planksOn = card.querySelector('.calc-planks').checked;
+      const place = card.querySelector('.calc-place').value;
+
+      const perCycle = emptyTotals();
+      if(planksOn) addInto(perCycle, c.planks, 1);
+      if(place !== 'none' && c.rating[place]) addInto(perCycle, c.rating[place], 1);
+
+      if(c.cyclesDay > 0) addInto(dayTotals, perCycle, c.cyclesDay);
+      addInto(weekTotals, perCycle, c.cyclesWeek);
+
+      const preview = card.querySelector('.calc-card-preview');
+      const parts = REWARD_ORDER
+        .filter(k=>perCycle[k] > 0)
+        .map(k=>`<span><img class="icon" src="${ICONS[k]}" alt="">×1 цикл: <b>${fmt(perCycle[k])}</b></span>`);
+      preview.innerHTML = parts.length ? parts.join('') : '<span>Без нагород за цей цикл</span>';
+    });
+
+    renderTotals('calc-day-totals', dayTotals);
+    renderTotals('calc-week-totals', weekTotals);
+  }
+
+  runCalculator();
+</script>
+
+</body>
+</html>

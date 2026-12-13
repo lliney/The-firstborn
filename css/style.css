@@ -85,3 +85,121 @@ button, a, select {
     animation: fadeIn 0.3s ease-in-out forwards;
 }
 
+
+/* ===== Реєстр нагород та контрактів (з fishborn/index1.html) ===== */
+.rw-icon{
+  width:22px; height:22px;
+  object-fit:contain;
+  border-radius:5px;
+  border:1px solid #30363d;
+  background:#21262d;
+  vertical-align:middle;
+  flex-shrink:0;
+}
+.legend .rw-icon{ width:20px; height:20px; margin-right:4px; }
+
+.rew-subnav{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+.rew-subnav button{
+  background:#161b22; color:#8b949e; border:1px solid #30363d;
+  border-radius:6px; padding:9px 16px; font-size:13.5px; font-weight:600; cursor:pointer;
+}
+.rew-subnav button.active{ border-color:#f0b429; color:#f0b429; background:#1c2128; }
+.rew-panel{ display:none; }
+.rew-panel.active{ display:block; }
+
+.dur-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+.dur-tab{
+  background:#0d1117; color:#8b949e; border:1px solid #30363d;
+  border-radius:20px; padding:7px 15px; font-size:13px; cursor:pointer;
+}
+.dur-tab.active{ background:#0d3a5c; border-color:#1f6feb; color:#4db8ff; }
+.dur-panel{ display:none; }
+.dur-panel.active{ display:block; }
+
+.rw-card{
+  background:#161b22; border:1px solid #30363d; border-radius:8px;
+  padding:16px 18px 12px; margin-bottom:20px;
+}
+.rw-card-head{
+  display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px 14px;
+  margin-bottom:12px;
+}
+.rw-card-head h4{ margin:0; color:#e6edf3; font-size:15px; }
+.rw-card-head .meta{ color:#f0b429; font-size:11.5px; }
+
+.rw-table{ border-collapse: collapse; width:100%; margin-bottom:10px; background:#161b22; }
+.rw-table th, .rw-table td{ border:1px solid #30363d; padding:8px 10px; text-align:left; vertical-align:middle; font-size:14px; }
+.rw-table th{ background:#21262d; color:#f0b429; position:sticky; top:0; cursor:pointer; user-select:none; white-space:nowrap; }
+.rw-table th.rw-th{ text-align:right; }
+.rw-table th.rw-th .th-stack{
+  display:inline-flex; flex-direction:column; align-items:flex-end; gap:4px;
+}
+.rw-table th.rw-th .th-stack small{ font-size:10.5px; color:#8b949e; text-transform:none; }
+.rw-table td.num{ text-align:right; color:#c9d1d9; }
+.rw-table td.num .mobile-label{ display:none; }
+.rw-table td.rank{ color:#e6edf3; font-weight:700; }
+.rw-table tr.sum td{ background:#12281f; color:#3fb950; font-weight:700; border-top:1px solid #3fb950; }
+
+
+
+.assumption{
+  background:#161b22; border:1px solid #f0b429; border-radius:8px;
+  padding:14px 18px; margin-bottom:20px; font-size:13.5px; color:#c9d1d9; line-height:1.55;
+}
+.assumption b{ color:#f0b429; }
+
+.calc-toolbar{ display:flex; justify-content:flex-end; margin-bottom:10px; }
+.calc-reset-btn{
+  background:#161b22; color:#8b949e; border:1px solid #30363d;
+  border-radius:20px; padding:8px 16px; font-size:12.5px; cursor:pointer;
+}
+.calc-reset-btn:hover{ border-color:#f0b429; color:#f0b429; }
+
+.calc-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-bottom:8px; }
+.calc-card{ background:#161b22; border:1px solid #30363d; border-radius:8px; padding:16px 18px 16px; }
+.calc-card .ph{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; }
+.calc-card .ph .name{ color:#e6edf3; font-weight:700; font-size:14px; }
+.calc-card .ph .cycles{ color:#f0b429; font-size:10.5px; }
+.calc-field{ margin-bottom:12px; }
+.calc-field:last-child{ margin-bottom:0; }
+.calc-field label.field-lbl{ display:block; font-size:11px; color:#8b949e; text-transform:uppercase; margin-bottom:6px; }
+.calc-field select{ width:100%; background:#0d1117; border:1px solid #30363d; color:#e6edf3; font-size:13px; padding:8px 10px; border-radius:6px; }
+.calc-checkbox{ display:flex; align-items:center; gap:8px; font-size:13px; color:#c9d1d9; cursor:pointer; }
+.calc-checkbox input{ width:15px; height:15px; accent-color:#f0b429; cursor:pointer; }
+.calc-card-preview{ margin-top:12px; padding-top:10px; border-top:1px dashed #30363d; display:flex; flex-wrap:wrap; gap:7px 14px; font-size:11.5px; color:#8b949e; }
+.calc-card-preview span{ display:inline-flex; align-items:center; gap:5px; }
+.calc-card-preview .rw-icon{ width:16px; height:16px; }
+.calc-card-preview b{ color:#e6edf3; }
+
+.grand-total{
+  background:#161b22; border:1px solid #f0b429; border-radius:8px; padding:20px 18px; margin-top:12px;
+}
+.grand-total h3{ color:#f0b429; font-size:16px; margin:0 0 14px; }
+.gt-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.gt-item{ background:#0d1117; border:1px solid #30363d; border-radius:6px; padding:12px 14px; }
+.gt-item .lbl{ display:flex; align-items:center; gap:7px; font-size:11px; color:#8b949e; text-transform:uppercase; margin-bottom:6px; }
+.gt-item .val{ color:#f0b429; font-size:21px; font-weight:700; }
+
+.legend{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:10px 22px;
+  padding:16px 20px; max-width:900px; margin:0 auto 16px;
+  font-size:13px; color:#8b949e; background:#161b22; border:1px solid #30363d; border-radius:8px;
+}
+.legend span{ display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+
+@media (max-width: 640px) {
+  .rw-table, .rw-table thead, .rw-table tbody, .rw-table th, .rw-table tr, .rw-table td { display:block; }
+  .rw-table thead{ display:none; }
+  .tbl-wrap{ overflow-x:visible; }
+  .rw-table tr{
+    border:1px solid #30363d; border-radius:8px; margin-bottom:8px; padding:10px 12px; background:#161b22;
+  }
+  .rw-table tr.sum{ border-color:#3fb950; }
+  .rw-table td{ border:none; padding:3px 0; display:flex; justify-content:space-between; align-items:center; font-size:13px; }
+  .rw-table td.rank{ font-size:15px; color:#f0b429; border-bottom:1px solid #30363d; padding-bottom:6px; margin-bottom:4px; }
+  .rw-table td.num{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .rw-table td.num .mobile-label{ display:flex; align-items:center; gap:7px; color:#8b949e; font-size:12.5px; }
+  .rw-table td.num .mobile-label .rw-icon{ width:20px; height:20px; }
+  .rw-table td.num .cell-value{ color:#e6edf3; font-weight:600; font-size:14px; }
+  .rw-table tr.sum td.num .cell-value{ color:#3fb950; }
+}

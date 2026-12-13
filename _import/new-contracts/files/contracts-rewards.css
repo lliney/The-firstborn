@@ -1,0 +1,255 @@
+/**
+ * Вкладка «Контракти»: нагороди. Усі правила під #cr-root (або з префіксом cr-),
+ * тегових глобальних селекторів немає, тож стилі не конфліктують з css/style.css,
+ * css/items.css і css/tailwind.css. Підключати ПІСЛЯ css/tailwind.css.
+ * Розміри в rem, тому кнопки A−/A/A+ масштабують усе. Мінімум тексту 12px.
+ */
+#cr-root {
+  --cr-surface: #1e293b;      /* slate-800 */
+  --cr-surface-2: #0f172a;    /* slate-900 */
+  --cr-border: #334155;       /* slate-700 */
+  --cr-text: #e2e8f0;         /* slate-200 */
+  --cr-muted: #94a3b8;        /* slate-400 */
+  --cr-accent: #34d399;       /* emerald-400 */
+  --cr-accent-bg: rgba(16, 185, 129, 0.15);
+  --cr-gold: #fbbf24;         /* amber-400 */
+  color: var(--cr-text);
+}
+
+#cr-root [hidden] { display: none !important; }
+
+/* ---------- Іконки ---------- */
+#cr-root .cr-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  object-fit: contain;
+  vertical-align: middle;
+  border: 1px solid var(--cr-border);
+  border-radius: 0.3125rem;
+  background: var(--cr-surface-2);
+}
+
+/* ---------- Легенда ---------- */
+#cr-root .cr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+  color: var(--cr-muted);
+}
+#cr-root .cr-legend span { display: inline-flex; align-items: center; gap: 0.375rem; }
+
+/* ---------- Кнопки й вкладки ---------- */
+#cr-root .cr-btn,
+#cr-root .cr-tab {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--cr-border);
+  background: var(--cr-surface);
+  color: var(--cr-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#cr-root .cr-btn { border-radius: 0.5rem; }
+#cr-root .cr-tab { border-radius: 999px; background: var(--cr-surface-2); }
+
+#cr-root .cr-btn[aria-pressed="true"],
+#cr-root .cr-tab[aria-pressed="true"] {
+  border-color: var(--cr-accent);
+  background: var(--cr-accent-bg);
+  color: var(--cr-accent);
+}
+#cr-root .cr-btn:focus-visible,
+#cr-root .cr-tab:focus-visible,
+#cr-root .cr-select:focus-visible,
+#cr-root .cr-check input:focus-visible {
+  outline: 2px solid var(--cr-accent);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  #cr-root .cr-btn:hover,
+  #cr-root .cr-tab:hover { border-color: var(--cr-accent); color: var(--cr-text); }
+}
+
+#cr-root .cr-subnav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+#cr-root .cr-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+
+/* ---------- Картки ---------- */
+#cr-root .cr-card {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.125rem 0.75rem;
+  border: 1px solid var(--cr-border);
+  border-radius: 0.75rem;
+  background: var(--cr-surface);
+}
+#cr-root .cr-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.375rem 0.875rem;
+  margin-bottom: 0.75rem;
+}
+#cr-root .cr-card-head h4 { margin: 0; font-size: 1rem; font-weight: 700; color: #fff; }
+#cr-root .cr-meta { font-size: 0.8125rem; color: var(--cr-gold); }
+
+/* ---------- Таблиці ---------- */
+#cr-root .cr-tbl-wrap { overflow-x: auto; }
+#cr-root .cr-table { width: 100%; border-collapse: collapse; }
+#cr-root .cr-table th,
+#cr-root .cr-table td {
+  padding: 0.5rem 0.625rem;
+  border-bottom: 1px solid var(--cr-border);
+  font-size: 0.875rem;
+  vertical-align: middle;
+}
+#cr-root .cr-table th { text-align: left; font-weight: 600; color: var(--cr-muted); }
+#cr-root .cr-table th.cr-th { text-align: right; }
+#cr-root .cr-th-stack { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; }
+#cr-root .cr-th-stack small { font-size: 0.75rem; color: var(--cr-muted); }
+#cr-root .cr-table td.cr-num { text-align: right; font-variant-numeric: tabular-nums; }
+#cr-root .cr-table .cr-mobile-label { display: none; }
+#cr-root .cr-table td.cr-rank { font-weight: 700; color: #fff; }
+#cr-root .cr-table tr.cr-sum td {
+  background: rgba(16, 185, 129, 0.12);
+  border-top: 1px solid var(--cr-accent);
+  color: var(--cr-accent);
+  font-weight: 700;
+}
+@media (hover: hover) {
+  #cr-root .cr-table tbody tr:hover td { background: rgba(148, 163, 184, 0.08); }
+}
+
+/* ---------- Калькулятор ---------- */
+#cr-root .cr-assumption {
+  margin-bottom: 1.25rem;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid var(--cr-gold);
+  border-radius: 0.75rem;
+  background: var(--cr-surface);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--cr-text);
+}
+#cr-root .cr-assumption b { color: var(--cr-gold); }
+#cr-root .cr-toolbar { display: flex; justify-content: flex-end; margin-bottom: 0.625rem; }
+#cr-root .cr-btn--ghost { border-radius: 999px; }
+#cr-root .cr-subhead {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cr-accent);
+}
+#cr-root .cr-subhead::after { content: ""; flex: 1; height: 1px; background: var(--cr-border); }
+
+#cr-root .cr-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+#cr-root .cr-calc-card {
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--cr-border);
+  border-radius: 0.75rem;
+  background: var(--cr-surface);
+  min-width: 0;
+}
+#cr-root .cr-ph { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 0.75rem; margin-bottom: 0.75rem; }
+#cr-root .cr-ph-name { font-weight: 700; color: #fff; }
+#cr-root .cr-ph-cycles { font-size: 0.8125rem; color: var(--cr-gold); }
+#cr-root .cr-field { margin-top: 0.5rem; }
+#cr-root .cr-field-lbl { display: block; margin-bottom: 0.375rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--cr-muted); }
+#cr-root .cr-select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--cr-border);
+  border-radius: 0.5rem;
+  background: var(--cr-surface-2);
+  color: var(--cr-text);
+  font-size: 1rem;
+}
+#cr-root .cr-check {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+#cr-root .cr-check input { width: 1.375rem; height: 1.375rem; flex-shrink: 0; accent-color: var(--cr-accent); cursor: pointer; }
+#cr-root .cr-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.875rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--cr-border);
+  font-size: 0.8125rem;
+  color: var(--cr-muted);
+}
+#cr-root .cr-preview span { display: inline-flex; align-items: center; gap: 0.375rem; }
+#cr-root .cr-preview .cr-icon { width: 1.25rem; height: 1.25rem; }
+#cr-root .cr-preview b { color: var(--cr-text); font-variant-numeric: tabular-nums; }
+
+/* ---------- Підсумки ---------- */
+#cr-root .cr-grand {
+  margin-top: 1rem;
+  padding: 1.25rem 1.125rem;
+  border: 1px solid var(--cr-gold);
+  border-radius: 0.75rem;
+  background: var(--cr-surface);
+}
+#cr-root .cr-grand h3 { margin: 0 0 0.875rem; font-size: 1.0625rem; font-weight: 700; color: var(--cr-gold); }
+#cr-root .cr-gt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr)); gap: 0.75rem; }
+#cr-root .cr-gt-item { min-width: 0; padding: 0.75rem 0.875rem; border: 1px solid var(--cr-border); border-radius: 0.5rem; background: var(--cr-surface-2); }
+#cr-root .cr-gt-lbl { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.375rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--cr-muted); }
+#cr-root .cr-gt-val { font-size: 1.375rem; font-weight: 700; color: var(--cr-gold); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#cr-root .cr-note { margin: 0.875rem 0 0; font-size: 0.8125rem; font-style: italic; color: var(--cr-muted); }
+
+/* ---------- Телефон: таблиці в картки ---------- */
+@media (max-width: 640px) {
+  #cr-root .cr-table,
+  #cr-root .cr-table thead,
+  #cr-root .cr-table tbody,
+  #cr-root .cr-table tr,
+  #cr-root .cr-table td { display: block; }
+  #cr-root .cr-table thead { display: none; }
+  #cr-root .cr-tbl-wrap { overflow-x: visible; }
+  #cr-root .cr-table tr {
+    margin-bottom: 0.5rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--cr-border);
+    border-radius: 0.5rem;
+    background: var(--cr-surface-2);
+  }
+  #cr-root .cr-table tr.cr-sum { border-color: var(--cr-accent); }
+  #cr-root .cr-table td { padding: 0.1875rem 0; border: none; background: none; }
+  #cr-root .cr-table tr.cr-sum td { background: none; border: none; }
+  #cr-root .cr-table td.cr-rank { margin-bottom: 0.25rem; padding-bottom: 0.375rem; border-bottom: 1px solid var(--cr-border); font-size: 1rem; color: var(--cr-gold); }
+  #cr-root .cr-table td.cr-num { display: flex; justify-content: space-between; align-items: center; gap: 0.625rem; }
+  #cr-root .cr-table .cr-mobile-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: var(--cr-muted); }
+  #cr-root .cr-table .cr-mobile-label .cr-icon { width: 1.25rem; height: 1.25rem; }
+  #cr-root .cr-table .cr-cell-value { font-size: 0.9375rem; font-weight: 600; color: var(--cr-text); }
+  #cr-root .cr-table tr.cr-sum td.cr-num .cr-cell-value { color: var(--cr-accent); }
+  #cr-root .cr-toolbar { justify-content: stretch; }
+  #cr-root .cr-toolbar .cr-btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cr-root * { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,20 @@
+<!--
+  Фрагмент для index.html: вставити ЗАМІСТЬ усього вмісту вкладки "Контракти".
+  Відкриваючий тег <section id="tab-contracts" ...> залишити таким, яким він є в проєкті
+  (класи tab-content hidden space-y-6), змінюється лише те, що всередині.
+-->
+<section id="tab-contracts" class="tab-content hidden space-y-6">
+    <div>
+        <h2 class="text-3xl font-bold text-white">Контракти: нагороди</h2>
+        <p class="text-sm text-slate-400 mt-1">Нагороди за планки та місце в рейтингу, калькулятор нагород за добу й за тиждень</p>
+    </div>
+    <div id="cr-root"></div>
+</section>
+
+<!--
+  Підключення (два рядки):
+  1) у <head>, ПІСЛЯ <link rel="stylesheet" href="css/tailwind.css">:
+     <link rel="stylesheet" href="css/contracts-rewards.css">
+  2) у кінці <body>, безпосередньо ПЕРЕД <script src="js/contracts.js"></script>:
+     <script src="js/data/contracts-rewards-data.js"></script>
+-->
