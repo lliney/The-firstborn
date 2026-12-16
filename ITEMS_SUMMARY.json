@@ -5578,8 +5578,8 @@
     "name": "Принада вудильника",
     "image": "img/res/anglerfish-bait.png",
     "type": "Ресурси",
-    "rarityColor": "#FFFFFF",
-    "rarityName": "Біла (#FFFFFF)",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
     "sources": {
       "droppedInBiomes": [],
       "craftedInRecipes": [
@@ -8158,6 +8158,150 @@
     "type": "Виклик",
     "rarityColor": "#FF0000",
     "rarityName": "Червона (#FF0000)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Преміум уламки",
+    "image": "img/res/premium-oskolki.png",
+    "type": "Ресурси",
+    "rarityColor": "#00BCD4",
+    "rarityName": "Бірюзова (#00BCD4)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Універсальні уламки",
+    "image": "img/res/universalnye-oskolki.png",
+    "type": "Ресурси",
+    "rarityColor": "#00BCD4",
+    "rarityName": "Бірюзова (#00BCD4)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Уламки головного героя",
+    "image": "img/res/oskolki-glavnogo-geroya.png",
+    "type": "Ресурси",
+    "rarityColor": "#FF5405",
+    "rarityName": "Помаранчева (#FF5405)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Сувій майстерності",
+    "image": "img/res/svitok-masterstva.png",
+    "type": "Ресурси",
+    "rarityColor": "#9C27B0",
+    "rarityName": "Фіолетова (#9C27B0)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Зоряна есенція",
+    "image": "img/res/zvyozdnaya-essentsiya.png",
+    "type": "Ресурси",
+    "rarityColor": "#9C27B0",
+    "rarityName": "Фіолетова (#9C27B0)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Камінь пробудження",
+    "image": "img/res/kamen-probuzhdeniya.png",
+    "type": "Ресурси",
+    "rarityColor": "#9C27B0",
+    "rarityName": "Фіолетова (#9C27B0)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Бомба",
+    "image": "img/res/bomba-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#9C27B0",
+    "rarityName": "Фіолетова (#9C27B0)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Пончики",
+    "image": "img/res/ponchiki-1.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя (#0080FF)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Фрагмент забутого атласа",
+    "image": "img/res/fragment-zabytogo-atlasa.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя (#0080FF)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Серце карти",
+    "image": "img/res/serdtse-karty.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя (#0080FF)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Обривок спотвореного пергаменту",
+    "image": "img/res/obryvok-iskazhennogo-pergamenta.png",
+    "type": "Ресурси",
+    "rarityColor": "#0080FF",
+    "rarityName": "Синя (#0080FF)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Незвичайні часи",
+    "image": "img/res/neobychnye-chasy.png",
+    "type": "Ресурси",
+    "rarityColor": "#03C20D",
+    "rarityName": "Зелена (#03C20D)",
     "sources": {
       "droppedInBiomes": [],
       "craftedInRecipes": [],
