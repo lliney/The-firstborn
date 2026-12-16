@@ -3006,8 +3006,8 @@
     "name": "Набір з компасом",
     "image": "img/res/nabor-s-kompasom.png",
     "type": "Скрині",
-    "rarityColor": "#9C27B0",
-    "rarityName": "Фіолетова (#9C27B0)",
+    "rarityColor": "#FED204",
+    "rarityName": "Жовта (#FED204)",
     "sources": {
       "droppedInBiomes": [],
       "craftedInRecipes": [
@@ -8054,6 +8054,114 @@
           "count": "×3"
         }
       ]
+    }
+  },
+  {
+    "name": "Монета контрактів",
+    "image": "img/res/moneta-kontraktov.png",
+    "type": "Валюта",
+    "rarityColor": "#00BCD4",
+    "rarityName": "Бірюзова (#00BCD4)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Монета полювання",
+    "image": "img/res/monety-ohoty.png",
+    "type": "Валюта",
+    "rarityColor": "#00BCD4",
+    "rarityName": "Бірюзова (#00BCD4)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Монета учасника",
+    "image": "img/res/moneta-uchastnika.png",
+    "type": "Валюта",
+    "rarityColor": "#00BCD4",
+    "rarityName": "Бірюзова (#00BCD4)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Золото",
+    "image": "img/res/zoloto-2.png",
+    "type": "Валюта",
+    "rarityColor": "#FF0000",
+    "rarityName": "Червона (#FF0000)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Сфера перших",
+    "image": "img/res/firstborn_sphere.png",
+    "type": "Валюта",
+    "rarityColor": "#FF0000",
+    "rarityName": "Червона (#FF0000)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Скриня розвитку",
+    "image": "img/res/sunduk-razvitiya.png",
+    "type": "Скриня",
+    "rarityColor": "#FF5405",
+    "rarityName": "Помаранчева (#FF5405)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Карта забороненого місця",
+    "image": "img/res/karta-zapretnogo-mesta.png",
+    "type": "Виклик",
+    "rarityColor": "#FF0000",
+    "rarityName": "Червона (#FF0000)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Жива карта",
+    "image": "img/res/zhivaya-karta.png",
+    "type": "Виклик",
+    "rarityColor": "#FF0000",
+    "rarityName": "Червона (#FF0000)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
+    }
+  },
+  {
+    "name": "Спотворена карта",
+    "image": "img/res/obryvok-iskazhennogo-pergamenta.png",
+    "type": "Виклик",
+    "rarityColor": "#FF0000",
+    "rarityName": "Червона (#FF0000)",
+    "sources": {
+      "droppedInBiomes": [],
+      "craftedInRecipes": [],
+      "usedInRecipes": []
     }
   }
 ]
