@@ -75,12 +75,9 @@ class ItemsDataManager {
      * Отримати унікальні кольори рідкості в порядку констант
      */
     getUniqueRarities() {
-        const configRarities = (window.FIRSTBORN_CONFIG && window.FIRSTBORN_CONFIG.RARITIES) || [];
-        const presentRarities = new Set(this.allItems.map(item => item.rarityColor ? item.rarityColor.toUpperCase() : ''));
-        return configRarities
-            .filter(r => presentRarities.has(r.hex.toUpperCase()))
-            .sort((a, b) => a.order - b.order)
-            .map(r => r.hex);
+        const fb = window.FB_RARITIES;
+        if (!fb || !fb.list) return [];
+        return fb.list.map(r => String(r.tier));
     }
 
     /**
@@ -124,8 +121,11 @@ class ItemsDataManager {
             }
 
             // Фільтр рідкості
-            if (rarity && item.rarityColor) {
-                if (item.rarityColor.toUpperCase() !== rarity.toUpperCase()) {
+            if (rarity) {
+                const fb = window.FB_RARITIES;
+                const match = item.rarityColor && fb ? fb.byColor(item.rarityColor) : null;
+                const itemTier = match ? String(match.tier) : '0';
+                if (itemTier !== rarity) {
                     return false;
                 }
             }
@@ -140,30 +140,17 @@ class ItemsDataManager {
      * Сортувати предмети
      */
     sort(field = 'rarity', direction = 'desc') {
-        const normalizeColor = (color) => {
-            return color ? color.toUpperCase() : '#FFFFFF';
-        };
-
-        const rarityWeights = {
-            '#FF0000': 10, // Червона
-            '#FF007F': 9,  // Рожева
-            '#00BCD4': 8,  // Бірюзова
-            '#76FF03': 7,  // Салатова
-            '#FFD700': 6,  // Жовта
-            '#FF8000': 5,  // Помаранчева
-            '#9C27B0': 4,  // Фіолетова
-            '#0080FF': 3,  // Блакитна
-            '#03C20D': 2,  // Зелена
-            '#FFFFFF': 1   // Біла
-        };
-
         this.items.sort((a, b) => {
             if (field === 'rarity') {
-                const colorA = normalizeColor(a.rarityColor);
-                const colorB = normalizeColor(b.rarityColor);
-                const weightA = rarityWeights[colorA] || 0;
-                const weightB = rarityWeights[colorB] || 0;
-                const diff = direction === 'desc' ? weightB - weightA : weightA - weightB;
+                const fb = window.FB_RARITIES;
+                const getTier = (color) => {
+                    if (!color || !fb) return 0;
+                    const match = fb.byColor(color);
+                    return match ? match.tier : 0;
+                };
+                const tierA = getTier(a.rarityColor);
+                const tierB = getTier(b.rarityColor);
+                const diff = direction === 'desc' ? tierB - tierA : tierA - tierB;
                 return diff !== 0 ? diff : a.name.localeCompare(b.name);
             }
 

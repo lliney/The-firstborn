@@ -4,49 +4,44 @@
  * Динамічна генерація карток предметів та фільтрація
  */
 
-function normalizeColor(color) {
-    if (!color) return '#FFFFFF';
-    return color.toUpperCase();
-}
+const warnedColors = new Set();
 
-function getRarityClass(color) {
-    const normalized = normalizeColor(color);
-    const configRarities = (window.FIRSTBORN_CONFIG && window.FIRSTBORN_CONFIG.RARITIES) || [];
-    const found = configRarities.find(r => r.hex.toUpperCase() === normalized);
-    if (found) return found.cssClass;
-    const map = {
-        '#FFFFFF': 'rarity-common',
-        '#03C20D': 'rarity-uncommon',
-        '#0080FF': 'rarity-rare',
-        '#9C27B0': 'rarity-epic',
-        '#FFD700': 'rarity-legendary',
-        '#FF8000': 'rarity-mythic',
-        '#76FF03': 'rarity-unique',
-        '#00BCD4': 'rarity-cyan',
-        '#FF007F': 'rarity-pink',
-        '#FF0000': 'rarity-red'
-    };
-    return map[normalized] || 'rarity-common';
-}
-
-function getRarityName(color) {
-    const normalized = normalizeColor(color);
-    const configRarities = (window.FIRSTBORN_CONFIG && window.FIRSTBORN_CONFIG.RARITIES) || [];
-    const found = configRarities.find(r => r.hex.toUpperCase() === normalized);
-    if (found) return found.label;
-    const map = {
-        '#FFFFFF': 'Звичайна',
-        '#03C20D': 'Незвичайна',
-        '#0080FF': 'Рідкісна',
-        '#9C27B0': 'Епічна',
-        '#FFD700': 'Легендарна',
-        '#FF8000': 'Міфічна',
-        '#76FF03': 'Унікальна',
-        '#00BCD4': 'Бірюзова',
-        '#FF007F': 'Рожева',
-        '#FF0000': 'Червона'
-    };
-    return map[normalized] || 'Невідома';
+function getRarityData(color) {
+    const fb = window.FB_RARITIES;
+    if (!fb) {
+        console.error('window.FB_RARITIES відсутній!');
+        return { tier: 0, className: 'rarity-common', name: 'Невідома рідкість', color: '#64748b' };
+    }
+    const match = color ? fb.byColor(color) : null;
+    if (match) {
+        const classMap = {
+            1: 'rarity-common',
+            2: 'rarity-uncommon',
+            3: 'rarity-rare',
+            4: 'rarity-epic',
+            5: 'rarity-mythic',
+            6: 'rarity-legendary',
+            7: 'rarity-unique',
+            8: 'rarity-cyan',
+            9: 'rarity-pink',
+            10: 'rarity-red'
+        };
+        return {
+            tier: match.tier,
+            className: classMap[match.tier] || 'rarity-common',
+            name: match.colorName ? match.colorName.uk : 'Невідома',
+            color: match.color
+        };
+    } else {
+        if (color) {
+            const norm = color.toUpperCase();
+            if (!warnedColors.has(norm)) {
+                warnedColors.add(norm);
+                console.warn(`Невідомий колір рідкості: ${color}`);
+            }
+        }
+        return { tier: 0, className: 'rarity-common', name: 'Невідома рідкість', color: '#64748b' };
+    }
 }
 
 function getSourceLabel(sourceId) {
@@ -57,7 +52,8 @@ function getSourceLabel(sourceId) {
         'loot': 'Лут з біомів',
         'craft': 'Крафт',
         'both': 'Лут та крафт',
-        'ingredient': 'Лише як інгредієнт'
+        'ingredient': 'Лише як інгредієнт',
+        'none': 'Джерело невідоме'
     };
     return map[sourceId] || '';
 }
@@ -125,9 +121,7 @@ class ItemsUIManager {
         }
 
         items.forEach(item => {
-            const normalizedColor = normalizeColor(item.rarityColor);
-            const rarityClass = getRarityClass(normalizedColor);
-            const rarityName = getRarityName(normalizedColor);
+            const rarityData = getRarityData(item.rarityColor);
             const typeClean = cleanType(item.type);
 
             const sourceId = typeof getItemSourceId === 'function' ? getItemSourceId(item) : 'none';
@@ -138,14 +132,14 @@ class ItemsUIManager {
             const biomesStr = biomesList.join(',');
 
             const card = document.createElement('div');
-            card.className = `item-card ${rarityClass}`;
+            card.className = `item-card ${rarityData.className}`;
             card.setAttribute('data-name', (item.name || '').toLowerCase());
             card.setAttribute('data-type', typeClean);
-            card.setAttribute('data-rarity', normalizedColor);
+            card.setAttribute('data-rarity', String(rarityData.tier));
             card.setAttribute('data-source', sourceId);
             card.setAttribute('data-biomes', biomesStr);
             card.setAttribute('data-craftable', String(sourceId === 'craft' || sourceId === 'both'));
-            card.style.setProperty('--rarity-color', normalizedColor);
+            card.style.setProperty('--rarity-color', rarityData.color);
 
             const iconDiv = document.createElement('div');
             iconDiv.className = 'item-card__icon';
@@ -173,8 +167,8 @@ class ItemsUIManager {
 
             const raritySpan = document.createElement('span');
             raritySpan.className = 'item-card__rarity';
-            raritySpan.style.color = normalizedColor;
-            raritySpan.textContent = rarityName;
+            raritySpan.style.color = rarityData.color;
+            raritySpan.textContent = rarityData.name;
 
             const sourceSpan = document.createElement('span');
             sourceSpan.className = 'item-card__source';
@@ -264,11 +258,20 @@ class ItemsUIManager {
         while (this.rarityFilter.options.length > 1) {
             this.rarityFilter.remove(1);
         }
-        const configRarities = (window.FIRSTBORN_CONFIG && window.FIRSTBORN_CONFIG.RARITIES) || [];
-        configRarities.forEach(r => {
+        const fb = window.FB_RARITIES;
+        if (!fb || !fb.list) {
+            console.error('window.FB_RARITIES відсутній для заповнення фільтра рідкості!');
+            return;
+        }
+        const allItems = this.dataManager ? this.dataManager.getAll() : [];
+        fb.list.forEach(r => {
+            const count = allItems.filter(item => {
+                const match = item.rarityColor ? fb.byColor(item.rarityColor) : null;
+                return match && match.tier === r.tier;
+            }).length;
             const option = document.createElement('option');
-            option.value = r.hex;
-            option.textContent = r.label;
+            option.value = String(r.tier);
+            option.textContent = `${r.colorName.uk} (${count})`;
             this.rarityFilter.appendChild(option);
         });
     }

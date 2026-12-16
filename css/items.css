@@ -236,14 +236,14 @@
 
 /* === Колори рідкості === */
 .rarity-common { --rarity-color: #FFFFFF; --rarity-glow: rgba(255, 255, 255, 0.2); }
-.rarity-uncommon { --rarity-color: #03c20d; --rarity-glow: rgba(3, 194, 13, 0.3); }
+.rarity-uncommon { --rarity-color: #03C20D; --rarity-glow: rgba(3, 194, 13, 0.3); }
 .rarity-rare { --rarity-color: #0080FF; --rarity-glow: rgba(0, 128, 255, 0.3); }
 .rarity-epic { --rarity-color: #9C27B0; --rarity-glow: rgba(156, 39, 176, 0.3); }
-.rarity-legendary { --rarity-color: #FFD700; --rarity-glow: rgba(255, 215, 0, 0.3); }
-.rarity-mythic { --rarity-color: #FF8000; --rarity-glow: rgba(255, 128, 0, 0.3); }
-.rarity-unique { --rarity-color: #76FF03; --rarity-glow: rgba(118, 255, 3, 1); }
+.rarity-legendary { --rarity-color: #FED204; --rarity-glow: rgba(254, 210, 4, 0.3); }
+.rarity-mythic { --rarity-color: #FF5405; --rarity-glow: rgba(255, 84, 5, 0.3); }
+.rarity-unique { --rarity-color: #6BF704; --rarity-glow: rgba(107, 247, 4, 1); }
 .rarity-cyan { --rarity-color: #00BCD4; --rarity-glow: rgba(0, 188, 212, 0.3); }
-.rarity-pink { --rarity-color: #ff007f; --rarity-glow: rgba(255, 0, 127, 1); }
+.rarity-pink { --rarity-color: #FE10AB; --rarity-glow: rgba(254, 16, 171, 1); }
 .rarity-red { --rarity-color: #FF0000; --rarity-glow: rgba(255, 0, 0, 0.3); }
 
 /* === Пустий стан === */
