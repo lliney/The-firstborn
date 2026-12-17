@@ -1,0 +1,165 @@
+/**
+ * Стилі для вкладки «Калькулятор крафту» (css/calculator.css)
+ */
+
+#tab-calculator {
+    position: relative;
+}
+
+#tab-calculator .calc-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem; /* 36px */
+    height: 2.25rem;
+    border: 2px solid var(--rarity-color, #475569);
+    border-radius: 0.375rem; /* 6px */
+    background-color: #0f172a;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+#tab-calculator .calc-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#tab-calculator .calc-icon-sm {
+    width: 1.75rem; /* 28px */
+    height: 1.75rem;
+}
+
+#tab-calculator .calc-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    color: #f8fafc;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+@media (hover: hover) {
+    #tab-calculator .calc-trigger:hover {
+        border-color: #64748b;
+    }
+}
+
+#tab-calculator .calc-trigger:focus-visible {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+}
+
+#tab-calculator .calc-popup {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    max-height: min(60dvh, 24rem);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#tab-calculator .calc-popup.hidden {
+    display: none;
+}
+
+#tab-calculator .calc-search-wrapper {
+    padding: 0.5rem;
+    border-bottom: 1px solid #334155;
+    background-color: #1e293b;
+}
+
+#tab-calculator .calc-search {
+    width: 100%;
+    min-height: 44px;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    color: #f8fafc;
+    font-size: 1rem; /* >= 16px to prevent iOS zoom */
+}
+
+#tab-calculator .calc-search:focus-visible {
+    outline: 2px solid #10b981;
+    outline-offset: 1px;
+}
+
+#tab-calculator .calc-listbox {
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem;
+    overflow-y: auto;
+    max-height: calc(min(60dvh, 24rem) - 60px);
+}
+
+#tab-calculator .calc-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    color: #e2e8f0;
+    transition: background-color 0.15s;
+}
+
+@media (hover: hover) {
+    #tab-calculator .calc-option:hover {
+        background-color: #1e293b;
+    }
+}
+
+#tab-calculator .calc-option.active,
+#tab-calculator .calc-option[aria-selected="true"] {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+#tab-calculator .calc-option:focus-visible {
+    outline: 2px solid #10b981;
+    outline-offset: -2px;
+}
+
+#tab-calculator .calc-empty {
+    padding: 1rem;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.875rem;
+}
+
+/* Tree and summary icon alignment */
+#tab-calculator .calc-tree-row {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-wrap: nowrap;
+}
+
+#tab-calculator .calc-summary-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #tab-calculator * {
+        transition: none !important;
+    }
+}

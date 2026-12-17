@@ -20,17 +20,25 @@ function buildRarityMap() {
 
     const summaryData = JSON.parse(fs.readFileSync(summaryPath, 'utf8'));
     const map = {};
+    const imageMap = {};
 
     for (const item of summaryData) {
         if (!item.name) continue;
         const normName = normalizeItemName(item.name);
         const color = (item.rarityColor || '#FFFFFF').toUpperCase();
+        const image = item.image || '';
 
         if (map[normName] && map[normName] !== color) {
             console.error(`Collision error: Normalized name "${normName}" has multiple colors (${map[normName]} vs ${color})`);
             process.exit(1);
         }
         map[normName] = color;
+
+        if (imageMap[normName] && imageMap[normName] !== image) {
+            console.error(`Image collision error: Normalized name "${normName}" has multiple images (${imageMap[normName]} vs ${image})`);
+            process.exit(1);
+        }
+        imageMap[normName] = image;
     }
 
     // Sort keys alphabetically for stable output and minimal diff
@@ -38,6 +46,12 @@ function buildRarityMap() {
     const sortedMap = {};
     for (const key of sortedKeys) {
         sortedMap[key] = map[key];
+    }
+
+    const sortedImageKeys = Object.keys(imageMap).sort();
+    const sortedImageMap = {};
+    for (const key of sortedImageKeys) {
+        sortedImageMap[key] = imageMap[key];
     }
 
     // Collect unique names from recipes and loot
@@ -88,22 +102,39 @@ function buildRarityMap() {
         }
     }
 
+    const missingImages = [];
+    for (const name of uniqueNames) {
+        const norm = normalizeItemName(name);
+        if (!sortedImageMap[norm] || !sortedImageMap[norm].trim()) {
+            missingImages.push(name);
+        }
+    }
+
     const outputPath = 'js/data/item-rarity-map.js';
     const fileContent = `/**
  * Згенеровано автоматично. Не редагувати вручну!
  */
 window.FB_ITEM_RARITY = ${JSON.stringify(sortedMap, null, 4)};
 `;
-
     fs.writeFileSync(outputPath, fileContent, 'utf8');
 
+    const imageOutputPath = 'js/data/item-image-map.js';
+    const imageFileContent = `/**
+ * згенеровано, не редагувати
+ */
+window.FB_ITEM_IMAGE = ${JSON.stringify(sortedImageMap, null, 4)};
+`;
+    fs.writeFileSync(imageOutputPath, imageFileContent, 'utf8');
+
     console.log(`Кількість предметів у карті: ${Object.keys(sortedMap).length}`);
+    console.log(`Кількість записів FB_ITEM_IMAGE: ${Object.keys(sortedImageMap).length}`);
     console.log(`Кількість унікальних назв у рецептах та луті, яких немає в карті: ${missingNames.length}`);
     if (missingNames.length > 0) {
         console.log('Список відсутніх назв:', missingNames);
     } else {
         console.log('Список відсутніх назв: []');
     }
+    console.log('Список назв без зображення:', missingImages);
 }
 
 buildRarityMap();
