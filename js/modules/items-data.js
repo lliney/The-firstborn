@@ -46,6 +46,8 @@ class ItemsDataManager {
             
             this.allItems = await response.json();
             this.items = [...this.allItems];
+            this.sort('rarity', 'desc');
+            this.allItems = [...this.items];
             this.isLoaded = true;
             
             console.log(`✅ Завантажено ${this.allItems.length} предметів`);
@@ -140,29 +142,47 @@ class ItemsDataManager {
      * Сортувати предмети
      */
     sort(field = 'rarity', direction = 'desc') {
-        this.items.sort((a, b) => {
+        const fb = window.FB_RARITIES;
+        const collator = new Intl.Collator('uk', { sensitivity: 'accent', numeric: true });
+
+        const getTier = (color) => {
+            if (!color || !fb) return 0;
+            const match = fb.byColor(color);
+            return match ? match.tier : 0;
+        };
+
+        const decorated = this.items.map((item, idx) => ({
+            item,
+            tier: getTier(item.rarityColor),
+            index: idx
+        }));
+
+        decorated.sort((a, b) => {
             if (field === 'rarity') {
-                const fb = window.FB_RARITIES;
-                const getTier = (color) => {
-                    if (!color || !fb) return 0;
-                    const match = fb.byColor(color);
-                    return match ? match.tier : 0;
-                };
-                const tierA = getTier(a.rarityColor);
-                const tierB = getTier(b.rarityColor);
-                const diff = direction === 'desc' ? tierB - tierA : tierA - tierB;
-                return diff !== 0 ? diff : a.name.localeCompare(b.name);
+                const effA = a.tier === 0 ? -Infinity : a.tier;
+                const effB = b.tier === 0 ? -Infinity : b.tier;
+
+                const tierDiff = direction === 'desc' ? effB - effA : effA - effB;
+                if (tierDiff !== 0) return tierDiff;
+
+                const nameCmp = collator.compare(a.item.name || '', b.item.name || '');
+                if (nameCmp !== 0) return nameCmp;
+
+                return a.index - b.index;
             }
 
             if (field === 'name') {
-                return direction === 'asc' ? 
-                    a.name.localeCompare(b.name) : 
-                    b.name.localeCompare(a.name);
+                const nameCmp = collator.compare(a.item.name || '', b.item.name || '');
+                const nameDiff = direction === 'asc' ? nameCmp : -nameCmp;
+                if (nameDiff !== 0) return nameDiff;
+
+                return a.index - b.index;
             }
 
             return 0;
         });
 
+        this.items = decorated.map(d => d.item);
         return this.items;
     }
 }
