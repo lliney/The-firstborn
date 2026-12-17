@@ -17,8 +17,31 @@ const RARITY_COLORS = {
     10: '#FF0000' // Червона
 };
 
+function normalizeItemName(name) {
+    return (name || '')
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, ' ')
+        .replace(/ё/g, 'е')
+        .replace(/[’ʼ`]/g, "'");
+}
+
+if (typeof window.warnedMissingRarities === 'undefined') {
+    window.warnedMissingRarities = new Set();
+}
+
 // Функція для визначення кольору рамки за рідкістю чи назвою
 function getRarityColor(type, name) {
+    const normName = normalizeItemName(name);
+    if (typeof window.FB_ITEM_RARITY !== 'undefined' && window.FB_ITEM_RARITY[normName]) {
+        return window.FB_ITEM_RARITY[normName];
+    }
+
+    if (name && !window.warnedMissingRarities.has(normName)) {
+        window.warnedMissingRarities.add(normName);
+        console.warn(`[Rarity] Item "${name}" not found in FB_ITEM_RARITY map.`);
+    }
+
     const lowerName = (name || '').toLowerCase().trim();
     
     const mappings = {
@@ -119,7 +142,7 @@ function getRarityColor(type, name) {
     "пір'я зимородка": "#FFFFFF",
     "подрібнена кістка": "#03C20D",
     "посилений болтовий комплект": "#03C20D",
-    "принада вудільника": "#03C20D",
+    "принада вудильника": "#03C20D",
     "равлик": "#FFFFFF",
     "розбита кисть": "#03C20D",
     "ребра": "#FFFFFF",

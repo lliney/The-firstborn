@@ -5,6 +5,151 @@
 
 let allRecipesData = [];
 
+function normalizeItemName(name) {
+    return (name || '')
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, ' ')
+        .replace(/ё/g, 'е')
+        .replace(/[’ʼ`]/g, "'");
+}
+
+function sortRecipesByProgression(recipes) {
+    if (!Array.isArray(recipes)) return [];
+
+    const baseItems = new Set();
+    if (typeof LOOT_DATA !== 'undefined' && Array.isArray(LOOT_DATA)) {
+        LOOT_DATA.forEach(biome => {
+            if (Array.isArray(biome.items)) {
+                biome.items.forEach(item => {
+                    if (item.name) {
+                        baseItems.add(normalizeItemName(item.name));
+                    }
+                });
+            }
+        });
+    }
+
+    const outputMap = new Map();
+    recipes.forEach((recipe, idx) => {
+        if (recipe.output && recipe.output.name) {
+            const normOut = normalizeItemName(recipe.output.name);
+            if (!outputMap.has(normOut)) {
+                outputMap.set(normOut, []);
+            }
+            outputMap.get(normOut).push({ recipe, index: idx });
+        }
+    });
+
+    const depthMemo = new Map();
+    const processing = new Set();
+    const externalSources = new Map();
+    const cyclesDetected = new Set();
+
+    function getRecipeDepth(recipeIndex, recipesArr) {
+        if (depthMemo.has(recipeIndex)) {
+            return depthMemo.get(recipeIndex);
+        }
+        if (processing.has(recipeIndex)) {
+            cyclesDetected.add(recipeIndex);
+            console.warn(`[Progression] Cycle detected for recipe index ${recipeIndex}`);
+            return 0;
+        }
+
+        processing.add(recipeIndex);
+        const recipe = recipesArr[recipeIndex];
+        let maxIngDepth = 0;
+
+        if (Array.isArray(recipe.ingredients)) {
+            for (const ing of recipe.ingredients) {
+                if (!ing.name) continue;
+                const normIng = normalizeItemName(ing.name);
+
+                if (baseItems.has(normIng) || (recipe.output && recipe.output.name && normIng === normalizeItemName(recipe.output.name))) {
+                    continue;
+                }
+
+                if (outputMap.has(normIng)) {
+                    const producers = outputMap.get(normIng);
+                    let minProducerDepth = Infinity;
+                    let hasValidProducer = false;
+
+                    for (const prod of producers) {
+                        if (prod.index === recipeIndex) continue;
+                        const pDepth = getRecipeDepth(prod.index, recipesArr);
+                        if (pDepth < minProducerDepth) {
+                            minProducerDepth = pDepth;
+                            hasValidProducer = true;
+                        }
+                    }
+
+                    if (hasValidProducer && minProducerDepth !== Infinity) {
+                        if (minProducerDepth > maxIngDepth) {
+                            maxIngDepth = minProducerDepth;
+                        }
+                    } else {
+                        cyclesDetected.add(recipeIndex);
+                    }
+                } else {
+                    externalSources.set(ing.name, (externalSources.get(ing.name) || 0) + 1);
+                }
+            }
+        }
+
+        processing.delete(recipeIndex);
+        const depth = 1 + maxIngDepth;
+        depthMemo.set(recipeIndex, depth);
+        return depth;
+    }
+
+    recipes.forEach((_, idx) => {
+        getRecipeDepth(idx, recipes);
+    });
+
+    if (externalSources.size > 0 && typeof console !== 'undefined' && console.warn) {
+        console.warn('[Progression] External sources found:', Array.from(externalSources.keys()));
+    }
+    if (cyclesDetected.size > 0 && typeof console !== 'undefined' && console.warn) {
+        console.warn('[Progression] Cycles detected in recipes:', Array.from(cyclesDetected));
+    }
+
+    function getRecipeTier(recipe) {
+        const name = recipe.output ? recipe.output.name : '';
+        const color = (typeof getRarityColor === 'function') ? getRarityColor('', name) : '#475569';
+        if (typeof window !== 'undefined' && window.FB_RARITIES && typeof window.FB_RARITIES.byColor === 'function') {
+            const rData = window.FB_RARITIES.byColor(color);
+            if (rData && rData.tier) return rData.tier;
+        }
+        return 0;
+    }
+
+    function getDistinctIngredientsCount(recipe) {
+        if (!Array.isArray(recipe.ingredients)) return 0;
+        const set = new Set();
+        recipe.ingredients.forEach(i => {
+            if (i.name) set.add(normalizeItemName(i.name));
+        });
+        return set.size;
+    }
+
+    const decorated = recipes.map((recipe, idx) => ({
+        recipe,
+        initialIndex: idx,
+        depth: depthMemo.get(idx) || 0,
+        tier: getRecipeTier(recipe),
+        distinctIngredients: getDistinctIngredientsCount(recipe)
+    }));
+
+    decorated.sort((a, b) => {
+        if (a.depth !== b.depth) return a.depth - b.depth;
+        if (a.tier !== b.tier) return a.tier - b.tier;
+        if (a.distinctIngredients !== b.distinctIngredients) return a.distinctIngredients - b.distinctIngredients;
+        return a.initialIndex - b.initialIndex;
+    });
+
+    return decorated.map(item => item.recipe);
+}
+
 function getChanceColor(chance) {
     const percent = parseInt(chance);
     if (percent >= 95) return 'text-green-400';
@@ -105,7 +250,7 @@ function filterRecipes(category) {
 
 document.addEventListener('DOMContentLoaded', () => {
     if (typeof RECIPES_DATA !== 'undefined') {
-        allRecipesData = RECIPES_DATA;
+        allRecipesData = sortRecipesByProgression(RECIPES_DATA);
         renderRecipes(allRecipesData);
         
         // Update total count and subtitle

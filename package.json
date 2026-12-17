@@ -4,8 +4,9 @@
   "private": true,
   "description": "Українськомовна база знань по грі The Firstborn",
   "scripts": {
+    "build:rarity": "node scripts/build-rarity-map.js",
     "build:css": "npx tailwindcss -i ./css/tailwind-src.css -o ./css/tailwind.css --minify",
-    "build": "npm run build:css && node scripts/build-dist.js"
+    "build": "npm run build:rarity && npm run build:css && node scripts/build-dist.js"
   },
   "devDependencies": {
     "@fontsource-variable/inter": "^5.3.1",
