@@ -110,6 +110,23 @@ function buildRarityMap() {
         }
     }
 
+    // Check for items with unknown type outside TYPE_ORDER and TYPE_ALIASES
+    const typeOrder = ['Ресурси', 'Підсилювачі', 'Валюта', 'Скрині', 'Виклик'];
+    const typeAliases = { 'Скриня': 'Скрині', 'Матеріал': 'Ресурси', 'Інгредієнт': 'Ресурси' };
+    const unknownTypeItems = [];
+    for (const item of summaryData) {
+        const t = item.type;
+        if (t && !typeOrder.includes(t) && !typeAliases[t]) {
+            unknownTypeItems.push({ name: item.name, type: t });
+        }
+    }
+    console.log(`Кількість предметів з невідомим типом: ${unknownTypeItems.length}`);
+    if (unknownTypeItems.length > 0) {
+        console.warn('⚠️ Попередження: предмети з типом поза TYPE_ORDER і TYPE_ALIASES:', unknownTypeItems);
+    } else {
+        console.log('Список предметів з невідомим типом: []');
+    }
+
     const outputPath = 'js/data/item-rarity-map.js';
     const fileContent = `/**
  * Згенеровано автоматично. Не редагувати вручну!

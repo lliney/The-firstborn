@@ -229,12 +229,27 @@ class ItemsUIManager {
         while (this.typeFilter.options.length > 1) {
             this.typeFilter.remove(1);
         }
-        const types = this.dataManager.getUniqueTypes();
-        types.forEach(type => {
-            if (!type) return;
+        const config = window.FIRSTBORN_CONFIG || {};
+        const typeOrder = config.TYPE_ORDER || ['Ресурси', 'Підсилювачі', 'Валюта', 'Скрині', 'Виклик'];
+        const aliases = config.TYPE_ALIASES || {};
+        const allItems = this.dataManager ? this.dataManager.getAll() : [];
+
+        const warnedTypes = new Set();
+        allItems.forEach(item => {
+            const rawType = item.type;
+            const typeClean = cleanType(rawType);
+            const isKnown = typeOrder.includes(typeClean) || typeOrder.includes(rawType) || aliases[rawType];
+            if (!isKnown && rawType && !warnedTypes.has(rawType)) {
+                warnedTypes.add(rawType);
+                console.warn(`⚠️ Невідомий тип предмета у фільтрі: "${rawType}"`);
+            }
+        });
+
+        typeOrder.forEach(typeName => {
+            const count = allItems.filter(item => cleanType(item.type) === typeName).length;
             const option = document.createElement('option');
-            option.value = type;
-            option.textContent = type;
+            option.value = typeName;
+            option.textContent = `${typeName} (${count})`;
             this.typeFilter.appendChild(option);
         });
     }

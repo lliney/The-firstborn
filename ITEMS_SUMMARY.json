@@ -2,7 +2,7 @@
   {
     "name": "Алмаз",
     "image": "img/res/almaz-valyuta.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#FF0000",
     "rarityName": "Червона (#FF0000)",
     "sources": {
@@ -125,7 +125,7 @@
   {
     "name": "Бамбук",
     "image": "img/res/bamboo-1.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -199,7 +199,7 @@
   {
     "name": "Береза",
     "image": "img/res/birch-1.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -281,7 +281,7 @@
   {
     "name": "Болти",
     "image": "img/res/bolty.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -498,7 +498,7 @@
   {
     "name": "Восковий плющ",
     "image": "img/res/plyushch.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -540,7 +540,7 @@
   {
     "name": "Вугор",
     "image": "img/res/ugor.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -578,7 +578,7 @@
   {
     "name": "Гіднелум пека",
     "image": "img/res/gidnellum.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -616,7 +616,7 @@
   {
     "name": "Головач гігантський",
     "image": "img/res/golovach.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -711,7 +711,7 @@
   {
     "name": "Деталь корпусу",
     "image": "img/res/detal-korpusa.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -785,7 +785,7 @@
   {
     "name": "Дуб",
     "image": "img/res/oak-1.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -839,7 +839,7 @@
   {
     "name": "Дубильний набір",
     "image": "img/res/tanning-set.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -1127,7 +1127,7 @@
   {
     "name": "Залізна заготовка",
     "image": "img/res/iron-1.PNG",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -1195,7 +1195,7 @@
   {
     "name": "Залізна руда",
     "image": "img/res/zhelezo.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -1229,7 +1229,7 @@
   {
     "name": "Залізний злиток",
     "image": "img/res/iron-ingot.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#0080FF",
     "rarityName": "Синя / Блакитна (#0080FF)",
     "sources": {
@@ -1377,7 +1377,7 @@
   {
     "name": "Зірковик",
     "image": "img/res/zvezdovik.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -1475,7 +1475,7 @@
   {
     "name": "Золота руда",
     "image": "img/res/zoloto-1.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -1611,7 +1611,7 @@
   {
     "name": "Ірис",
     "image": "img/res/iris.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -1649,7 +1649,7 @@
   {
     "name": "Кайло",
     "image": "img/res/pickaxe-1.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -1706,7 +1706,7 @@
   {
     "name": "Кактус",
     "image": "img/res/kaktus.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -1795,7 +1795,7 @@
   {
     "name": "Кедр",
     "image": "img/res/cedar-1.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -1881,7 +1881,7 @@
   {
     "name": "Кістка",
     "image": "img/res/kost.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -1927,7 +1927,7 @@
   {
     "name": "Кістяна кисть",
     "image": "img/res/kostyannaya-kist.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -2057,7 +2057,7 @@
   {
     "name": "Кістяний хвіст",
     "image": "img/res/kostyanoy-hvost.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -2196,7 +2196,7 @@
   {
     "name": "Косторізний набір",
     "image": "img/res/bone-cutting-kit.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -2253,7 +2253,7 @@
   {
     "name": "Креветка",
     "image": "img/res/krevetka.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -2373,7 +2373,7 @@
   {
     "name": "Кристал ембріон",
     "image": "img/res/kristall-embrion.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -2407,7 +2407,7 @@
   {
     "name": "Листок-ампула",
     "image": "img/res/petal-ampoule.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -2449,7 +2449,7 @@
   {
     "name": "Лотос",
     "image": "img/res/lotos.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -2487,7 +2487,7 @@
   {
     "name": "Мантія пробудження",
     "image": "img/res/mantiya-probuzhdeniya.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -2622,7 +2622,7 @@
   {
     "name": "Мідна руда",
     "image": "img/res/med.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -2785,7 +2785,7 @@
   {
     "name": "Молочник блакитний",
     "image": "img/res/mlechnik.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -2931,7 +2931,7 @@
   {
     "name": "Мутінус равенеллі",
     "image": "img/res/mutinus.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -4539,7 +4539,7 @@
   {
     "name": "Необроблений аметист",
     "image": "img/res/ametist.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -4581,7 +4581,7 @@
   {
     "name": "Необроблений смарагд",
     "image": "img/res/izumrud.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -4619,7 +4619,7 @@
   {
     "name": "Необроблений рубін",
     "image": "img/res/rubin.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -4657,7 +4657,7 @@
   {
     "name": "Необроблений сапфір",
     "image": "img/res/sapfir.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -4695,7 +4695,7 @@
   {
     "name": "Необроблений бурштин",
     "image": "img/res/yantar.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -4777,7 +4777,7 @@
   {
     "name": "Нікелева руда",
     "image": "img/res/nikel.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -5016,7 +5016,7 @@
   {
     "name": "Огранений рубін",
     "image": "img/res/faceted-ruby.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#0080FF",
     "rarityName": "Синя / Блакитна (#0080FF)",
     "sources": {
@@ -5218,7 +5218,7 @@
   {
     "name": "Олов'яна руда",
     "image": "img/res/olovo.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -5364,7 +5364,7 @@
   {
     "name": "Пила",
     "image": "img/res/saw-1.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -5421,7 +5421,7 @@
   {
     "name": "Підшипник",
     "image": "img/res/podshipnik.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -5463,7 +5463,7 @@
   {
     "name": "Пір'я зимородка",
     "image": "img/res/pero-zimorodka.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -5501,7 +5501,7 @@
   {
     "name": "Подрібнена кістка",
     "image": "img/res/shattered-bone.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -5613,7 +5613,7 @@
   {
     "name": "Равлик",
     "image": "img/res/ulitka.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -5682,7 +5682,7 @@
   {
     "name": "Ребра",
     "image": "img/res/rebra.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -5720,7 +5720,7 @@
   {
     "name": "Ритуальний череп",
     "image": "img/res/ritual-skull.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -5756,7 +5756,7 @@
   {
     "name": "Рубін",
     "image": "img/res/ruby-1.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -5792,7 +5792,7 @@
   {
     "name": "Сапфір",
     "image": "img/res/sapphire-1.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -5828,7 +5828,7 @@
   {
     "name": "Секвоя",
     "image": "img/res/sequoia-1.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -5878,7 +5878,7 @@
   {
     "name": "Серце механізму",
     "image": "img/res/serdtse-mehanizma.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -6056,7 +6056,7 @@
   {
     "name": "Скриня гномів",
     "image": "img/res/03-chest-dwarf.png",
-    "type": "Скриня",
+    "type": "Скрині",
     "rarityColor": "#0080FF",
     "rarityName": "Синя / Блакитна (#0080FF)",
     "sources": {
@@ -6073,7 +6073,7 @@
   {
     "name": "Скриня демонів",
     "image": "img/res/04-chest-demon.png",
-    "type": "Скриня",
+    "type": "Скрині",
     "rarityColor": "#0080FF",
     "rarityName": "Синя / Блакитна (#0080FF)",
     "sources": {
@@ -6090,7 +6090,7 @@
   {
     "name": "Скриня ельфів",
     "image": "img/res/06-chest-elf.png",
-    "type": "Скриня",
+    "type": "Скрині",
     "rarityColor": "#0080FF",
     "rarityName": "Синя / Блакитна (#0080FF)",
     "sources": {
@@ -6107,7 +6107,7 @@
   {
     "name": "Скриня ентів",
     "image": "img/res/09-chest-ent.png",
-    "type": "Скриня",
+    "type": "Скрині",
     "rarityColor": "#0080FF",
     "rarityName": "Синя / Блакитна (#0080FF)",
     "sources": {
@@ -6124,7 +6124,7 @@
   {
     "name": "Скриня звірів",
     "image": "img/res/02-chest-beast.png",
-    "type": "Скриня",
+    "type": "Скрині",
     "rarityColor": "#0080FF",
     "rarityName": "Синя / Блакитна (#0080FF)",
     "sources": {
@@ -6141,7 +6141,7 @@
   {
     "name": "Скриня людей",
     "image": "img/res/01-chest-human.png",
-    "type": "Скриня",
+    "type": "Скрині",
     "rarityColor": "#0080FF",
     "rarityName": "Синя / Блакитна (#0080FF)",
     "sources": {
@@ -6158,7 +6158,7 @@
   {
     "name": "Скриня механізмів",
     "image": "img/res/08-chest-mechanism.png",
-    "type": "Скриня",
+    "type": "Скрині",
     "rarityColor": "#0080FF",
     "rarityName": "Синя / Блакитна (#0080FF)",
     "sources": {
@@ -6175,7 +6175,7 @@
   {
     "name": "Скриня нежиті",
     "image": "img/res/05-chest-undead.png",
-    "type": "Скриня",
+    "type": "Скрині",
     "rarityColor": "#0080FF",
     "rarityName": "Синя / Блакитна (#0080FF)",
     "sources": {
@@ -6192,7 +6192,7 @@
   {
     "name": "Скриня орків",
     "image": "img/res/07-chest-orc.png",
-    "type": "Скриня",
+    "type": "Скрині",
     "rarityColor": "#0080FF",
     "rarityName": "Синя / Блакитна (#0080FF)",
     "sources": {
@@ -6209,7 +6209,7 @@
   {
     "name": "Скриня первороджених",
     "image": "img/res/10-chest-firstborn.png",
-    "type": "Скриня",
+    "type": "Скрині",
     "rarityColor": "#0080FF",
     "rarityName": "Синя / Блакитна (#0080FF)",
     "sources": {
@@ -6226,7 +6226,7 @@
   {
     "name": "Скриня секретів",
     "image": "img/res/sunduk-1.jpg",
-    "type": "Скриня",
+    "type": "Скрині",
     "rarityColor": "#0080FF",
     "rarityName": "Синя / Блакитна (#0080FF)",
     "sources": {
@@ -6279,7 +6279,7 @@
   {
     "name": "Смарагд",
     "image": "img/res/emerald-1.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -6315,7 +6315,7 @@
   {
     "name": "Смола воскового плюща",
     "image": "img/res/wax-ivy-resin.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -6355,7 +6355,7 @@
   {
     "name": "Посудина інкубації",
     "image": "img/res/sosud-inkubatsii.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -6530,7 +6530,7 @@
   {
     "name": "Ступа",
     "image": "img/res/stupa-1.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -7078,7 +7078,7 @@
   {
     "name": "Троянда",
     "image": "img/res/roza.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -7116,7 +7116,7 @@
   {
     "name": "Трояндова олія",
     "image": "img/res/rose-oil.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -7164,7 +7164,7 @@
   {
     "name": "Удільщик",
     "image": "img/res/udilshchik.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -7391,7 +7391,7 @@
   {
     "name": "Форма",
     "image": "img/res/mold-1.png",
-    "type": "Інгредієнт",
+    "type": "Ресурси",
     "rarityColor": "#03C20D",
     "rarityName": "Зелена (#03C20D)",
     "sources": {
@@ -7471,7 +7471,7 @@
   {
     "name": "Фугу",
     "image": "img/res/fugu.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -7769,7 +7769,7 @@
   {
     "name": "Череп",
     "image": "img/res/cherep.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -7807,7 +7807,7 @@
   {
     "name": "Луска дракона",
     "image": "img/res/cheshuya-drakona.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -7845,7 +7845,7 @@
   {
     "name": "Шерсть лінивця",
     "image": "img/res/sherst-lenivtsa.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -7883,7 +7883,7 @@
   {
     "name": "Шестерня",
     "image": "img/res/sherteryonka.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -7921,7 +7921,7 @@
   {
     "name": "Шкіра пітона",
     "image": "img/res/kozha-pitona.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -7959,7 +7959,7 @@
   {
     "name": "Шкура ведмедя",
     "image": "img/res/bear-skin.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -8033,7 +8033,7 @@
   {
     "name": "Ящик зачатків",
     "image": "img/res/sunduk-zachatka.png",
-    "type": "Матеріал",
+    "type": "Ресурси",
     "rarityColor": "#FFFFFF",
     "rarityName": "Біла (#FFFFFF)",
     "sources": {
@@ -8119,7 +8119,7 @@
   {
     "name": "Скриня розвитку",
     "image": "img/res/sunduk-razvitiya.png",
-    "type": "Скриня",
+    "type": "Скрині",
     "rarityColor": "#FF5405",
     "rarityName": "Помаранчева (#FF5405)",
     "sources": {

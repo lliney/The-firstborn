@@ -16,8 +16,17 @@
             { hex: '#00BCD4', id: 'cyan', label: 'Бірюзова', order: 6, cssClass: 'rarity-cyan' }
         ],
         TYPE_ALIASES: {
+            'Матеріал': 'Ресурси',
+            'Інгредієнт': 'Ресурси',
             'Скриня': 'Скрині'
         },
+        TYPE_ORDER: [
+            'Ресурси',
+            'Підсилювачі',
+            'Валюта',
+            'Скрині',
+            'Виклик'
+        ],
         SOURCES: [
             { id: 'loot', label: 'Лут з біомів', order: 1 },
             { id: 'craft', label: 'Крафт', order: 2 },
