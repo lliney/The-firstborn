@@ -222,6 +222,11 @@ function getRarityColor(type, name) {
     return '#FFFFFF';
 }
 
+function displayTypeOf(type) {
+    const aliases = (window.FIRSTBORN_CONFIG && window.FIRSTBORN_CONFIG.TYPE_ALIASES) || {};
+    return aliases[type] || type;
+}
+
 function renderLoot(lootData) {
     const container = document.getElementById('loot-container');
     if (!container) return;
@@ -254,7 +259,7 @@ function renderLoot(lootData) {
                                     <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
                                     <span class="text-xs text-emerald-400 font-semibold bg-emerald-950 px-1.5 py-0.5 rounded border border-emerald-500/30 flex-shrink-0">${item.dropRate}</span>
                                 </div>
-                                <div class="text-xs text-slate-400 mt-0.5">${item.type}</div>
+                                <div class="text-xs text-slate-400 mt-0.5">${displayTypeOf(item.type)}</div>
                                 ${item.description ? `<div class="text-xs text-slate-500 mt-1 line-clamp-2">${item.description}</div>` : ''}
                             </div>
                         </div>
@@ -280,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ...biome,
                 items: biome.items.filter(item => 
                     item.name.toLowerCase().includes(query) || 
-                    item.type.toLowerCase().includes(query)
+                    item.type.toLowerCase().includes(query) || displayTypeOf(item.type).toLowerCase().includes(query)
                 )
             })).filter(biome => biome.items.length > 0);
             renderLoot(filtered);

@@ -20,49 +20,49 @@ const LOOT_DATA = [
             },
             {
                 "name": "Скриня людей",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "75%",
                 "description": "",
                 "image": "img/res/01-chest-human.png"
             },
             {
                 "name": "Скриня секретів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "1%",
                 "description": "",
                 "image": "img/res/sunduk-1.jpg"
             },
             {
                 "name": "Секвоя",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/sequoia-1.png"
             },
             {
                 "name": "Кедр",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/cedar-1.png"
             },
             {
                 "name": "Бамбук",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/bamboo-1.png"
             },
             {
                 "name": "Дуб",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/oak-1.png"
             },
             {
                 "name": "Береза",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/birch-1.png"
@@ -90,49 +90,49 @@ const LOOT_DATA = [
             },
             {
                 "name": "Скриня звірів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "75%",
                 "description": "",
                 "image": "img/res/02-chest-beast.png"
             },
             {
                 "name": "Скриня секретів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "1%",
                 "description": "",
                 "image": "img/res/sunduk-1.jpg"
             },
             {
                 "name": "Шерсть лінивця",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/sherst-lenivtsa.png"
             },
             {
                 "name": "Пір'я зимородка",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/pero-zimorodka.png"
             },
             {
                 "name": "Луска дракона",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/cheshuya-drakona.png"
             },
             {
                 "name": "Шкура ведмедя",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/bear-skin.png"
             },
             {
                 "name": "Шкіра пітона",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/kozha-pitona.png"
@@ -160,49 +160,49 @@ const LOOT_DATA = [
             },
             {
                 "name": "Скриня гномів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "75%",
                 "description": "",
                 "image": "img/res/03-chest-dwarf.png"
             },
             {
                 "name": "Скриня секретів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "1%",
                 "description": "",
                 "image": "img/res/sunduk-1.jpg"
             },
             {
                 "name": "Нікелева руда",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/nikel.png"
             },
             {
                 "name": "Золота руда",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/zoloto-1.png"
             },
             {
                 "name": "Олов'яна руда",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/olovo.png"
             },
             {
                 "name": "Залізна руда",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/zhelezo.png"
             },
             {
                 "name": "Мідна руда",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/med.png"
@@ -230,49 +230,49 @@ const LOOT_DATA = [
             },
             {
                 "name": "Скриня демонів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "75%",
                 "description": "",
                 "image": "img/res/04-chest-demon.png"
             },
             {
                 "name": "Скриня секретів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "1%",
                 "description": "",
                 "image": "img/res/sunduk-1.jpg"
             },
             {
                 "name": "Необроблений бурштин",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/yantar.png"
             },
             {
                 "name": "Необроблений сапфір",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/sapfir.png"
             },
             {
                 "name": "Необроблений рубін",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/rubin.png"
             },
             {
                 "name": "Необроблений смарагд",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/izumrud.png"
             },
             {
                 "name": "Необроблений аметист",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/ametist.png"
@@ -300,49 +300,49 @@ const LOOT_DATA = [
             },
             {
                 "name": "Скриня нежиті",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "75%",
                 "description": "",
                 "image": "img/res/05-chest-undead.png"
             },
             {
                 "name": "Скриня секретів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "1%",
                 "description": "",
                 "image": "img/res/sunduk-1.jpg"
             },
             {
                 "name": "Кістяний хвіст",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/kostyanoy-hvost.png"
             },
             {
                 "name": "Кістка",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/kost.png"
             },
             {
                 "name": "Череп",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/cherep.png"
             },
             {
                 "name": "Ребра",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/rebra.png"
             },
             {
                 "name": "Кістяна кисть",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/kostyannaya-kist.png"
@@ -370,49 +370,49 @@ const LOOT_DATA = [
             },
             {
                 "name": "Скриня ельфів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "75%",
                 "description": "",
                 "image": "img/res/06-chest-elf.png"
             },
             {
                 "name": "Скриня секретів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "1%",
                 "description": "",
                 "image": "img/res/sunduk-1.jpg"
             },
             {
                 "name": "Удільщик",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/udilshchik.png"
             },
             {
                 "name": "Фугу",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/fugu.png"
             },
             {
                 "name": "Креветка",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/krevetka.png"
             },
             {
                 "name": "Вугор",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/ugor.png"
             },
             {
                 "name": "Равлик",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/ulitka.png"
@@ -440,49 +440,49 @@ const LOOT_DATA = [
             },
             {
                 "name": "Скриня орків",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "75%",
                 "description": "",
                 "image": "img/res/07-chest-orc.png"
             },
             {
                 "name": "Скриня секретів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "1%",
                 "description": "",
                 "image": "img/res/sunduk-1.jpg"
             },
             {
                 "name": "Зірковик",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/zvezdovik.png"
             },
             {
                 "name": "Мутінус равенеллі",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/mutinus.png"
             },
             {
                 "name": "Головач гігантський",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/golovach.png"
             },
             {
                 "name": "Гіднелум пека",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/gidnellum.png"
             },
             {
                 "name": "Молочник блакитний",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/mlechnik.png"
@@ -510,49 +510,49 @@ const LOOT_DATA = [
             },
             {
                 "name": "Скриня механізмів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "75%",
                 "description": "",
                 "image": "img/res/08-chest-mechanism.png"
             },
             {
                 "name": "Скриня секретів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "1%",
                 "description": "",
                 "image": "img/res/sunduk-1.jpg"
             },
             {
                 "name": "Деталь корпусу",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/detal-korpusa.png"
             },
             {
                 "name": "Підшипник",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/podshipnik.png"
             },
             {
                 "name": "Болти",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/bolty.png"
             },
             {
                 "name": "Шестерня",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/sherteryonka.png"
             },
             {
                 "name": "Серце механізму",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/serdtse-mehanizma.png"
@@ -580,49 +580,49 @@ const LOOT_DATA = [
             },
             {
                 "name": "Скриня ентів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "75%",
                 "description": "",
                 "image": "img/res/09-chest-ent.png"
             },
             {
                 "name": "Скриня секретів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "1%",
                 "description": "",
                 "image": "img/res/sunduk-1.jpg"
             },
             {
                 "name": "Восковий плющ",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/plyushch.png"
             },
             {
                 "name": "Троянда",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/roza.png"
             },
             {
                 "name": "Ірис",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/iris.png"
             },
             {
                 "name": "Кактус",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/kaktus.png"
             },
             {
                 "name": "Лотос",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/lotos.png"
@@ -650,49 +650,49 @@ const LOOT_DATA = [
             },
             {
                 "name": "Скриня первороджених",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "75%",
                 "description": "",
                 "image": "img/res/10-chest-firstborn.png"
             },
             {
                 "name": "Скриня секретів",
-                "type": "Скриня",
+                "type": "Скрині",
                 "dropRate": "1%",
                 "description": "",
                 "image": "img/res/sunduk-1.jpg"
             },
             {
                 "name": "Листок-ампула",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/petal-ampoule.png"
             },
             {
                 "name": "Мантія пробудження",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/mantiya-probuzhdeniya.png"
             },
             {
                 "name": "Посудина інкубації",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/sosud-inkubatsii.png"
             },
             {
                 "name": "Кристал ембріон",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/kristall-embrion.png"
             },
             {
                 "name": "Ящик зачатків",
-                "type": "Матеріал",
+                "type": "Ресурси",
                 "dropRate": "33%",
                 "description": "",
                 "image": "img/res/sunduk-zachatka.png"
